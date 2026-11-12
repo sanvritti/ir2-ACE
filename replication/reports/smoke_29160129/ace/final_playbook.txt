@@ -1,0 +1,19 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=4 harmful=0 :: Always verify that the formula is correctly applied and that the inputs are in the right units. Ensure that rounding instructions are followed accurately.
+[calc-00002] helpful=0 harmful=0 :: When the exchange rate decreases (domestic currency appreciates), the new price level in the domestic country is calculated using the formula P_1 = P_0 * (S_0 / S_1). This accounts for the increased cost of imports due to currency appreciation.
+[calc-00003] helpful=0 harmful=0 :: Always reference the relevant bullet points from the playbook in the reasoning trace to ensure the calculation follows the intended methodology and improves transparency.
+[calc-00004] helpful=0 harmful=0 :: Always double-check the calculation of d1 and d2 using precise arithmetic, and ensure accurate evaluation of the cumulative normal distribution function. Cross-verify intermediate results with known benchmarks or ground truth values to prevent errors in the final output.
+[calc-00005] helpful=0 harmful=0 :: Always express the final WACC as a decimal (e.g., 0.04 for 4%) rather than a percentage, unless explicitly stated otherwise. This is a critical formatting detail that can lead to significant discrepancies in financial calculations.
+[calc-00006] helpful=0 harmful=0 :: Always use the correct formula for the Debt Service Coverage Ratio (DSCR), which is Net Operating Income (NOI) divided by Annual Debt Service Payments. Ensure that the values are in the same units and that the result is rounded appropriately if required.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS

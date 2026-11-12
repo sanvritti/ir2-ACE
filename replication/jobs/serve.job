@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=ace-serve
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=9
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/%x_%j.out
+
+# Hosts Qwen3-8B for manual testing (curl). Stops when the time limit hits or on `scancel <jobid>`.
+# The server listens on 127.0.0.1 of the compute node only, so test through srun, see the printout.
+
+source $HOME/ir2-ACE/replication/jobs/env.sh
+mkdir -p $ACE_SCRATCH/logs
+serve_vllm $ACE_SCRATCH/models/qwen3-8b qwen3-8b $ACE_SCRATCH/logs/vllm_$SLURM_JOB_ID.log
+
+echo "Ready on $(hostname), port $PORT. Test from a login node:"
+echo "  srun --jobid=$SLURM_JOB_ID --overlap curl -s localhost:$PORT/v1/models"
+echo "Stop with: scancel $SLURM_JOB_ID"
+wait $VLLM_PID

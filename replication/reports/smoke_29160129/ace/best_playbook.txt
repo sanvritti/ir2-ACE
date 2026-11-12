@@ -1,0 +1,16 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=2 harmful=0 :: Always verify that the formula is correctly applied and that the inputs are in the right units. Ensure that rounding instructions are followed accurately.
+[calc-00002] helpful=0 harmful=0 :: When the exchange rate decreases (domestic currency appreciates), the new price level in the domestic country is calculated using the formula P_1 = P_0 * (S_0 / S_1). This accounts for the increased cost of imports due to currency appreciation.
+[calc-00003] helpful=0 harmful=0 :: Always reference the relevant bullet points from the playbook in the reasoning trace to ensure the calculation follows the intended methodology and improves transparency.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS

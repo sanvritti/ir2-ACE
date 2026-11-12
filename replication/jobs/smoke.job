@@ -1,0 +1,28 @@
+#!/bin/bash
+#SBATCH --job-name=ace-smoke
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=9
+#SBATCH --time=00:45:00
+#SBATCH --output=logs/%x_%j.out
+
+# Experiment 0: does the whole pipeline run? 6 train / 6 val Formula examples per method.
+# Do not read accuracy from this job; check that answers parse, curators emit valid edits
+# and summary.json files appear.
+
+source $HOME/ir2-ACE/replication/jobs/env.sh
+cd $REPO
+
+RUN=$ACE_SCRATCH/results/smoke_$SLURM_JOB_ID
+mkdir -p $RUN
+serve_vllm $ACE_SCRATCH/models/qwen3-8b qwen3-8b $RUN/vllm.log
+
+COMMON="--task formula --model qwen3-8b --seed 0"
+$PY -m replication.run_ace eval --split val --n 6 --playbook none --out $RUN/base $COMMON
+for method in ace append rewrite; do
+    $PY -m replication.run_ace train --method $method --n_train 6 --n_val 6 --eval_steps 3 \
+        --out $RUN/$method $COMMON
+done
+
+keep_results $RUN smoke_$SLURM_JOB_ID
+echo "Done. Results: $RUN (small files copied to replication/reports/smoke_$SLURM_JOB_ID)"

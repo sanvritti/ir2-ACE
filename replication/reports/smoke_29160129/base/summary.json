@@ -1,0 +1,36 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "formula",
+    "model": "qwen3-8b",
+    "out": "/scratch-shared/scur0941/ace/results/smoke_29160129/base",
+    "seed": 0,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "split": "val",
+    "n": 6,
+    "playbook": "none",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.6666666666666666,
+    "correct": 4,
+    "total": 6,
+    "no_answer": 0,
+    "requested": 6,
+    "format_failure_rate": 0.0
+  },
+  "playbook": {
+    "tokens": 61,
+    "bullets": 0
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 6,
+      "prompt_tokens": 2656,
+      "completion_tokens": 1226,
+      "failed_calls": 0
+    }
+  }
+}

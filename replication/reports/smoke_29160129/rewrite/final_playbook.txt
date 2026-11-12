@@ -1,0 +1,36 @@
+## STRATEGIES & INSIGHTS
+[calc-00001] helpful=6 harmful=0 :: Always verify that the formula is correctly applied and that the inputs are in the appropriate units. When rounding, ensure the result is presented to the required decimal places.
+[fin-00002] helpful=1 harmful=3 :: Understand the financial metrics being calculated and their relevance to the question. This helps in identifying the correct formula and interpretation of results.
+[fin-00021] helpful=1 harmful=0 :: Always ensure that financial metrics like APR are expressed in the correct format (decimal, not percentage) and that the final answer is a plain floating point number without unnecessary symbols or decimal places.
+[fin-00022] helpful=1 harmful=0 :: When using models like Black-Scholes, double-check the computation of critical parameters such as d1, d2, and their corresponding cumulative normal distribution values. These are essential for accurate pricing.
+[fin-00023] helpful=1 harmful=0 :: Always ensure the correct application of the WACC formula, including the proper weighting of equity and debt, and the tax adjustment on the cost of debt. Double-check calculations to avoid rounding errors.
+[fin-00024] helpful=1 harmful=0 :: Always use the correct formula for DSCR, which is Net Operating Income divided by Annual Debt Service Payments. Ensure that the values are in the same units and that the result is presented as a plain floating point number.
+
+## FORMULAS & CALCULATIONS
+[fin-00003] helpful=0 harmful=0 :: P/E Ratio = Market Price per Share / Earnings per Share. This formula is used to evaluate the relative value of a stock based on its earnings.
+[calc-00004] helpful=0 harmful=0 :: Perform calculations with care, ensuring that division and multiplication are executed in the correct order. Use parentheses if necessary to maintain accuracy.
+[calc-00005] helpful=0 harmful=0 :: When given values are already in the correct units, no conversions are necessary. This simplifies the calculation process and reduces the chance of errors.
+
+## CODE SNIPPETS & TEMPLATES
+[calc-00006] helpful=0 harmful=0 :: Use a calculator or spreadsheet to verify manual calculations. This helps in cross-checking results and ensuring accuracy.
+[calc-00007] helpful=0 harmful=0 :: For rounding, use the standard rounding rules: if the next digit is 5 or higher, round up; otherwise, round down. Ensure the final answer matches the required decimal places.
+
+## COMMON MISTAKES TO AVOID
+[calc-00008] helpful=0 harmful=0 :: Avoid using incorrect formulas for financial metrics. Misapplication of formulas can lead to significant errors in the final result.
+[calc-00009] helpful=0 harmful=0 :: Be cautious with unit conversions. Always double-check that all values are in the same unit before performing calculations.
+[calc-00010] helpful=0 harmful=0 :: Do not overlook the rounding instructions. Presenting the answer with the wrong number of decimal places can lead to misinterpretation of the result.
+
+## PROBLEM-SOLVING HEURISTICS
+[calc-00011] helpful=0 harmful=0 :: Break down complex problems into smaller, manageable steps. This helps in identifying and addressing potential errors systematically.
+[calc-00012] helpful=0 harmful=0 :: Use real-world examples to test the validity of your calculations. This ensures that the results make sense in context.
+[calc-00013] helpful=0 harmful=0 :: Always cross-verify the final answer with the given data and the expected outcome. This helps in confirming the accuracy of the solution.
+
+## CONTEXT CLUES & INDICATORS
+[calc-00014] helpful=0 harmful=0 :: Look for keywords such as "per share," "annual earnings," or "market price" to identify the correct formula and units.
+[calc-00015] helpful=0 harmful=0 :: Pay attention to rounding instructions, such as "round to the nearest hundredth" or "round to two decimal places."
+[calc-00016] helpful=0 harmful=0 :: Identify whether the question is asking for a ratio, percentage, or absolute value. This determines the appropriate calculation method.
+
+## OTHERS
+[calc-00017] helpful=0 harmful=0 :: Maintain a clear and organized approach to problem-solving. This reduces the likelihood of confusion and errors.
+[calc-00018] helpful=0 harmful=0 :: Keep a record of all calculations and steps taken. This allows for easy review and correction if needed.
+[calc-00019] helpful=0 harmful=0 :: Stay updated with financial terminology and formulas. This ensures that you are using the most accurate and relevant information.

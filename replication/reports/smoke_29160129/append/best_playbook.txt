@@ -1,0 +1,16 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00001] helpful=0 harmful=0 :: Always verify that the formula is correctly applied and that the inputs are in the appropriate units. When rounding, ensure the result is presented to the required decimal places.
+[sai-00002] helpful=0 harmful=0 :: When the Canadian Dollar appreciates relative to the Argentine Peso, the price level in Argentina should increase due to higher import costs. The correct formula to use is P_1 = P_0 * (S_0 / S_1), not P_1 = P_0 * (S_1 / S_0). Understanding the direction of currency appreciation and its impact on import costs is crucial for accurate calculations.
+[sai-00003] helpful=0 harmful=0 :: APR is typically expressed as a decimal (e.g., 0.65) rather than a percentage (e.g., 65%). Always ensure the final answer is in the correct format as specified by the question.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
