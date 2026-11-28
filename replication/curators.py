@@ -7,7 +7,10 @@ the ACE training loop is identical across conditions, only `curate()` differs.
 """
 import re
 
+import openai
+
 from llm import timed_llm_call
+from utils import count_tokens
 from logger import log_curator_failure
 from playbook_utils import (apply_curator_operations, extract_json_from_text,
                             get_next_global_id, parse_playbook_line)
@@ -52,23 +55,63 @@ Output ONLY the complete updated playbook between <playbook> and </playbook> tag
 """
 
 
+CONTEXT_LEN = 32768       # vLLM --max-model-len in jobs/env.sh
+TOKEN_MARGIN = 1.15       # our cl100k count undercounts Qwen tokens
+MIN_OUTPUT = 2048
+
+
+COMPRESS_NOTE = """
+
+**IMPORTANT:** the playbook below is {size} tokens, over the hard budget of {budget}. Output a version under
+{budget} tokens: merge overlapping bullets and delete redundant, vague or low-value ones. Keep the most useful bullets."""
+
+
+class PromptTooLong(Exception):
+    def __init__(self, room):
+        self.room = room
+
+
 class RewriteCurator:
-    def __init__(self, client, model, max_tokens=4096, api_provider="local"):
+    """enforce_budget: a rewrite over `token_budget` tokens gets one compression retry, then is rejected.
+    Without it the budget in the prompt is only a hint, which the model ignores (pilot: 10.6k vs 8k)."""
+
+    def __init__(self, client, model, max_tokens=4096, api_provider="local", enforce_budget=False):
         self.client, self.model, self.max_tokens, self.api_provider = client, model, max_tokens, api_provider
+        self.enforce_budget = enforce_budget
 
     def curate(self, current_playbook, recent_reflection, question_context, current_step,
                total_samples, token_budget, log_dir=None, call_id="curate",
                next_global_id=1, use_json_mode=False, **_):
-        prompt = REWRITE_PROMPT.format(
-            next_id=next_global_id, token_budget=token_budget, current_step=current_step,
-            total_samples=total_samples, recent_reflection=recent_reflection,
-            current_playbook=current_playbook, question_context=question_context)
-        response, call_info = timed_llm_call(
-            self.client, self.api_provider, self.model, prompt, role="curator",
-            call_id=call_id, max_tokens=self.max_tokens, log_dir=log_dir)
+        def ask(playbook, suffix, call_suffix=""):
+            prompt = REWRITE_PROMPT.format(
+                next_id=next_global_id, token_budget=token_budget, current_step=current_step,
+                total_samples=total_samples, recent_reflection=recent_reflection,
+                current_playbook=playbook, question_context=question_context)
+            if suffix:
+                prompt += suffix
+            room = CONTEXT_LEN - int(count_tokens(prompt) * TOKEN_MARGIN) - 64
+            if room < MIN_OUTPUT:
+                raise PromptTooLong(room)
+            return timed_llm_call(self.client, self.api_provider, self.model, prompt, role="curator",
+                                  call_id=call_id + call_suffix, max_tokens=min(self.max_tokens, room),
+                                  log_dir=log_dir)
 
-        new_playbook = self._extract_playbook(response)
-        problem = self._validate(current_playbook, new_playbook)
+        call_info = {}
+        try:
+            response, call_info = ask(current_playbook, "")
+            new_playbook = self._extract_playbook(response)
+            problem = self._validate(current_playbook, new_playbook)
+            if not problem and self.enforce_budget and count_tokens(new_playbook) > token_budget:
+                note = COMPRESS_NOTE.format(size=count_tokens(new_playbook), budget=token_budget)
+                response, call_info = ask(new_playbook, note, "_compress")
+                new_playbook = self._extract_playbook(response)
+                problem = self._validate(current_playbook, new_playbook)
+                if not problem and count_tokens(new_playbook) > token_budget:
+                    problem = "rewrite_over_budget"
+        except PromptTooLong as e:
+            response, problem = f"(not sent: only {e.room} tokens left in context)", "rewrite_prompt_too_long"
+        except openai.BadRequestError as e:
+            response, problem = str(e), "rewrite_context_error"
         if problem:
             log_curator_failure(log_dir, current_step, problem, response, 0)
             return current_playbook, next_global_id, [], call_info

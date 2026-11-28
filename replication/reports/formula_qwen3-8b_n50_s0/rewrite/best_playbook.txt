@@ -1,0 +1,98 @@
+## STRATEGIES & INSIGHTS
+[calc-00001] helpful=37 harmful=0 :: Always use the correct formula for financial ratios and ensure that the inputs are properly aligned with the formula's requirements. In this case, the P/E Ratio is Market Value per Share divided by EPS.
+[fin-00002] helpful=1 harmful=24 :: Verify that the inputs provided in the question are correctly interpreted and applied to the formula. For example, ensure that Market Value per Share and EPS are clearly identified and not confused with other financial metrics.
+[fin-00003] helpful=0 harmful=0 :: When performing calculations, double-check that the arithmetic operations are executed correctly, especially when dealing with division and multiplication.
+[fin-00004] helpful=0 harmful=0 :: Pay attention to rounding instructions. If the question specifies rounding to a certain decimal place, ensure that the final answer adheres to those instructions.
+[fin-00005] helpful=0 harmful=0 :: Maintain clarity in the final answer by presenting it in the required format, such as including decimal places or using whole numbers as appropriate.
+[fin-00034] helpful=1 harmful=0 :: Understand the economic principles behind financial relationships, such as purchasing power parity (PPP), which governs the relationship between exchange rates and price levels. A depreciation of the domestic currency typically leads to an increase in the domestic price level.
+[fin-00035] helpful=1 harmful=0 :: Recognize that the correct formula for PPP is P_1 = P_0 * (S_0 / S_1) when the exchange rate decreases, reflecting the impact of currency depreciation on domestic price levels.
+[fin-00036] helpful=1 harmful=0 :: Be cautious of assuming direct proportional relationships between exchange rates and price levels. The relationship is often more complex and influenced by factors like inflation differentials and currency appreciation/depreciation.
+[fin-00047] helpful=1 harmful=0 :: Understand that APR is not a simple percentage of the total finance charge over the loan term; it requires a more precise calculation that accounts for the compounding of interest over the year. Always ensure the final answer is in the correct format (decimal or percentage) as specified in the question.
+[fin-00053] helpful=1 harmful=0 :: Recognize that the Black-Scholes model requires precise calculation of d1 and d2, as well as accurate values for the cumulative normal distribution function. Small errors in these terms can lead to significant discrepancies in the final option price.
+[fin-00054] helpful=1 harmful=0 :: Always double-check the calculation of d1 and d2 in the Black-Scholes model, as these terms are highly sensitive to arithmetic errors and rounding.
+[fin-00065] helpful=1 harmful=0 :: Correctly apply the WACC formula, including the tax shield on debt, and ensure that all components are calculated accurately. Pay attention to decimal precision and rounding rules as specified in the question.
+[fin-00068] helpful=1 harmful=0 :: Always use the correct formula for the Debt Service Coverage Ratio (DSCR), which is Net Operating Income divided by Annual Debt Service Payments. Ensure that the inputs are clearly identified and applied to the formula.
+[fin-00069] helpful=2 harmful=0 :: When applying the DSCR formula, ensure that the result is rounded to the nearest hundredth if required, even if the result is a whole number. Present the final answer in the required format as specified in the question.
+[fin-00070] helpful=1 harmful=0 :: Always use the correct formula for GDP (GDP = C + I + G + (X - M)) and ensure that all values are in the same unit before performing calculations. Also, follow formatting instructions, such as rounding to the nearest hundredth if necessary.
+[fin-00073] helpful=1 harmful=0 :: Always use the correct formula for working capital (Current Assets - Current Liabilities) and ensure that the answer is formatted as a floating point number, rounded to the nearest hundredth if necessary.
+[fin-00074] helpful=1 harmful=0 :: Recognize that financial ratios like Net Profit Margin are typically expressed as percentages, not decimals. Ensure that the final answer is formatted as a percentage rounded to two decimal places.
+[fin-00075] helpful=1 harmful=0 :: Always apply the Quick Ratio formula correctly by subtracting inventories from current assets before dividing by current liabilities. Ensure the final answer is formatted to the required decimal precision.
+[fin-00076] helpful=1 harmful=0 :: Always use the correct formula for the Gordon Growth Model (Dividend Discount Model) to calculate the cost of equity: Cost of Equity = (Next Year's Dividend / Current Stock Price) + Growth Rate. Ensure that the growth rate is expressed as a decimal and that the inputs are correctly interpreted.
+[fin-00077] helpful=1 harmful=0 :: When applying the Gordon Growth Model, ensure that the result is rounded to the nearest hundredth if required, even if the result is a whole number. Present the final answer in the required format as specified in the question.
+[fin-00078] helpful=1 harmful=0 :: Always apply the correct formula for the Current Ratio, which is Current Assets divided by Current Liabilities. Ensure that the inputs are clearly identified and applied to the formula. If the result is a whole number, present it as a decimal with two places (e.g., 2.00) if rounding is required.
+[fin-00080] helpful=1 harmful=0 :: Always follow the specific rounding and formatting instructions provided in the question. If the answer is an integer, it may be acceptable to present it with one decimal place (e.g., 2.0) unless the context or instructions require more precision.
+
+## FORMULAS & CALCULATIONS
+[calc-00006] helpful=1 harmful=0 :: The P/E Ratio is calculated as Market Value per Share divided by EPS.
+[calc-00007] helpful=1 harmful=0 :: When calculating financial ratios, ensure that the units of the inputs are consistent. For example, both Market Value per Share and EPS should be in the same currency and time period.
+[calc-00008] helpful=1 harmful=0 :: If the result of a calculation is a whole number, it is acceptable to present it without decimal places unless specified otherwise.
+[calc-00009] helpful=1 harmful=0 :: Use the correct order of operations when performing multi-step calculations to avoid errors in the final result.
+[calc-00010] helpful=1 harmful=0 :: When applying formulas, consider whether the result makes sense in the context of the question. For example, a P/E Ratio of 25.00 indicates that the company's stock is valued at 25 times its earnings.
+[calc-00037] helpful=1 harmful=0 :: Apply the PPP formula correctly: P_1 = P_0 * (S_0 / S_1) when the exchange rate decreases, reflecting the depreciation of the domestic currency and its impact on the price level.
+[calc-00038] helpful=1 harmful=0 :: Use the correct formula for PPP when inflation rates are not provided, focusing on the exchange rate movement and its effect on domestic price levels.
+[calc-00048] helpful=1 harmful=0 :: Apply the correct APR formula, which involves solving for the interest rate over a year using the formula: APR = (Total Finance Charge / Total Amount Financed) * (365 / Number of Days). The result should be expressed as a decimal, not a percentage.
+[calc-00055] helpful=1 harmful=0 :: Apply the Black-Scholes formula with precision, ensuring that d1 and d2 are calculated correctly using the formula: d1 = [ln(S/K) + (r + σ²/2)T] / (σ√T), and d2 = d1 - σ√T.
+[calc-00056] helpful=1 harmful=0 :: Use accurate values for the cumulative normal distribution function (N(d1) and N(d2)) in the Black-Scholes model, ensuring that the standard normal distribution table or a calculator is used for precise values.
+[calc-00066] helpful=1 harmful=0 :: Apply the WACC formula correctly: WACC = (E/V) * Re + (D/V) * Rd * (1 - Tc), ensuring that all components are calculated accurately and that the final result adheres to rounding instructions.
+[calc-00068] helpful=2 harmful=0 :: Apply the DSCR formula correctly: DSCR = Net Operating Income / Annual Debt Service Payments. Ensure that the inputs are clearly identified and applied to the formula.
+[calc-00069] helpful=1 harmful=0 :: When applying the DSCR formula, ensure that the result is rounded to the nearest hundredth if required, even if the result is a whole number. Present the final answer in the required format as specified in the question.
+[calc-00071] helpful=1 harmful=0 :: Apply the GDP formula correctly: GDP = C + I + G + (X - M), ensuring that all values are in the same unit and that the final result is rounded to the nearest hundredth if required.
+[calc-00076] helpful=1 harmful=0 :: Apply the Quick Ratio formula correctly: (Current Assets - Inventories) / Current Liabilities. Ensure that the inputs are clearly identified and applied to the formula.
+[calc-00077] helpful=1 harmful=0 :: When applying the Quick Ratio formula, ensure that the result is rounded to the nearest hundredth if required, even if the result is a whole number. Present the final answer in the required format as specified in the question.
+[calc-00078] helpful=1 harmful=0 :: Apply the Gordon Growth Model formula correctly: Cost of Equity = (Next Year's Dividend / Current Stock Price) + Growth Rate. Ensure that the growth rate is expressed as a decimal and that the inputs are correctly interpreted.
+
+## CODE SNIPPETS & TEMPLATES
+[calc-00011] helpful=0 harmful=0 :: Use a calculator or spreadsheet to verify complex calculations, especially when dealing with large numbers or multiple steps.
+[calc-00012] helpful=0 harmful=0 :: For financial ratios, create a template that includes the formula, input placeholders, and a clear output format to ensure consistency in calculations.
+[calc-00013] helpful=0 harmful=0 :: When writing code for financial calculations, include comments to explain each step of the process, making it easier to review and debug.
+
+## COMMON MISTAKES TO AVOID
+[calc-00014] helpful=1 harmful=0 :: Avoid confusing similar financial terms, such as Market Value per Share and EPS, which are used in different formulas.
+[calc-00015] helpful=1 harmful=0 :: Do not assume that all inputs are in the same units or time period. Always verify that the inputs are compatible with the formula being used.
+[calc-00016] helpful=1 harmful=0 :: Avoid rounding errors by using precise decimal places during intermediate steps and only rounding the final result as instructed.
+[calc-00017] helpful=1 harmful=0 :: Be cautious of division by zero errors, which can occur if the EPS is zero or negative.
+[calc-00018] helpful=1 harmful=0 :: Avoid misinterpreting the question by focusing on the exact wording and ensuring that all required inputs are included in the calculation.
+[calc-00039] helpful=1 harmful=0 :: Avoid assuming a direct proportional relationship between exchange rates and price levels. Instead, consider the economic principles like PPP and inflation differentials.
+[calc-00040] helpful=1 harmful=0 :: Be careful not to apply the wrong formula when dealing with currency depreciation and its impact on domestic price levels.
+[calc-00049] helpful=1 harmful=0 :: Avoid using a percentage-based calculation for APR, as it requires a more precise method that accounts for periodic compounding of interest. Ensure the final answer is in decimal format as required.
+[calc-00057] helpful=1 harmful=0 :: Avoid errors in the calculation of d1 and d2 in the Black-Scholes model, as these terms are highly sensitive to arithmetic and rounding errors.
+[calc-00058] helpful=1 harmful=0 :: Avoid using incorrect approximations for the cumulative normal distribution function in the Black-Scholes model, as this can lead to significant errors in the final option price.
+
+## PROBLEM-SOLVING HEURISTICS
+[calc-00019] helpful=1 harmful=0 :: Start by identifying the key elements of the question, such as the financial ratio being asked and the inputs provided.
+[calc-00020] helpful=1 harmful=0 :: Break down the problem into smaller steps, such as identifying the formula, applying the inputs, and performing the calculation.
+[calc-00021] helpful=1 harmful=0 :: Use the process of elimination to rule out incorrect formulas or interpretations of the question.
+[calc-00022] helpful=1 harmful=0 :: If unsure about a formula, refer to standard financial definitions or consult a reliable source to confirm its accuracy.
+[calc-00023] helpful=1 harmful=0 :: Always cross-check the final answer with the expected format and ensure that it aligns with the question's requirements.
+[calc-00041] helpful=1 harmful=0 :: Consider the economic context of the question, such as the impact of currency depreciation on domestic price levels, and apply the correct formula accordingly.
+[calc-00042] helpful=1 harmful=0 :: When dealing with exchange rates and price levels, focus on the direction of currency movement and its implications for domestic inflation.
+[calc-00050] helpful=1 harmful=0 :: When calculating APR, ensure that the formula accounts for periodic compounding and that the final answer is in decimal format as required by the question.
+[calc-00059] helpful=1 harmful=0 :: When applying the Black-Scholes model, ensure that the formula is applied step-by-step, with careful attention to the calculation of d1 and d2.
+[calc-00060] helpful=1 harmful=0 :: When using the Black-Scholes model, verify the cumulative normal distribution values using a reliable method or tool to ensure accuracy.
+
+## CONTEXT CLUES & INDICATORS
+[calc-00024] helpful=1 harmful=0 :: Look for keywords in the question that indicate the type of calculation required, such as "ratio," "percentage," or "return."
+[calc-00025] helpful=1 harmful=0 :: Identify the financial metric being asked for, such as P/E Ratio, ROE, or EPS, and use the corresponding formula.
+[calc-00026] helpful=1 harmful=0 :: Pay attention to any additional instructions, such as rounding, decimal places, or formatting requirements.
+[calc-00027] helpful=1 harmful=0 :: Use context clues from the question to determine whether the inputs are in the correct units or time period.
+[calc-00028] helpful=1 harmful=0 :: If the question provides multiple data points, ensure that the correct ones are used in the calculation and that the rest are ignored.
+[calc-00043] helpful=1 harmful=0 :: Look for indicators of currency depreciation or appreciation, such as changes in exchange rates, and consider their impact on domestic price levels.
+[calc-00044] helpful=1 harmful=0 :: Identify whether the question involves PPP or other economic principles that govern the relationship between exchange rates and price levels.
+[calc-00051] helpful=1 harmful=0 :: Look for indicators of APR calculation, such as total finance charge, total amount financed, and loan term, and apply the correct formula accordingly.
+[calc-00061] helpful=1 harmful=0 :: Look for indicators of Black-Scholes model application, such as stock price, strike price, risk-free rate, time to expiration, and volatility, and ensure that the correct formula is used.
+[calc-00062] helpful=1 harmful=0 :: Identify whether the question involves the Black-Scholes model and ensure that the correct parameters are used in the calculation.
+
+## OTHERS
+[calc-00029] helpful=0 harmful=0 :: Keep a record of commonly used formulas and their applications to improve speed and accuracy in future calculations.
+[calc-00030] helpful=0 harmful=0 :: Practice regularly with different types of financial problems to build familiarity with various formulas and their uses.
+[calc-00031] helpful=0 harmful=0 :: Use visual aids, such as charts or graphs, to better understand the relationships between financial metrics.
+[calc-00032] helpful=0 harmful=0 :: Stay updated on financial terminology and concepts to avoid confusion with similar terms.
+[calc-00033] helpful=0 harmful=0 :: Collaborate with others to review and validate calculations, especially for complex or high-stakes problems.
+[calc-00045] helpful=1 harmful=0 :: Continuously refine your understanding of economic principles like PPP to improve accuracy in financial calculations.
+[calc-00046] helpful=1 harmful=0 :: Regularly review and update your playbook to incorporate new insights and correct past mistakes.
+[calc-00052] helpful=1 harmful=0 :: Regularly review and update your understanding of APR calculation methods to avoid common errors and ensure accurate results.
+[calc-00063] helpful=1 harmful=0 :: Regularly review and update your understanding of the Black-Scholes model to avoid common errors and ensure accurate results.
+[calc-00064] helpful=1 harmful=0 :: Continuously refine your understanding of the Black-Scholes model and its parameters to improve accuracy in financial calculations.
+[calc-00067] helpful=1 harmful=0 :: Regularly review and update your understanding of WACC calculation methods to avoid common errors and ensure accurate results.
+[calc-00072] helpful=1 harmful=0 :: Regularly review and update your understanding of GDP calculation methods to avoid common errors and ensure accurate results.
+[calc-00078] helpful=1 harmful=0 :: Regularly review and update your understanding of Quick Ratio calculation methods to avoid common errors and ensure accurate results.

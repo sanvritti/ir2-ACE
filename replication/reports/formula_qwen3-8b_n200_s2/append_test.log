@@ -1,0 +1,619 @@
+Loaded 200 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/formula_test.jsonl
+
+========================================
+EVALUATING TEST SET - 200 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...
+[GENERATOR] Starting call test_eval_3...
+[GENERATOR] Starting call test_eval_4...
+[GENERATOR] Starting call test_eval_5...
+[GENERATOR] Starting call test_eval_6...
+[GENERATOR] Starting call test_eval_7...
+[GENERATOR] Starting call test_eval_8...
+[GENERATOR] Starting call test_eval_9...
+[GENERATOR] Starting call test_eval_10...[GENERATOR] Starting call test_eval_11...
+
+[GENERATOR] Starting call test_eval_12...
+[GENERATOR] Starting call test_eval_13...
+[GENERATOR] Starting call test_eval_14...
+[GENERATOR] Starting call test_eval_15...
+[GENERATOR] Call test_eval_6 completed in 4.07s
+[LOG] generator call logged to generator_test_eval_6_20261117_192511_969.json
+[GENERATOR] Starting call test_eval_16...
+[GENERATOR] Call test_eval_12 completed in 4.90s
+[LOG] generator call logged to generator_test_eval_12_20261117_192512_803.json
+[GENERATOR] Starting call test_eval_17...
+[GENERATOR] Call test_eval_0 completed in 5.03s
+[LOG] generator call logged to generator_test_eval_0_20261117_192512_922.json
+[GENERATOR] Starting call test_eval_18...
+[GENERATOR] Call test_eval_7 completed in 5.23s[GENERATOR] Call test_eval_15 completed in 5.23s
+
+[LOG] generator call logged to generator_test_eval_15_20261117_192513_132.json
+[GENERATOR] Starting call test_eval_19...
+[LOG] generator call logged to generator_test_eval_7_20261117_192513_132.json
+[GENERATOR] Starting call test_eval_20...
+[GENERATOR] Call test_eval_11 completed in 5.26s
+[LOG] generator call logged to generator_test_eval_11_20261117_192513_156.json
+[GENERATOR] Starting call test_eval_21...
+[GENERATOR] Call test_eval_8 completed in 5.70s
+[LOG] generator call logged to generator_test_eval_8_20261117_192513_596.json
+[GENERATOR] Starting call test_eval_22...
+[GENERATOR] Call test_eval_4 completed in 5.83s
+[LOG] generator call logged to generator_test_eval_4_20261117_192513_722.json
+[GENERATOR] Starting call test_eval_23...
+[GENERATOR] Call test_eval_14 completed in 6.31s
+[LOG] generator call logged to generator_test_eval_14_20261117_192514_204.json
+[GENERATOR] Starting call test_eval_24...
+[GENERATOR] Call test_eval_10 completed in 6.43s
+[LOG] generator call logged to generator_test_eval_10_20261117_192514_329.json
+[GENERATOR] Starting call test_eval_25...
+[GENERATOR] Call test_eval_5 completed in 6.75s
+[LOG] generator call logged to generator_test_eval_5_20261117_192514_642.json
+[GENERATOR] Starting call test_eval_26...
+[GENERATOR] Call test_eval_3 completed in 7.06s
+[LOG] generator call logged to generator_test_eval_3_20261117_192514_954.json
+[GENERATOR] Starting call test_eval_27...
+[GENERATOR] Call test_eval_1 completed in 7.91s
+[LOG] generator call logged to generator_test_eval_1_20261117_192515_806.json
+[GENERATOR] Starting call test_eval_28...
+[GENERATOR] Call test_eval_9 completed in 8.19s
+[LOG] generator call logged to generator_test_eval_9_20261117_192516_089.json
+[GENERATOR] Starting call test_eval_29...
+[GENERATOR] Call test_eval_13 completed in 8.98s
+[LOG] generator call logged to generator_test_eval_13_20261117_192516_883.json
+[GENERATOR] Starting call test_eval_30...
+[GENERATOR] Call test_eval_18 completed in 4.82s
+[LOG] generator call logged to generator_test_eval_18_20261117_192517_743.json
+[GENERATOR] Starting call test_eval_31...
+[GENERATOR] Call test_eval_16 completed in 6.37s
+[LOG] generator call logged to generator_test_eval_16_20261117_192518_339.json
+[GENERATOR] Starting call test_eval_32...
+[GENERATOR] Call test_eval_17 completed in 5.96s
+[LOG] generator call logged to generator_test_eval_17_20261117_192518_766.json
+[GENERATOR] Starting call test_eval_33...
+[GENERATOR] Call test_eval_21 completed in 6.13s
+[LOG] generator call logged to generator_test_eval_21_20261117_192519_287.json
+[GENERATOR] Starting call test_eval_34...
+[GENERATOR] Call test_eval_28 completed in 3.64s
+[LOG] generator call logged to generator_test_eval_28_20261117_192519_478.json
+[GENERATOR] Starting call test_eval_35...
+[GENERATOR] Call test_eval_27 completed in 4.57s
+[LOG] generator call logged to generator_test_eval_27_20261117_192519_524.json
+[GENERATOR] Starting call test_eval_36...
+[GENERATOR] Call test_eval_24 completed in 5.71s
+[LOG] generator call logged to generator_test_eval_24_20261117_192519_913.json
+[GENERATOR] Starting call test_eval_37...
+[GENERATOR] Call test_eval_22 completed in 6.35s
+[LOG] generator call logged to generator_test_eval_22_20261117_192519_951.json
+[GENERATOR] Starting call test_eval_38...
+[GENERATOR] Call test_eval_2 completed in 12.14s
+[LOG] generator call logged to generator_test_eval_2_20261117_192520_037.json
+[GENERATOR] Starting call test_eval_39...
+[GENERATOR] Call test_eval_19 completed in 7.00s
+[LOG] generator call logged to generator_test_eval_19_20261117_192520_138.json
+[GENERATOR] Starting call test_eval_40...
+[GENERATOR] Call test_eval_26 completed in 5.93s
+[LOG] generator call logged to generator_test_eval_26_20261117_192520_572.json
+[GENERATOR] Starting call test_eval_41...
+[GENERATOR] Call test_eval_25 completed in 6.37s
+[LOG] generator call logged to generator_test_eval_25_20261117_192520_703.json
+[GENERATOR] Starting call test_eval_42...
+[GENERATOR] Call test_eval_23 completed in 7.58s
+[LOG] generator call logged to generator_test_eval_23_20261117_192521_305.json
+[GENERATOR] Starting call test_eval_43...
+[GENERATOR] Call test_eval_20 completed in 8.31s
+[LOG] generator call logged to generator_test_eval_20_20261117_192521_440.json
+[GENERATOR] Starting call test_eval_44...
+[GENERATOR] Call test_eval_30 completed in 5.69s
+[LOG] generator call logged to generator_test_eval_30_20261117_192522_572.json
+[GENERATOR] Starting call test_eval_45...
+[GENERATOR] Call test_eval_29 completed in 6.77s
+[LOG] generator call logged to generator_test_eval_29_20261117_192522_860.json
+[GENERATOR] Starting call test_eval_46...
+[GENERATOR] Call test_eval_32 completed in 4.79s
+[LOG] generator call logged to generator_test_eval_32_20261117_192523_128.json
+[GENERATOR] Starting call test_eval_47...
+[GENERATOR] Call test_eval_36 completed in 4.70s
+[LOG] generator call logged to generator_test_eval_36_20261117_192524_222.json
+[GENERATOR] Starting call test_eval_48...
+[GENERATOR] Call test_eval_33 completed in 5.72s
+[LOG] generator call logged to generator_test_eval_33_20261117_192524_484.json
+[GENERATOR] Starting call test_eval_49...
+[GENERATOR] Call test_eval_35 completed in 5.03s
+[LOG] generator call logged to generator_test_eval_35_20261117_192524_507.json
+[GENERATOR] Starting call test_eval_50...
+[GENERATOR] Call test_eval_37 completed in 4.85s
+[LOG] generator call logged to generator_test_eval_37_20261117_192524_764.json
+[GENERATOR] Starting call test_eval_51...
+[GENERATOR] Call test_eval_39 completed in 4.77s
+[LOG] generator call logged to generator_test_eval_39_20261117_192524_812.json
+[GENERATOR] Starting call test_eval_52...
+[GENERATOR] Call test_eval_34 completed in 5.59s
+[LOG] generator call logged to generator_test_eval_34_20261117_192524_873.json
+[GENERATOR] Starting call test_eval_53...
+[GENERATOR] Call test_eval_42 completed in 4.53s
+[LOG] generator call logged to generator_test_eval_42_20261117_192525_236.json
+[GENERATOR] Starting call test_eval_54...
+[GENERATOR] Call test_eval_38 completed in 5.66s
+[LOG] generator call logged to generator_test_eval_38_20261117_192525_609.json
+[GENERATOR] Starting call test_eval_55...
+[GENERATOR] Call test_eval_41 completed in 5.75s
+[LOG] generator call logged to generator_test_eval_41_20261117_192526_319.json
+[GENERATOR] Starting call test_eval_56...
+[GENERATOR] Call test_eval_31 completed in 8.60s
+[LOG] generator call logged to generator_test_eval_31_20261117_192526_341.json
+[GENERATOR] Starting call test_eval_57...
+[GENERATOR] Call test_eval_46 completed in 4.46s
+[LOG] generator call logged to generator_test_eval_46_20261117_192527_317.json
+[GENERATOR] Starting call test_eval_58...
+[GENERATOR] Call test_eval_44 completed in 5.90s
+[LOG] generator call logged to generator_test_eval_44_20261117_192527_338.json
+[GENERATOR] Starting call test_eval_59...
+[GENERATOR] Call test_eval_40 completed in 7.32s
+[LOG] generator call logged to generator_test_eval_40_20261117_192527_458.json
+[GENERATOR] Starting call test_eval_60...
+[GENERATOR] Call test_eval_48 completed in 3.71s
+[LOG] generator call logged to generator_test_eval_48_20261117_192527_935.json
+[GENERATOR] Starting call test_eval_61...
+[GENERATOR] Call test_eval_43 completed in 6.76s
+[LOG] generator call logged to generator_test_eval_43_20261117_192528_066.json
+[GENERATOR] Starting call test_eval_62...
+[GENERATOR] Call test_eval_55 completed in 3.12s
+[LOG] generator call logged to generator_test_eval_55_20261117_192528_727.json
+[GENERATOR] Starting call test_eval_63...
+[GENERATOR] Call test_eval_49 completed in 4.41s
+[LOG] generator call logged to generator_test_eval_49_20261117_192528_895.json
+[GENERATOR] Starting call test_eval_64...
+[GENERATOR] Call test_eval_47 completed in 6.09s
+[LOG] generator call logged to generator_test_eval_47_20261117_192529_220.json
+[GENERATOR] Starting call test_eval_65...
+Progress: 50/200, Accuracy: 0.680
+[GENERATOR] Call test_eval_53 completed in 4.54s
+[LOG] generator call logged to generator_test_eval_53_20261117_192529_410.json
+[GENERATOR] Starting call test_eval_66...
+[GENERATOR] Call test_eval_52 completed in 5.24s
+[LOG] generator call logged to generator_test_eval_52_20261117_192530_052.json
+[GENERATOR] Starting call test_eval_67...
+[GENERATOR] Call test_eval_51 completed in 5.48s
+[LOG] generator call logged to generator_test_eval_51_20261117_192530_245.json
+[GENERATOR] Starting call test_eval_68...
+[GENERATOR] Call test_eval_45 completed in 7.83s
+[LOG] generator call logged to generator_test_eval_45_20261117_192530_404.json
+[GENERATOR] Starting call test_eval_69...
+[GENERATOR] Call test_eval_57 completed in 4.46s
+[LOG] generator call logged to generator_test_eval_57_20261117_192530_805.json
+[GENERATOR] Starting call test_eval_70...
+[GENERATOR] Call test_eval_54 completed in 5.79s
+[GENERATOR] Call test_eval_58 completed in 3.83s
+[GENERATOR] Call test_eval_59 completed in 4.11s
+[LOG] generator call logged to generator_test_eval_54_20261117_192531_024.json
+[GENERATOR] Starting call test_eval_71...[LOG] generator call logged to generator_test_eval_58_20261117_192531_148.json
+
+[GENERATOR] Starting call test_eval_72...[LOG] generator call logged to generator_test_eval_59_20261117_192531_446.json
+
+[GENERATOR] Starting call test_eval_73...
+[GENERATOR] Call test_eval_61 completed in 4.35s
+[GENERATOR] Call test_eval_62 completed in 4.45s
+[GENERATOR] Call test_eval_60 completed in 5.43s
+[LOG] generator call logged to generator_test_eval_61_20261117_192532_290.json
+[GENERATOR] Starting call test_eval_74...[LOG] generator call logged to generator_test_eval_62_20261117_192532_520.json
+
+[LOG] generator call logged to generator_test_eval_60_20261117_192532_888.json[GENERATOR] Starting call test_eval_75...
+[GENERATOR] Starting call test_eval_76...
+
+[GENERATOR] Call test_eval_56 completed in 7.30s
+[GENERATOR] Call test_eval_63 completed in 5.35s
+[GENERATOR] Call test_eval_68 completed in 4.16s
+[GENERATOR] Call test_eval_64 completed in 5.71s
+[GENERATOR] Call test_eval_69 completed in 4.22s
+[GENERATOR] Call test_eval_65 completed in 5.54s[LOG] generator call logged to generator_test_eval_56_20261117_192533_618.json
+
+[GENERATOR] Starting call test_eval_77...[LOG] generator call logged to generator_test_eval_68_20261117_192534_409.json[LOG] generator call logged to generator_test_eval_63_20261117_192534_078.json
+
+
+[LOG] generator call logged to generator_test_eval_64_20261117_192534_601.json
+[GENERATOR] Starting call test_eval_78...[GENERATOR] Starting call test_eval_79...[GENERATOR] Starting call test_eval_80...
+
+
+[LOG] generator call logged to generator_test_eval_69_20261117_192534_624.json
+[LOG] generator call logged to generator_test_eval_65_20261117_192534_766.json[GENERATOR] Starting call test_eval_81...
+
+[GENERATOR] Starting call test_eval_82...
+[GENERATOR] Call test_eval_66 completed in 5.91s
+[LOG] generator call logged to generator_test_eval_66_20261117_192535_321.json
+[GENERATOR] Starting call test_eval_83...
+[GENERATOR] Call test_eval_73 completed in 4.22s
+[LOG] generator call logged to generator_test_eval_73_20261117_192535_808.json
+[GENERATOR] Starting call test_eval_84...
+[GENERATOR] Call test_eval_70 completed in 5.30s
+[LOG] generator call logged to generator_test_eval_70_20261117_192536_105.json
+[GENERATOR] Starting call test_eval_85...
+[GENERATOR] Call test_eval_50 completed in 11.83s
+[LOG] generator call logged to generator_test_eval_50_20261117_192536_337.json
+[GENERATOR] Starting call test_eval_86...
+[GENERATOR] Call test_eval_72 completed in 5.32s
+[LOG] generator call logged to generator_test_eval_72_20261117_192536_907.json
+[GENERATOR] Starting call test_eval_87...
+[GENERATOR] Call test_eval_75 completed in 4.37s
+[LOG] generator call logged to generator_test_eval_75_20261117_192537_286.json
+[GENERATOR] Starting call test_eval_88...
+[GENERATOR] Call test_eval_71 completed in 5.72s
+[LOG] generator call logged to generator_test_eval_71_20261117_192537_308.json
+[GENERATOR] Starting call test_eval_89...
+[GENERATOR] Call test_eval_76 completed in 4.58s
+[LOG] generator call logged to generator_test_eval_76_20261117_192537_498.json
+[GENERATOR] Starting call test_eval_90...
+[GENERATOR] Call test_eval_81 completed in 3.34s
+[LOG] generator call logged to generator_test_eval_81_20261117_192538_115.json
+[GENERATOR] Starting call test_eval_91...
+[GENERATOR] Call test_eval_77 completed in 3.74s
+[LOG] generator call logged to generator_test_eval_77_20261117_192538_502.json
+[GENERATOR] Starting call test_eval_92...
+[GENERATOR] Call test_eval_67 completed in 8.83s
+[LOG] generator call logged to generator_test_eval_67_20261117_192538_887.json
+[GENERATOR] Starting call test_eval_93...
+[GENERATOR] Call test_eval_74 completed in 6.17s
+[LOG] generator call logged to generator_test_eval_74_20261117_192539_091.json
+[GENERATOR] Starting call test_eval_94...
+[GENERATOR] Call test_eval_80 completed in 4.49s
+[LOG] generator call logged to generator_test_eval_80_20261117_192539_259.json
+[GENERATOR] Starting call test_eval_95...
+[GENERATOR] Call test_eval_78 completed in 5.95s
+[LOG] generator call logged to generator_test_eval_78_20261117_192540_718.json
+[GENERATOR] Starting call test_eval_96...
+[GENERATOR] Call test_eval_79 completed in 6.42s
+[LOG] generator call logged to generator_test_eval_79_20261117_192541_189.json
+[GENERATOR] Starting call test_eval_97...
+[GENERATOR] Call test_eval_87 completed in 5.18s
+[LOG] generator call logged to generator_test_eval_87_20261117_192542_091.json
+[GENERATOR] Starting call test_eval_98...
+[GENERATOR] Call test_eval_89 completed in 4.95s
+[LOG] generator call logged to generator_test_eval_89_20261117_192542_256.json
+[GENERATOR] Starting call test_eval_99...
+[GENERATOR] Call test_eval_93 completed in 3.60s
+[LOG] generator call logged to generator_test_eval_93_20261117_192542_488.json
+[GENERATOR] Starting call test_eval_100...
+[GENERATOR] Call test_eval_90 completed in 5.10s
+[LOG] generator call logged to generator_test_eval_90_20261117_192542_601.json
+[GENERATOR] Starting call test_eval_101...
+[GENERATOR] Call test_eval_88 completed in 5.73s
+[LOG] generator call logged to generator_test_eval_88_20261117_192543_019.json
+[GENERATOR] Starting call test_eval_102...
+[GENERATOR] Call test_eval_86 completed in 7.34s
+[LOG] generator call logged to generator_test_eval_86_20261117_192543_676.json
+[GENERATOR] Starting call test_eval_103...
+[GENERATOR] Call test_eval_91 completed in 5.72s
+[LOG] generator call logged to generator_test_eval_91_20261117_192543_835.json
+[GENERATOR] Starting call test_eval_104...
+[GENERATOR] Call test_eval_92 completed in 5.47s
+[LOG] generator call logged to generator_test_eval_92_20261117_192543_973.json
+[GENERATOR] Starting call test_eval_105...
+[GENERATOR] Call test_eval_96 completed in 4.14s
+[LOG] generator call logged to generator_test_eval_96_20261117_192544_857.json
+[GENERATOR] Starting call test_eval_106...
+[GENERATOR] Call test_eval_94 completed in 5.90s
+[LOG] generator call logged to generator_test_eval_94_20261117_192544_989.json
+[GENERATOR] Starting call test_eval_107...
+[GENERATOR] Call test_eval_98 completed in 3.48s
+[GENERATOR] Call test_eval_83 completed in 10.45s
+[LOG] generator call logged to generator_test_eval_98_20261117_192545_571.json
+[GENERATOR] Starting call test_eval_108...
+[LOG] generator call logged to generator_test_eval_83_20261117_192545_770.json
+[GENERATOR] Starting call test_eval_109...
+[GENERATOR] Call test_eval_84 completed in 10.28s
+[LOG] generator call logged to generator_test_eval_84_20261117_192546_090.json
+[GENERATOR] Starting call test_eval_110...
+[GENERATOR] Call test_eval_99 completed in 3.89s
+[LOG] generator call logged to generator_test_eval_99_20261117_192546_148.json
+[GENERATOR] Starting call test_eval_111...
+[GENERATOR] Call test_eval_97 completed in 6.08s
+[LOG] generator call logged to generator_test_eval_97_20261117_192547_269.json
+[GENERATOR] Starting call test_eval_112...
+[GENERATOR] Call test_eval_101 completed in 5.00s[GENERATOR] Call test_eval_103 completed in 4.27s
+
+[LOG] generator call logged to generator_test_eval_103_20261117_192548_592.json
+[GENERATOR] Starting call test_eval_113...
+[LOG] generator call logged to generator_test_eval_101_20261117_192548_592.json
+[GENERATOR] Starting call test_eval_114...
+[GENERATOR] Call test_eval_102 completed in 5.64s
+[LOG] generator call logged to generator_test_eval_102_20261117_192548_656.json
+[GENERATOR] Starting call test_eval_115...Progress: 100/200, Accuracy: 0.740
+
+[GENERATOR] Call test_eval_85 completed in 13.23s
+[LOG] generator call logged to generator_test_eval_85_20261117_192549_339.json
+[GENERATOR] Starting call test_eval_116...
+[GENERATOR] Call test_eval_106 completed in 5.73s
+[LOG] generator call logged to generator_test_eval_106_20261117_192550_583.json
+[GENERATOR] Starting call test_eval_117...
+[GENERATOR] Call test_eval_107 completed in 5.71s
+[LOG] generator call logged to generator_test_eval_107_20261117_192550_703.json
+[GENERATOR] Starting call test_eval_118...
+[GENERATOR] Call test_eval_100 completed in 8.29s[GENERATOR] Call test_eval_95 completed in 11.52s
+
+[LOG] generator call logged to generator_test_eval_100_20261117_192550_780.json
+[GENERATOR] Starting call test_eval_119...
+[LOG] generator call logged to generator_test_eval_95_20261117_192550_780.json
+[GENERATOR] Starting call test_eval_120...
+[GENERATOR] Call test_eval_104 completed in 7.00s
+[LOG] generator call logged to generator_test_eval_104_20261117_192550_838.json
+[GENERATOR] Starting call test_eval_121...
+[GENERATOR] Call test_eval_110 completed in 6.07s
+[LOG] generator call logged to generator_test_eval_110_20261117_192552_157.json
+[GENERATOR] Starting call test_eval_122...
+[GENERATOR] Call test_eval_112 completed in 4.96s
+[LOG] generator call logged to generator_test_eval_112_20261117_192552_233.json
+[GENERATOR] Starting call test_eval_123...
+[GENERATOR] Call test_eval_111 completed in 6.33s
+[LOG] generator call logged to generator_test_eval_111_20261117_192552_476.json
+[GENERATOR] Starting call test_eval_124...
+[GENERATOR] Call test_eval_113 completed in 3.91s
+[LOG] generator call logged to generator_test_eval_113_20261117_192552_499.json
+[GENERATOR] Starting call test_eval_125...
+[GENERATOR] Call test_eval_105 completed in 8.98s
+[LOG] generator call logged to generator_test_eval_105_20261117_192552_955.json
+[GENERATOR] Starting call test_eval_126...
+[GENERATOR] Call test_eval_116 completed in 3.84s
+[LOG] generator call logged to generator_test_eval_116_20261117_192553_180.json
+[GENERATOR] Starting call test_eval_127...
+[GENERATOR] Call test_eval_118 completed in 3.20s
+[LOG] generator call logged to generator_test_eval_118_20261117_192553_909.json
+[GENERATOR] Starting call test_eval_128...
+[GENERATOR] Call test_eval_115 completed in 5.84s
+[LOG] generator call logged to generator_test_eval_115_20261117_192554_497.json
+[GENERATOR] Starting call test_eval_129...
+[GENERATOR] Call test_eval_120 completed in 3.98s
+[LOG] generator call logged to generator_test_eval_120_20261117_192554_764.json
+[GENERATOR] Starting call test_eval_130...
+[GENERATOR] Call test_eval_119 completed in 4.37s
+[LOG] generator call logged to generator_test_eval_119_20261117_192555_155.json
+[GENERATOR] Starting call test_eval_131...
+[GENERATOR] Call test_eval_114 completed in 6.67s
+[LOG] generator call logged to generator_test_eval_114_20261117_192555_262.json
+[GENERATOR] Starting call test_eval_132...
+[GENERATOR] Call test_eval_121 completed in 4.89s
+[LOG] generator call logged to generator_test_eval_121_20261117_192555_730.json
+[GENERATOR] Starting call test_eval_133...
+[GENERATOR] Call test_eval_109 completed in 10.39s
+[LOG] generator call logged to generator_test_eval_109_20261117_192556_302.json
+[GENERATOR] Starting call test_eval_134...
+[GENERATOR] Call test_eval_126 completed in 4.12s
+[LOG] generator call logged to generator_test_eval_126_20261117_192557_075.json
+[GENERATOR] Starting call test_eval_135...
+[GENERATOR] Call test_eval_108 completed in 11.49s
+[LOG] generator call logged to generator_test_eval_108_20261117_192557_405.json
+[GENERATOR] Starting call test_eval_136...
+[GENERATOR] Call test_eval_117 completed in 7.71s
+[LOG] generator call logged to generator_test_eval_117_20261117_192558_295.json
+[GENERATOR] Starting call test_eval_137...
+[GENERATOR] Call test_eval_122 completed in 6.21s
+[LOG] generator call logged to generator_test_eval_122_20261117_192558_363.json
+[GENERATOR] Starting call test_eval_138...
+[GENERATOR] Call test_eval_123 completed in 6.48s
+[LOG] generator call logged to generator_test_eval_123_20261117_192558_712.json
+[GENERATOR] Starting call test_eval_139...
+[GENERATOR] Call test_eval_129 completed in 4.39s
+[LOG] generator call logged to generator_test_eval_129_20261117_192558_887.json
+[GENERATOR] Starting call test_eval_140...
+[GENERATOR] Call test_eval_127 completed in 6.09s
+[LOG] generator call logged to generator_test_eval_127_20261117_192559_269.json
+[GENERATOR] Starting call test_eval_141...
+[GENERATOR] Call test_eval_124 completed in 7.13s
+[GENERATOR] Call test_eval_131 completed in 5.55s
+[GENERATOR] Call test_eval_133 completed in 5.02s
+[GENERATOR] Call test_eval_130 completed in 6.04s
+[GENERATOR] Call test_eval_125 completed in 8.35s
+[GENERATOR] Call test_eval_134 completed in 4.85s
+[GENERATOR] Call test_eval_135 completed in 4.15s
+[GENERATOR] Call test_eval_128 completed in 7.34s
+[GENERATOR] Call test_eval_140 completed in 2.76s
+[GENERATOR] Call test_eval_138 completed in 3.66s
+[GENERATOR] Call test_eval_132 completed in 7.12s
+[LOG] generator call logged to generator_test_eval_124_20261117_192559_605.json
+[GENERATOR] Starting call test_eval_142...[LOG] generator call logged to generator_test_eval_131_20261117_192600_708.json[LOG] generator call logged to generator_test_eval_133_20261117_192600_755.json
+
+
+[GENERATOR] Starting call test_eval_143...[LOG] generator call logged to generator_test_eval_134_20261117_192601_155.json[LOG] generator call logged to generator_test_eval_130_20261117_192600_801.json[LOG] generator call logged to generator_test_eval_125_20261117_192600_847.json
+
+[GENERATOR] Starting call test_eval_144...
+
+
+[LOG] generator call logged to generator_test_eval_132_20261117_192602_382.json[LOG] generator call logged to generator_test_eval_140_20261117_192601_649.json
+[GENERATOR] Starting call test_eval_145...[GENERATOR] Starting call test_eval_146...[GENERATOR] Starting call test_eval_147...
+
+[GENERATOR] Starting call test_eval_148...
+[LOG] generator call logged to generator_test_eval_135_20261117_192601_228.json
+
+[GENERATOR] Starting call test_eval_149...[LOG] generator call logged to generator_test_eval_128_20261117_192601_251.json
+
+[LOG] generator call logged to generator_test_eval_138_20261117_192602_021.json
+[GENERATOR] Starting call test_eval_150...
+[GENERATOR] Starting call test_eval_151...
+[GENERATOR] Starting call test_eval_152...
+
+[GENERATOR] Call test_eval_136 completed in 5.86s
+[LOG] generator call logged to generator_test_eval_136_20261117_192603_266.json
+[GENERATOR] Starting call test_eval_153...
+[GENERATOR] Call test_eval_141 completed in 4.66s[GENERATOR] Call test_eval_139 completed in 5.22s[GENERATOR] Call test_eval_137 completed in 5.63s
+
+
+[LOG] generator call logged to generator_test_eval_139_20261117_192603_930.json
+[GENERATOR] Starting call test_eval_154...[LOG] generator call logged to generator_test_eval_141_20261117_192603_930.json
+
+[GENERATOR] Starting call test_eval_155...
+[LOG] generator call logged to generator_test_eval_137_20261117_192603_930.json
+[GENERATOR] Starting call test_eval_156...
+[GENERATOR] Call test_eval_145 completed in 3.91s
+[LOG] generator call logged to generator_test_eval_145_20261117_192606_416.json
+[GENERATOR] Starting call test_eval_157...
+[GENERATOR] Call test_eval_142 completed in 4.76s
+[LOG] generator call logged to generator_test_eval_142_20261117_192607_251.json
+[GENERATOR] Starting call test_eval_158...
+[GENERATOR] Call test_eval_150 completed in 4.79s
+[LOG] generator call logged to generator_test_eval_150_20261117_192607_294.json
+[GENERATOR] Starting call test_eval_159...
+[GENERATOR] Call test_eval_151 completed in 4.81s
+[LOG] generator call logged to generator_test_eval_151_20261117_192607_314.json
+[GENERATOR] Starting call test_eval_160...
+[GENERATOR] Call test_eval_144 completed in 4.90s
+[LOG] generator call logged to generator_test_eval_144_20261117_192607_399.json
+[GENERATOR] Starting call test_eval_161...
+[GENERATOR] Call test_eval_147 completed in 5.01s
+[LOG] generator call logged to generator_test_eval_147_20261117_192607_513.json
+[GENERATOR] Starting call test_eval_162...
+[GENERATOR] Call test_eval_148 completed in 5.55s[GENERATOR] Call test_eval_149 completed in 5.55s
+
+[LOG] generator call logged to generator_test_eval_148_20261117_192608_051.json
+[GENERATOR] Starting call test_eval_163...
+[LOG] generator call logged to generator_test_eval_149_20261117_192608_051.json
+[GENERATOR] Starting call test_eval_164...
+[GENERATOR] Call test_eval_153 completed in 4.96s
+[LOG] generator call logged to generator_test_eval_153_20261117_192608_225.json
+[GENERATOR] Starting call test_eval_165...Progress: 150/200, Accuracy: 0.740
+
+[GENERATOR] Call test_eval_155 completed in 4.48s
+[LOG] generator call logged to generator_test_eval_155_20261117_192608_414.json
+[GENERATOR] Starting call test_eval_166...
+[GENERATOR] Call test_eval_146 completed in 6.28s
+[LOG] generator call logged to generator_test_eval_146_20261117_192608_784.json
+[GENERATOR] Starting call test_eval_167...
+[GENERATOR] Call test_eval_143 completed in 6.52s
+[LOG] generator call logged to generator_test_eval_143_20261117_192609_020.json
+[GENERATOR] Starting call test_eval_168...
+[GENERATOR] Call test_eval_152 completed in 6.63s
+[LOG] generator call logged to generator_test_eval_152_20261117_192609_133.json
+[GENERATOR] Starting call test_eval_169...
+[GENERATOR] Call test_eval_154 completed in 5.95s
+[LOG] generator call logged to generator_test_eval_154_20261117_192609_881.json
+[GENERATOR] Starting call test_eval_170...
+[GENERATOR] Call test_eval_156 completed in 6.10s
+[LOG] generator call logged to generator_test_eval_156_20261117_192610_031.json
+[GENERATOR] Starting call test_eval_171...
+[GENERATOR] Call test_eval_162 completed in 3.26s
+[LOG] generator call logged to generator_test_eval_162_20261117_192610_777.json
+[GENERATOR] Starting call test_eval_172...
+[GENERATOR] Call test_eval_157 completed in 6.09s
+[LOG] generator call logged to generator_test_eval_157_20261117_192612_503.json
+[GENERATOR] Starting call test_eval_173...
+[GENERATOR] Call test_eval_159 completed in 5.32s
+[LOG] generator call logged to generator_test_eval_159_20261117_192612_617.json
+[GENERATOR] Starting call test_eval_174...
+[GENERATOR] Call test_eval_163 completed in 4.58s
+[LOG] generator call logged to generator_test_eval_163_20261117_192612_637.json
+[GENERATOR] Starting call test_eval_175...
+[GENERATOR] Call test_eval_160 completed in 5.84s
+[LOG] generator call logged to generator_test_eval_160_20261117_192613_159.json
+[GENERATOR] Starting call test_eval_176...
+[GENERATOR] Call test_eval_164 completed in 5.18s
+[LOG] generator call logged to generator_test_eval_164_20261117_192613_238.json
+[GENERATOR] Starting call test_eval_177...
+[GENERATOR] Call test_eval_158 completed in 6.42s
+[LOG] generator call logged to generator_test_eval_158_20261117_192613_668.json
+[GENERATOR] Starting call test_eval_178...
+[GENERATOR] Call test_eval_165 completed in 5.73s
+[LOG] generator call logged to generator_test_eval_165_20261117_192613_958.json
+[GENERATOR] Starting call test_eval_179...
+[GENERATOR] Call test_eval_166 completed in 5.82s
+[LOG] generator call logged to generator_test_eval_166_20261117_192614_238.json
+[GENERATOR] Starting call test_eval_180...
+[GENERATOR] Call test_eval_167 completed in 5.62s
+[LOG] generator call logged to generator_test_eval_167_20261117_192614_402.json
+[GENERATOR] Starting call test_eval_181...
+[GENERATOR] Call test_eval_161 completed in 7.34s[GENERATOR] Call test_eval_172 completed in 3.97s
+
+[LOG] generator call logged to generator_test_eval_161_20261117_192614_744.json
+[GENERATOR] Starting call test_eval_182...
+[LOG] generator call logged to generator_test_eval_172_20261117_192614_744.json
+[GENERATOR] Starting call test_eval_183...
+[GENERATOR] Call test_eval_168 completed in 6.04s
+[LOG] generator call logged to generator_test_eval_168_20261117_192615_058.json
+[GENERATOR] Starting call test_eval_184...
+[GENERATOR] Call test_eval_170 completed in 5.70s
+[LOG] generator call logged to generator_test_eval_170_20261117_192615_580.json
+[GENERATOR] Starting call test_eval_185...
+[GENERATOR] Call test_eval_169 completed in 6.57s
+[LOG] generator call logged to generator_test_eval_169_20261117_192615_704.json
+[GENERATOR] Starting call test_eval_186...
+[GENERATOR] Call test_eval_171 completed in 6.58s
+[LOG] generator call logged to generator_test_eval_171_20261117_192616_610.json
+[GENERATOR] Starting call test_eval_187...
+[GENERATOR] Call test_eval_180 completed in 3.72s
+[GENERATOR] Call test_eval_178 completed in 4.29s
+[LOG] generator call logged to generator_test_eval_180_20261117_192617_958.json
+[GENERATOR] Starting call test_eval_188...[LOG] generator call logged to generator_test_eval_178_20261117_192617_958.json
+
+[GENERATOR] Starting call test_eval_189...
+[GENERATOR] Call test_eval_179 completed in 4.42s
+[LOG] generator call logged to generator_test_eval_179_20261117_192618_383.json
+[GENERATOR] Starting call test_eval_190...
+[GENERATOR] Call test_eval_176 completed in 5.41s
+[LOG] generator call logged to generator_test_eval_176_20261117_192618_571.json
+[GENERATOR] Starting call test_eval_191...
+[GENERATOR] Call test_eval_173 completed in 6.95s
+[LOG] generator call logged to generator_test_eval_173_20261117_192619_452.json
+[GENERATOR] Starting call test_eval_192...
+[GENERATOR] Call test_eval_177 completed in 6.24s
+[LOG] generator call logged to generator_test_eval_177_20261117_192619_474.json
+[GENERATOR] Starting call test_eval_193...
+[GENERATOR] Call test_eval_174 completed in 6.90s
+[LOG] generator call logged to generator_test_eval_174_20261117_192619_520.json
+[GENERATOR] Starting call test_eval_194...
+[GENERATOR] Call test_eval_182 completed in 5.25s
+[LOG] generator call logged to generator_test_eval_182_20261117_192619_993.json
+[GENERATOR] Starting call test_eval_195...
+[GENERATOR] Call test_eval_181 completed in 5.84s
+[LOG] generator call logged to generator_test_eval_181_20261117_192620_243.json
+[GENERATOR] Starting call test_eval_196...
+[GENERATOR] Call test_eval_184 completed in 5.21s
+[LOG] generator call logged to generator_test_eval_184_20261117_192620_265.json
+[GENERATOR] Starting call test_eval_197...
+[GENERATOR] Call test_eval_187 completed in 3.78s
+[LOG] generator call logged to generator_test_eval_187_20261117_192620_390.json
+[GENERATOR] Starting call test_eval_198...
+[GENERATOR] Call test_eval_183 completed in 6.59s
+[LOG] generator call logged to generator_test_eval_183_20261117_192621_337.json
+[GENERATOR] Starting call test_eval_199...
+[GENERATOR] Call test_eval_175 completed in 8.75s
+[LOG] generator call logged to generator_test_eval_175_20261117_192621_385.json
+[GENERATOR] Call test_eval_189 completed in 3.78s
+[LOG] generator call logged to generator_test_eval_189_20261117_192621_803.json
+[GENERATOR] Call test_eval_190 completed in 4.04s
+[LOG] generator call logged to generator_test_eval_190_20261117_192622_424.json
+[GENERATOR] Call test_eval_186 completed in 6.89s
+[LOG] generator call logged to generator_test_eval_186_20261117_192622_598.json
+[GENERATOR] Call test_eval_185 completed in 7.31s
+[LOG] generator call logged to generator_test_eval_185_20261117_192622_892.json
+[GENERATOR] Call test_eval_199 completed in 2.88s
+[LOG] generator call logged to generator_test_eval_199_20261117_192624_222.json
+[GENERATOR] Call test_eval_192 completed in 4.83s
+[LOG] generator call logged to generator_test_eval_192_20261117_192624_287.json
+[GENERATOR] Call test_eval_188 completed in 6.29s
+[LOG] generator call logged to generator_test_eval_188_20261117_192624_309.json
+[GENERATOR] Call test_eval_194 completed in 4.94s
+[LOG] generator call logged to generator_test_eval_194_20261117_192624_456.json
+[GENERATOR] Call test_eval_193 completed in 5.18s
+[LOG] generator call logged to generator_test_eval_193_20261117_192624_655.json
+[GENERATOR] Call test_eval_191 completed in 5.86s
+[LOG] generator call logged to generator_test_eval_191_20261117_192625_000.json
+[GENERATOR] Call test_eval_198 completed in 5.06s
+[LOG] generator call logged to generator_test_eval_198_20261117_192625_450.json
+[GENERATOR] Call test_eval_195 completed in 5.47s
+[LOG] generator call logged to generator_test_eval_195_20261117_192625_466.json
+[GENERATOR] Call test_eval_196 completed in 5.46s
+[GENERATOR] Call test_eval_197 completed in 5.68s
+[LOG] generator call logged to generator_test_eval_196_20261117_192625_707.json
+[LOG] generator call logged to generator_test_eval_197_20261117_192625_943.json
+[GENERATOR] Call test_eval_82 completed in 70.45s
+[LOG] generator call logged to generator_test_eval_82_20261117_192645_225.json
+Progress: 200/200, Accuracy: 0.715
+
+📊 Final Accuracy: 0.715 (143/200)
+{
+  "accuracy": 0.715,
+  "correct": 143,
+  "total": 200,
+  "no_answer": 1,
+  "requested": 200,
+  "format_failure_rate": 0.005
+}

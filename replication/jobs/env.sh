@@ -19,6 +19,8 @@ export DTYPE=bfloat16
 serve_vllm() {
     local model_dir=$1 name=$2 log=$3
     shift 3
+    nvidia-smi --query-gpu=name,memory.total,memory.free --format=csv > "$log.gpu" 2>&1 || true
+    cat "$log.gpu"
     PORT=$((20000 + SLURM_JOB_ID % 20000))
     export LOCAL_VLLM_URL=http://localhost:$PORT/v1
     apptainer exec --nv -B /scratch-shared/$USER "$VLLM_SIF" \

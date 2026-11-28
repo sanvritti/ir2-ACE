@@ -1,0 +1,195 @@
+## STRATEGIES & INSIGHTS
+
+[calc-00001] helpful=206 harmful=0 :: Always verify that the formula is correctly applied and that the inputs are in the right units. Ensure that rounding instructions are followed accurately.
+[fin-00002] helpful=0 harmful=125 :: Understand the financial metrics being used and their standard definitions to avoid conceptual misunderstandings.
+[fin-00021] helpful=1 harmful=0 :: Always ensure that the WACC formula is applied correctly, with proper weight calculations, percentage conversions, and tax adjustments. Double-check the arithmetic to avoid any rounding or calculation errors.
+[fin-00022] helpful=1 harmful=0 :: Recognize that financial metrics like APR are often expressed as decimals, not percentages, and ensure the final answer adheres to the required format.
+[fin-00023] helpful=1 harmful=0 :: Always ensure that the final answer is formatted according to the question's specifications, even if the result is a whole number. Pay attention to rounding and decimal placement to avoid minor but potentially misleading formatting errors.
+[calc-00024] helpful=1 harmful=0 :: Always ensure that the final answer is expressed in the required unit, especially when the problem involves conversions. Pay close attention to the question's instructions regarding units and scaling.
+[fin-00025] helpful=1 harmful=0 :: Always use the correct formula for working capital (Current Assets - Current Liabilities) and ensure the final answer is formatted as a floating point number, even if it is a whole number.
+[fin-00026] helpful=1 harmful=0 :: Always pay close attention to the specific formatting requirements in the question. If the result is a whole number, present it as a floating point number with one decimal place unless the question explicitly asks for more precision.
+[fin-00028] helpful=1 harmful=0 :: Always follow the formatting instructions carefully, especially when rounding to the nearest hundredth. Even if the result is a whole number, ensure it is presented as a floating point number with two decimal places if required.
+[fin-31101] helpful=1 harmful=0 :: When applying the put-call parity formula, ensure the exponential term e^(-rt) is calculated accurately and that the formula is rearranged correctly to solve for the desired variable (e.g., C = S + X * e^(-rt) - P). Pay close attention to the signs and order of operations.
+[fin-31102] helpful=1 harmful=0 :: Always ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31103] helpful=0 harmful=0 :: When applying the put-call parity formula, ensure the exponential term e^(-rt) is calculated accurately and that the formula is rearranged correctly to solve for the desired variable (e.g., S = C + P - X * e^(-rt)). Pay close attention to the signs and order of operations.
+[fin-31104] helpful=0 harmful=0 :: Always double-check the calculation of exponential terms, especially when dealing with continuous compounding, to avoid errors in financial modeling.
+[fin-31105] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as specified, such as rounding to the nearest hundredth when required.
+[fin-31106] helpful=1 harmful=0 :: Always ensure that the decimal result of financial metrics like Operating Margin is converted to a percentage by multiplying by 100. Ensure the final answer is formatted as a floating point number with one decimal place unless otherwise specified.
+[fin-31107] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as a floating point number, rounded to the nearest hundredth if necessary.
+[fin-31108] helpful=1 harmful=0 :: Always ensure that percentages are converted to decimals before applying formulas like CAPM. Double-check arithmetic to avoid rounding errors, even if the final result appears correct.
+[fin-31109] helpful=1 harmful=0 :: Always ensure that percentages are converted to decimals before applying formulas like the Treynor Ratio. Ensure the final answer is rounded to the nearest hundredth as required.
+[fin-31110] helpful=1 harmful=0 :: Apply the Treynor Ratio formula correctly: (Portfolio Return - Risk-Free Rate) / Beta. Verify that all inputs are in decimal form and that the result is formatted as a floating point number with two decimal places.
+[fin-31111] helpful=1 harmful=0 :: When performing calculations involving exponents or repeated multiplications, maintain precision throughout the intermediate steps and only round the final result to the required decimal places. This helps prevent small errors from compounding and ensures the accuracy of the final answer.
+[fin-31112] helpful=1 harmful=0 :: When applying the put-call parity formula, ensure the correct rearrangement of the formula to solve for the desired variable (e.g., S = C + P - X * e^(-rt)). Pay close attention to the signs and order of operations to avoid incorrect results.
+[fin-31113] helpful=1 harmful=0 :: Always use the correct formula for the Dividend Payout Ratio, which is Dividends per Share divided by Earnings per Share. Ensure the final answer is formatted as a floating point number, rounded to the nearest hundredth if necessary.
+[fin-31114] helpful=1 harmful=0 :: Always convert the decimal result of financial metrics like Operating Margin to a percentage by multiplying by 100. Ensure the final answer is formatted as a floating point number with one decimal place unless otherwise specified.
+[fin-31115] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that rounding is done to the required decimal places, especially in financial calculations like the Debt Service Coverage Ratio (DSCR). This ensures accuracy and alignment with ground truth.
+[fin-31116] helpful=1 harmful=0 :: Always ensure that the playbook bullets are accurately tagged based on their relevance to the reasoning process. A bullet that is not directly applicable to the solution should be marked as harmful to avoid misleading future analysis.
+[fin-31117] helpful=1 harmful=0 :: Always use the correct formula for Operating Cash Flow (OCF): OCF = Net Income + Non-Cash Expenses - Change in Working Capital. Ensure that the change in working capital is subtracted if it represents an increase, and verify that all values are properly formatted as floating point numbers.
+[fin-31118] helpful=1 harmful=0 :: Always ensure that the final answer is formatted as a floating point number, even if the result is a whole number, to align with standard financial reporting practices.
+[fin-31119] helpful=1 harmful=0 :: Pay close attention to the question's formatting requirements, especially when the result is a whole number. Present the answer as a floating point number with one or two decimal places as specified, to avoid minor but misleading formatting errors.
+[fin-31120] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31121] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31122] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31123] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31124] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31125] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31126] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31127] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31128] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31129] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31130] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31131] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31132] helpful=1 harmful=0 :: Always verify that the formula is correctly applied and that the final answer meets the required formatting and rounding specifications, especially when dealing with straightforward metrics like dividend yield.
+[fin-31133] helpful=1 harmful=0 :: Pay close attention to the rounding instructions in the question, as even if the result is a whole number, it may need to be presented with two decimal places if the context requires it.
+[fin-31134] helpful=1 harmful=0 :: Ensure that the final answer is formatted as a floating point number, even if the result is a whole number, to avoid any ambiguity in financial reporting.
+[fin-31135] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31136] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31137] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31138] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31139] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31140] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31141] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31142] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31143] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31144] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31145] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31146] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31147] helpful=1 harmful=0 :: Always use the correct formula for calculating the inflation rate, such as [(CPI this year - CPI last year) / CPI last year] * 100, and ensure the final answer is rounded to the nearest hundredth as required.
+[fin-31148] helpful=1 harmful=0 :: Pay close attention to the rounding instructions in the question, as even if the result is a whole number, it may need to be presented with two decimal places if the context requires it.
+[fin-31149] helpful=1 harmful=0 :: Always ensure that the final answer is formatted as a floating point number, even if the result is a whole number, to avoid any ambiguity in financial reporting.
+[fin-31150] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31151] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31152] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31153] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31154] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31155] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31156] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31157] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31158] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31159] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31160] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31161] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31162] helpful=1 harmful=0 :: Always pay close attention to the format requested in the question. If the result is a whole number, present it as a floating point number with one decimal place unless the question explicitly asks for more precision. This is crucial to avoid formatting errors, especially when the question specifies a particular format like a plain floating point number rather than a percentage.
+[fin-31163] helpful=1 harmful=0 :: Always ensure that the final answer is converted to the correct unit format as specified in the question. When working with large numbers in billions, remember to convert them to the actual numerical value by multiplying by 1,000,000,000 if required.
+[fin-31164] helpful=1 harmful=0 :: Always convert the decimal result of financial metrics like ROE to a percentage by multiplying by 100. Ensure the final answer is formatted as a floating point number with one decimal place unless otherwise specified.
+[fin-31165] helpful=4 harmful=0 :: When applying the Modigliani-Miller theorem with taxes, ensure that the tax shield is calculated as Debt * Tax Rate, and add it to the unlevered firm value to determine the levered firm value. Pay close attention to the tax rate application and ensure the final answer is formatted as a floating point number rounded to the nearest hundredth.
+[fin-31166] helpful=4 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as specified, such as rounding to the nearest hundredth when required.
+[fin-31167] helpful=1 harmful=0 :: Pay close attention to the question's formatting requirements, especially when the result is a whole number. Present the answer as a floating point number with one or two decimal places as specified, to avoid minor but misleading formatting errors.
+[fin-31168] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31169] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31170] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31171] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31172] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31173] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31174] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31175] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31176] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31177] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31178] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31179] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31180] helpful=1 harmful=0 :: Always verify that the formula is correctly applied and that the final answer meets the required formatting and rounding specifications, especially when dealing with straightforward metrics like dividend yield.
+[fin-31181] helpful=1 harmful=0 :: Always ensure that the final answer is presented in the correct format as specified in the question. For metrics like unemployment rates, the standard format is a percentage, not a decimal. This distinction is crucial to avoid mismatches with the expected answer.
+[fin-31182] helpful=1 harmful=0 :: Always pay close attention to the specific formatting requirements in the question. If the result is a whole number, present it as a floating point number with one decimal place unless the question explicitly asks for more precision. This is crucial to avoid formatting errors, especially when the question specifies a particular format like a plain floating point number rather than a percentage.
+[fin-31183] helpful=1 harmful=0 :: Always ensure that the final answer is converted to the correct unit format as specified in the question. When working with large numbers in billions, remember to convert them to the actual numerical value by multiplying by 1,000,000,000 if required.
+[fin-31184] helpful=1 harmful=0 :: Always convert the decimal result of financial metrics like ROE to a percentage by multiplying by 100. Ensure the final answer is formatted as a floating point number with one decimal place unless otherwise specified.
+[fin-31185] helpful=1 harmful=0 :: When applying the Modigliani-Miller theorem with taxes, ensure that the tax shield is calculated as Debt * Tax Rate, and add it to the unlevered firm value to determine the levered firm value. Pay close attention to the tax rate application and ensure the final answer is formatted as a floating point number rounded to the nearest hundredth.
+[fin-31186] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as specified, such as rounding to the nearest hundredth when required.
+[fin-31187] helpful=1 harmful=0 :: Pay close attention to the question's formatting requirements, especially when the result is a whole number. Present the answer as a floating point number with one or two decimal places as specified, to avoid minor but misleading formatting errors.
+[fin-31188] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31189] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31190] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31191] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31192] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31193] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31194] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31195] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31196] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31197] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31198] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31199] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31200] helpful=1 harmful=0 :: Always verify that the formula is correctly applied and that the final answer meets the required formatting and rounding specifications, especially when dealing with straightforward metrics like dividend yield.
+[fin-31201] helpful=4 harmful=0 :: Always ensure that percentages are converted to decimals before applying formulas like the Sharpe Ratio. This ensures accurate calculations and avoids errors in interpretation.
+[fin-31202] helpful=3 harmful=0 :: Always verify that the Sharpe Ratio formula is correctly applied: (Portfolio Return - Risk-Free Rate) / Standard Deviation. Ensure that all inputs are in decimal form and that the final answer is rounded to the nearest hundredth as required.
+[fin-31203] helpful=1 harmful=0 :: Always double-check the arithmetic when applying the Sharpe Ratio formula, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31204] helpful=1 harmful=0 :: Always ensure that the final answer is formatted as a floating point number, even if the result is a whole number, to avoid any ambiguity in financial reporting.
+[fin-31205] helpful=1 harmful=0 :: Pay close attention to the question's formatting requirements, especially when the result is a whole number. Present the answer as a floating point number with one or two decimal places as specified, to avoid minor but misleading formatting errors.
+[fin-31206] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31207] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31208] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31209] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31210] helpful=1 harmful=0 :: When applying the Sharpe Ratio, ensure that the standard deviation is calculated correctly and that the final answer is formatted as a floating point number rounded to the nearest hundredth.
+[fin-31211] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as specified, such as rounding to the nearest hundredth when required.
+[fin-31212] helpful=1 harmful=0 :: Always pay close attention to the specific formatting requirements in the question. If the result is a whole number, present it as a floating point number with one decimal place unless the question explicitly asks for more precision. This is crucial to avoid formatting errors, especially when the question specifies a particular format like a plain floating point number rather than a percentage.
+[fin-31213] helpful=1 harmful=0 :: Always ensure that the final answer is converted to the correct unit format as specified in the question. When working with large numbers in billions, remember to convert them to the actual numerical value by multiplying by 1,000,000,000 if required.
+[fin-31214] helpful=1 harmful=0 :: Always convert the decimal result of financial metrics like ROE to a percentage by multiplying by 100. Ensure the final answer is formatted as a floating point number with one decimal place unless otherwise specified.
+[fin-31215] helpful=1 harmful=0 :: When applying the Modigliani-Miller theorem with taxes, ensure that the tax shield is calculated as Debt * Tax Rate, and add it to the unlevered firm value to determine the levered firm value. Pay close attention to the tax rate application and ensure the final answer is formatted as a floating point number rounded to the nearest hundredth.
+[fin-31216] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as specified, such as rounding to the nearest hundredth when required.
+[fin-31217] helpful=1 harmful=0 :: Pay close attention to the question's formatting requirements, especially when the result is a whole number. Present the answer as a floating point number with one or two decimal places as specified, to avoid minor but misleading formatting errors.
+[fin-31218] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31219] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31220] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31221] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31222] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31223] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31224] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31225] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31226] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31227] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31228] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31229] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31230] helpful=1 harmful=0 :: Always verify that the formula is correctly applied and that the final answer meets the required formatting and rounding specifications, especially when dealing with straightforward metrics like dividend yield.
+[fin-31231] helpful=1 harmful=0 :: Always ensure that the final answer is presented in the correct format as specified in the question. For metrics like unemployment rates, the standard format is a percentage, not a decimal. This distinction is crucial to avoid mismatches with the expected answer.
+[fin-31232] helpful=1 harmful=0 :: Always pay close attention to the specific formatting requirements in the question. If the result is a whole number, present it as a floating point number with one decimal place unless the question explicitly asks for more precision. This is crucial to avoid formatting errors, especially when the question specifies a particular format like a plain floating point number rather than a percentage.
+[fin-31233] helpful=1 harmful=0 :: Always ensure that the final answer is converted to the correct unit format as specified in the question. When working with large numbers in billions, remember to convert them to the actual numerical value by multiplying by 1,000,000,000 if required.
+[fin-31234] helpful=1 harmful=0 :: Always convert the decimal result of financial metrics like ROE to a percentage by multiplying by 100. Ensure the final answer is formatted as a floating point number with one decimal place unless otherwise specified.
+[fin-31235] helpful=1 harmful=0 :: When applying the Modigliani-Miller theorem with taxes, ensure that the tax shield is calculated as Debt * Tax Rate, and add it to the unlevered firm value to determine the levered firm value. Pay close attention to the tax rate application and ensure the final answer is formatted as a floating point number rounded to the nearest hundredth.
+[fin-31236] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the final answer is formatted as specified, such as rounding to the nearest hundredth when required.
+[fin-31237] helpful=1 harmful=0 :: Pay close attention to the question's formatting requirements, especially when the result is a whole number. Present the answer as a floating point number with one or two decimal places as specified, to avoid minor but misleading formatting errors.
+[fin-31238] helpful=1 harmful=0 :: Always double-check the arithmetic when applying formulas, especially when dealing with multiple steps or complex calculations, to ensure accuracy and alignment with ground truth.
+[fin-31239] helpful=1 harmful=0 :: When applying formulas, ensure that all values are correctly substituted and that the order of operations is followed to avoid calculation errors.
+[fin-31240] helpful=1 harmful=0 :: Always verify that the formula used is appropriate for the given problem and that it aligns with standard financial definitions and practices.
+[fin-31241] helpful=1 harmful=0 :: Ensure that all financial metrics are calculated using the correct time periods (e.g., annual, quarterly) to avoid misinterpretation and ensure accuracy.
+[fin-31242] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+[fin-31243] helpful=1 harmful=0 :: Always cross-check the final answer with the question's requirements, including rounding, units, and expected format, to ensure alignment with ground truth.
+[fin-31244] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+[fin-31245] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-31246] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-31247] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-31248] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-31249] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.
+[fin-31250] helpful=1 harmful=0 :: Always verify that the formula is correctly applied and that the final answer meets the required formatting and rounding specifications, especially when dealing with straightforward metrics like dividend yield.
+
+## FORMULAS & CALCULATIONS
+
+[fin-00003] helpful=1 harmful=0 :: P/E Ratio = Market Price per Share / Earnings per Share
+[calc-00004] helpful=1 harmful=0 :: Perform division carefully and ensure that the result is rounded to the required decimal places as specified in the question.
+
+## CODE SNIPPETS & TEMPLATES
+
+[calc-00005] helpful=1 harmful=0 :: Use a calculator or spreadsheet to verify complex calculations, especially when dealing with multiple steps or large numbers.
+[fin-00006] helpful=1 harmful=0 :: When working with financial formulas, ensure that all inputs are in the same time period (e.g., annual, quarterly) to avoid misinterpretation.
+
+## COMMON MISTAKES TO AVOID
+
+[calc-00007] helpful=1 harmful=0 :: Avoid using incorrect formulas or misapplying formulas to different metrics.
+[fin-00008] helpful=1 harmful=0 :: Do not assume that units are consistent unless explicitly stated or verified.
+
+## PROBLEM-SOLVING HEURISTICS
+
+[calc-00009] helpful=1 harmful=0 :: Break down multi-step problems into smaller, manageable parts to ensure accuracy.
+[fin-00010] helpful=1 harmful=0 :: Cross-check your answer with the question's requirements, such as rounding, units, and expected format.
+
+## CONTEXT CLUES & INDICATORS
+
+[fin-00011] helpful=1 harmful=0 :: Look for keywords like "per share," "annual," or "quarterly" to determine the correct units and time periods for financial metrics.
+[calc-00012] helpful=1 harmful=0 :: Pay attention to rounding instructions, such as "round to the nearest hundredth" or "round to two decimal places."
+[calc-00027] helpful=1 harmful=0 :: Be cautious of implicit formatting requirements in the question. If the result is a whole number, present it with one decimal place unless otherwise specified.
+
+## OTHERS
+
+[calc-00013] helpful=1 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure it is being applied correctly.
+[fin-00014] helpful=1 harmful=0 :: Use real-world examples or analogies to better understand the meaning and application of financial ratios.
+[fin-00016] helpful=1 harmful=0 :: When applying PPP, ensure the exchange rate is defined as domestic currency per unit of foreign currency, and adjust the formula accordingly to reflect the correct direction of currency appreciation or depreciation.
+[fin-00018] helpful=1 harmful=0 :: Be cautious with percentage-based metrics like APR, as they are often required in decimal form rather than as a percentage.
+[fin-00019] helpful=1 harmful=0 :: Ensure that the final answer is in the exact format requested, such as a plain floating point number, and not as a percentage.

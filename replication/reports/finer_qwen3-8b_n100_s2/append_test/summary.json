@@ -1,0 +1,36 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "finer",
+    "model": "qwen3-8b",
+    "out": "/scratch-shared/scur0941/ace/results/finer_qwen3-8b_n100_s2/append_test",
+    "seed": 2,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "split": "test",
+    "n": null,
+    "playbook": "/scratch-shared/scur0941/ace/results/finer_qwen3-8b_n100_s2/append/best_playbook.txt",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.5629251700680272,
+    "correct": 99,
+    "total": 441,
+    "no_answer": 2,
+    "requested": 441,
+    "format_failure_rate": 0.0045351473922902496
+  },
+  "playbook": {
+    "tokens": 6983,
+    "bullets": 100
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 441,
+      "prompt_tokens": 4162867,
+      "completion_tokens": 143765,
+      "failed_calls": 0
+    }
+  }
+}

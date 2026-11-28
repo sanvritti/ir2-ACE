@@ -1,0 +1,2166 @@
+Loaded 500 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/formula_train_subset_500.jsonl
+Loaded 300 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/formula_val_subset_300.jsonl
+
+============================================================
+ACE SYSTEM - OFFLINE MODE
+============================================================
+Task: formula
+Train samples: 50
+Validation samples: 50
+============================================================
+
+
+============================================================
+STARTING OFFLINE TRAINING
+============================================================
+
+Total epochs: 1
+Train samples per epoch: 50
+Val samples: 50
+Curator frequency: every 1 steps
+Evaluation frequency: every 10 steps
+
+
+============================================================
+EPOCH 1/1
+============================================================
+
+--- Step 1/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_1_gen_initial...
+[GENERATOR] Call train_e_1_s_1_gen_initial completed in 2.58s
+[LOG] generator call logged to generator_train_e_1_s_1_gen_initial_20261112_114132_279.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_1_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_1_reflect_on_correct completed in 3.17s
+[LOG] reflector call logged to reflector_train_e_1_s_1_reflect_on_correct_20261112_114135_453.json
+
+--- Running Curator at step 1 ---
+[CURATOR] Starting call train_e_1_s_1...
+[CURATOR] Call train_e_1_s_1 completed in 1.59s
+[LOG] curator call logged to curator_train_e_1_s_1_20261112_114137_043.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00001 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_1_post_curate...
+[GENERATOR] Call train_e_1_s_1_post_curate completed in 1.24s
+[LOG] generator call logged to generator_train_e_1_s_1_post_curate_20261112_114138_287.json
+
+--- Step 2/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_2_gen_initial...
+[GENERATOR] Call train_e_1_s_2_gen_initial completed in 2.57s
+[LOG] generator call logged to generator_train_e_1_s_2_gen_initial_20261112_114140_860.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_2_round_0...
+[REFLECTOR] Call train_e_1_s_2_round_0 completed in 5.64s
+[LOG] reflector call logged to reflector_train_e_1_s_2_round_0_20261112_114146_501.json
+[GENERATOR] Starting call train_e_1_s_2_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_2_post_reflect_round_0 completed in 3.08s
+[LOG] generator call logged to generator_train_e_1_s_2_post_reflect_round_0_20261112_114149_586.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_2_round_1...
+[REFLECTOR] Call train_e_1_s_2_round_1 completed in 5.72s
+[LOG] reflector call logged to reflector_train_e_1_s_2_round_1_20261112_114155_306.json
+[GENERATOR] Starting call train_e_1_s_2_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_2_post_reflect_round_1 completed in 2.31s
+[LOG] generator call logged to generator_train_e_1_s_2_post_reflect_round_1_20261112_114157_621.json
+Corrected after reflection round 2!
+
+--- Running Curator at step 2 ---
+[CURATOR] Starting call train_e_1_s_2...
+[CURATOR] Call train_e_1_s_2 completed in 2.27s
+[LOG] curator call logged to curator_train_e_1_s_2_20261112_114159_892.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00002 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_2_post_curate...
+[GENERATOR] Call train_e_1_s_2_post_curate completed in 2.16s
+[LOG] generator call logged to generator_train_e_1_s_2_post_curate_20261112_114202_056.json
+
+--- Step 3/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_3_gen_initial...
+[GENERATOR] Call train_e_1_s_3_gen_initial completed in 2.13s
+[LOG] generator call logged to generator_train_e_1_s_3_gen_initial_20261112_114204_183.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_3_round_0...
+[REFLECTOR] Call train_e_1_s_3_round_0 completed in 4.47s
+[LOG] reflector call logged to reflector_train_e_1_s_3_round_0_20261112_114208_658.json
+[GENERATOR] Starting call train_e_1_s_3_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_3_post_reflect_round_0 completed in 1.92s
+[LOG] generator call logged to generator_train_e_1_s_3_post_reflect_round_0_20261112_114210_583.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 3 ---
+[CURATOR] Starting call train_e_1_s_3...
+[CURATOR] Call train_e_1_s_3 completed in 1.87s
+[LOG] curator call logged to curator_train_e_1_s_3_20261112_114212_457.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00003 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_3_post_curate...
+[GENERATOR] Call train_e_1_s_3_post_curate completed in 2.00s
+[LOG] generator call logged to generator_train_e_1_s_3_post_curate_20261112_114214_456.json
+
+--- Step 4/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_4_gen_initial...
+[GENERATOR] Call train_e_1_s_4_gen_initial completed in 2.62s
+[LOG] generator call logged to generator_train_e_1_s_4_gen_initial_20261112_114217_078.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_4_round_0...
+[REFLECTOR] Call train_e_1_s_4_round_0 completed in 4.19s
+[LOG] reflector call logged to reflector_train_e_1_s_4_round_0_20261112_114221_265.json
+[GENERATOR] Starting call train_e_1_s_4_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_4_post_reflect_round_0 completed in 2.22s
+[LOG] generator call logged to generator_train_e_1_s_4_post_reflect_round_0_20261112_114223_487.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 4 ---
+[CURATOR] Starting call train_e_1_s_4...
+[CURATOR] Call train_e_1_s_4 completed in 1.64s
+[LOG] curator call logged to curator_train_e_1_s_4_20261112_114225_126.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00004 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_4_post_curate...
+[GENERATOR] Call train_e_1_s_4_post_curate completed in 2.29s
+[LOG] generator call logged to generator_train_e_1_s_4_post_curate_20261112_114227_417.json
+
+--- Step 5/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_5_gen_initial...
+[GENERATOR] Call train_e_1_s_5_gen_initial completed in 3.50s
+[LOG] generator call logged to generator_train_e_1_s_5_gen_initial_20261112_114230_916.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_5_round_0...
+[REFLECTOR] Call train_e_1_s_5_round_0 completed in 4.64s
+[LOG] reflector call logged to reflector_train_e_1_s_5_round_0_20261112_114235_562.json
+[GENERATOR] Starting call train_e_1_s_5_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_5_post_reflect_round_0 completed in 3.27s
+[LOG] generator call logged to generator_train_e_1_s_5_post_reflect_round_0_20261112_114238_829.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 5 ---
+[CURATOR] Starting call train_e_1_s_5...
+[CURATOR] Call train_e_1_s_5 completed in 1.87s
+[LOG] curator call logged to curator_train_e_1_s_5_20261112_114240_695.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00005 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_5_post_curate...
+[GENERATOR] Call train_e_1_s_5_post_curate completed in 4.15s
+[LOG] generator call logged to generator_train_e_1_s_5_post_curate_20261112_114244_851.json
+
+--- Step 6/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_6_gen_initial...
+[GENERATOR] Call train_e_1_s_6_gen_initial completed in 1.63s
+[LOG] generator call logged to generator_train_e_1_s_6_gen_initial_20261112_114246_479.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_6_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_6_reflect_on_correct completed in 2.84s
+[LOG] reflector call logged to reflector_train_e_1_s_6_reflect_on_correct_20261112_114249_323.json
+
+--- Running Curator at step 6 ---
+[CURATOR] Starting call train_e_1_s_6...
+[CURATOR] Call train_e_1_s_6 completed in 1.74s
+[LOG] curator call logged to curator_train_e_1_s_6_20261112_114251_067.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00006 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_6_post_curate...
+[GENERATOR] Call train_e_1_s_6_post_curate completed in 1.55s
+[LOG] generator call logged to generator_train_e_1_s_6_post_curate_20261112_114252_616.json
+
+--- Step 7/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_7_gen_initial...
+[GENERATOR] Call train_e_1_s_7_gen_initial completed in 2.84s
+[LOG] generator call logged to generator_train_e_1_s_7_gen_initial_20261112_114255_456.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_7_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_7_reflect_on_correct completed in 3.03s
+[LOG] reflector call logged to reflector_train_e_1_s_7_reflect_on_correct_20261112_114258_489.json
+
+--- Running Curator at step 7 ---
+[CURATOR] Starting call train_e_1_s_7...
+[CURATOR] Call train_e_1_s_7 completed in 1.75s
+[LOG] curator call logged to curator_train_e_1_s_7_20261112_114300_237.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00007 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_7_post_curate...
+[GENERATOR] Call train_e_1_s_7_post_curate completed in 2.51s
+[LOG] generator call logged to generator_train_e_1_s_7_post_curate_20261112_114302_747.json
+
+--- Step 8/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_8_gen_initial...
+[GENERATOR] Call train_e_1_s_8_gen_initial completed in 1.79s
+[LOG] generator call logged to generator_train_e_1_s_8_gen_initial_20261112_114304_540.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_8_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_8_reflect_on_correct completed in 2.61s
+[LOG] reflector call logged to reflector_train_e_1_s_8_reflect_on_correct_20261112_114307_148.json
+
+--- Running Curator at step 8 ---
+[CURATOR] Starting call train_e_1_s_8...
+[CURATOR] Call train_e_1_s_8 completed in 1.47s
+[LOG] curator call logged to curator_train_e_1_s_8_20261112_114308_815.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00008 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_8_post_curate...
+[GENERATOR] Call train_e_1_s_8_post_curate completed in 1.68s
+[LOG] generator call logged to generator_train_e_1_s_8_post_curate_20261112_114310_499.json
+
+--- Step 9/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_9_gen_initial...
+[GENERATOR] Call train_e_1_s_9_gen_initial completed in 1.70s
+[LOG] generator call logged to generator_train_e_1_s_9_gen_initial_20261112_114312_202.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_9_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_9_reflect_on_correct completed in 2.74s
+[LOG] reflector call logged to reflector_train_e_1_s_9_reflect_on_correct_20261112_114314_948.json
+
+--- Running Curator at step 9 ---
+[CURATOR] Starting call train_e_1_s_9...
+[CURATOR] Call train_e_1_s_9 completed in 1.57s
+[LOG] curator call logged to curator_train_e_1_s_9_20261112_114316_639.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00009 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_9_post_curate...
+[GENERATOR] Call train_e_1_s_9_post_curate completed in 1.66s
+[LOG] generator call logged to generator_train_e_1_s_9_post_curate_20261112_114318_302.json
+
+--- Step 10/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_10_gen_initial...
+[GENERATOR] Call train_e_1_s_10_gen_initial completed in 1.49s
+[LOG] generator call logged to generator_train_e_1_s_10_gen_initial_20261112_114319_790.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_10_round_0...
+[REFLECTOR] Call train_e_1_s_10_round_0 completed in 3.82s
+[LOG] reflector call logged to reflector_train_e_1_s_10_round_0_20261112_114323_615.json
+[GENERATOR] Starting call train_e_1_s_10_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_10_post_reflect_round_0 completed in 1.81s
+[LOG] generator call logged to generator_train_e_1_s_10_post_reflect_round_0_20261112_114325_430.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 10 ---
+[CURATOR] Starting call train_e_1_s_10...
+[CURATOR] Call train_e_1_s_10 completed in 2.09s
+[LOG] curator call logged to curator_train_e_1_s_10_20261112_114327_523.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00010 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_10_post_curate...
+[GENERATOR] Call train_e_1_s_10_post_curate completed in 1.80s
+[LOG] generator call logged to generator_train_e_1_s_10_post_curate_20261112_114329_327.json
+
+========================================
+EVALUATION AT EPOCH 1, STEP 10
+========================================
+
+========================================
+EVALUATING TEST SET - 50 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...[GENERATOR] Starting call test_eval_3...
+
+[GENERATOR] Starting call test_eval_4...
+[GENERATOR] Starting call test_eval_5...
+[GENERATOR] Starting call test_eval_6...
+[GENERATOR] Starting call test_eval_7...
+[GENERATOR] Starting call test_eval_8...
+[GENERATOR] Starting call test_eval_9...
+[GENERATOR] Starting call test_eval_10...
+[GENERATOR] Starting call test_eval_11...
+[GENERATOR] Starting call test_eval_12...
+[GENERATOR] Starting call test_eval_13...
+[GENERATOR] Starting call test_eval_14...
+[GENERATOR] Starting call test_eval_15...
+[GENERATOR] Call test_eval_6 completed in 1.65s
+[LOG] generator call logged to generator_test_eval_6_20261112_114330_986.json
+[GENERATOR] Starting call test_eval_16...
+[GENERATOR] Call test_eval_0 completed in 1.78s
+[LOG] generator call logged to generator_test_eval_0_20261112_114331_111.json
+[GENERATOR] Starting call test_eval_17...
+[GENERATOR] Call test_eval_11 completed in 1.78s
+[LOG] generator call logged to generator_test_eval_11_20261112_114331_121.json
+[GENERATOR] Starting call test_eval_18...
+[GENERATOR] Call test_eval_14 completed in 1.99s
+[LOG] generator call logged to generator_test_eval_14_20261112_114331_334.json
+[GENERATOR] Starting call test_eval_19...
+[GENERATOR] Call test_eval_5 completed in 2.03s[GENERATOR] Call test_eval_12 completed in 2.02s
+
+[LOG] generator call logged to generator_test_eval_12_20261112_114331_365.json
+[GENERATOR] Starting call test_eval_20...
+[LOG] generator call logged to generator_test_eval_5_20261112_114331_366.json
+[GENERATOR] Starting call test_eval_21...
+[GENERATOR] Call test_eval_13 completed in 2.03s
+[LOG] generator call logged to generator_test_eval_13_20261112_114331_373.json
+[GENERATOR] Starting call test_eval_22...
+[GENERATOR] Call test_eval_2 completed in 2.13s
+[LOG] generator call logged to generator_test_eval_2_20261112_114331_466.json
+[GENERATOR] Starting call test_eval_23...
+[GENERATOR] Call test_eval_15 completed in 2.14s[GENERATOR] Call test_eval_1 completed in 2.15s
+
+[LOG] generator call logged to generator_test_eval_1_20261112_114331_485.json
+[GENERATOR] Starting call test_eval_24...
+[LOG] generator call logged to generator_test_eval_15_20261112_114331_485.json
+[GENERATOR] Starting call test_eval_25...
+[GENERATOR] Call test_eval_4 completed in 2.29s
+[LOG] generator call logged to generator_test_eval_4_20261112_114331_622.json
+[GENERATOR] Starting call test_eval_26...
+[GENERATOR] Call test_eval_3 completed in 2.38s
+[LOG] generator call logged to generator_test_eval_3_20261112_114331_709.json
+[GENERATOR] Starting call test_eval_27...
+[GENERATOR] Call test_eval_9 completed in 2.48s
+[LOG] generator call logged to generator_test_eval_9_20261112_114331_815.json
+[GENERATOR] Starting call test_eval_28...
+[GENERATOR] Call test_eval_7 completed in 2.78s
+[LOG] generator call logged to generator_test_eval_7_20261112_114332_113.json
+[GENERATOR] Starting call test_eval_29...
+[GENERATOR] Call test_eval_8 completed in 2.91s
+[LOG] generator call logged to generator_test_eval_8_20261112_114332_246.json
+[GENERATOR] Starting call test_eval_30...
+[GENERATOR] Call test_eval_18 completed in 1.84s
+[LOG] generator call logged to generator_test_eval_18_20261112_114332_963.json
+[GENERATOR] Starting call test_eval_31...
+[GENERATOR] Call test_eval_21 completed in 1.65s
+[LOG] generator call logged to generator_test_eval_21_20261112_114333_022.json
+[GENERATOR] Starting call test_eval_32...
+[GENERATOR] Call test_eval_20 completed in 1.78s
+[LOG] generator call logged to generator_test_eval_20_20261112_114333_146.json
+[GENERATOR] Starting call test_eval_33...
+[GENERATOR] Call test_eval_10 completed in 3.96s[GENERATOR] Call test_eval_23 completed in 1.83s
+
+[LOG] generator call logged to generator_test_eval_23_20261112_114333_300.json
+[GENERATOR] Starting call test_eval_34...
+[LOG] generator call logged to generator_test_eval_10_20261112_114333_300.json
+[GENERATOR] Starting call test_eval_35...
+[GENERATOR] Call test_eval_24 completed in 1.92s
+[LOG] generator call logged to generator_test_eval_24_20261112_114333_406.json
+[GENERATOR] Starting call test_eval_36...
+[GENERATOR] Call test_eval_17 completed in 2.50s
+[LOG] generator call logged to generator_test_eval_17_20261112_114333_615.json
+[GENERATOR] Starting call test_eval_37...
+[GENERATOR] Call test_eval_22 completed in 2.29s
+[LOG] generator call logged to generator_test_eval_22_20261112_114333_663.json
+[GENERATOR] Starting call test_eval_38...
+[GENERATOR] Call test_eval_29 completed in 1.63s
+[LOG] generator call logged to generator_test_eval_29_20261112_114333_740.json
+[GENERATOR] Starting call test_eval_39...
+[GENERATOR] Call test_eval_25 completed in 2.33s
+[LOG] generator call logged to generator_test_eval_25_20261112_114333_816.json
+[GENERATOR] Starting call test_eval_40...
+[GENERATOR] Call test_eval_28 completed in 2.13s
+[LOG] generator call logged to generator_test_eval_28_20261112_114333_950.json
+[GENERATOR] Starting call test_eval_41...
+[GENERATOR] Call test_eval_30 completed in 1.75s
+[LOG] generator call logged to generator_test_eval_30_20261112_114333_998.json
+[GENERATOR] Starting call test_eval_42...
+[GENERATOR] Call test_eval_19 completed in 2.94s
+[LOG] generator call logged to generator_test_eval_19_20261112_114334_273.json
+[GENERATOR] Starting call test_eval_43...
+[GENERATOR] Call test_eval_27 completed in 2.64s
+[LOG] generator call logged to generator_test_eval_27_20261112_114334_349.json
+[GENERATOR] Starting call test_eval_44...
+[GENERATOR] Call test_eval_26 completed in 3.27s
+[LOG] generator call logged to generator_test_eval_26_20261112_114334_898.json
+[GENERATOR] Starting call test_eval_45...
+[GENERATOR] Call test_eval_16 completed in 3.96s
+[LOG] generator call logged to generator_test_eval_16_20261112_114334_947.json
+[GENERATOR] Starting call test_eval_46...
+[GENERATOR] Call test_eval_37 completed in 1.65s
+[LOG] generator call logged to generator_test_eval_37_20261112_114335_262.json
+[GENERATOR] Starting call test_eval_47...
+[GENERATOR] Call test_eval_32 completed in 2.26s
+[LOG] generator call logged to generator_test_eval_32_20261112_114335_280.json
+[GENERATOR] Starting call test_eval_48...
+[GENERATOR] Call test_eval_35 completed in 1.99s
+[LOG] generator call logged to generator_test_eval_35_20261112_114335_292.json
+[GENERATOR] Starting call test_eval_49...
+[GENERATOR] Call test_eval_36 completed in 1.89s
+[LOG] generator call logged to generator_test_eval_36_20261112_114335_301.json
+[GENERATOR] Call test_eval_33 completed in 2.27s
+[LOG] generator call logged to generator_test_eval_33_20261112_114335_417.json
+[GENERATOR] Call test_eval_41 completed in 1.48s
+[LOG] generator call logged to generator_test_eval_41_20261112_114335_426.json
+[GENERATOR] Call test_eval_38 completed in 1.78s
+[LOG] generator call logged to generator_test_eval_38_20261112_114335_445.json
+[GENERATOR] Call test_eval_34 completed in 2.41s
+[LOG] generator call logged to generator_test_eval_34_20261112_114335_707.json
+[GENERATOR] Call test_eval_39 completed in 2.14s
+[LOG] generator call logged to generator_test_eval_39_20261112_114335_880.json
+[GENERATOR] Call test_eval_44 completed in 1.84s
+[LOG] generator call logged to generator_test_eval_44_20261112_114336_190.json
+[GENERATOR] Call test_eval_43 completed in 1.92s
+[LOG] generator call logged to generator_test_eval_43_20261112_114336_198.json
+[GENERATOR] Call test_eval_40 completed in 2.55s
+[LOG] generator call logged to generator_test_eval_40_20261112_114336_372.json
+[GENERATOR] Call test_eval_31 completed in 3.85s
+[LOG] generator call logged to generator_test_eval_31_20261112_114336_817.json
+[GENERATOR] Call test_eval_47 completed in 1.65s
+[LOG] generator call logged to generator_test_eval_47_20261112_114336_917.json
+[GENERATOR] Call test_eval_45 completed in 2.24s
+[LOG] generator call logged to generator_test_eval_45_20261112_114337_136.json
+[GENERATOR] Call test_eval_49 completed in 2.23s
+[LOG] generator call logged to generator_test_eval_49_20261112_114337_518.json
+[GENERATOR] Call test_eval_46 completed in 2.58s
+[LOG] generator call logged to generator_test_eval_46_20261112_114337_526.json
+[GENERATOR] Call test_eval_48 completed in 2.29s
+[LOG] generator call logged to generator_test_eval_48_20261112_114337_570.json
+[GENERATOR] Call test_eval_42 completed in 3.67s
+[LOG] generator call logged to generator_test_eval_42_20261112_114337_666.json
+Progress: 50/50, Accuracy: 0.580
+
+📊 Final Accuracy: 0.580 (29/50)
+🎉 New best accuracy: 0.580
+
+--- Step 11/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_11_gen_initial...
+[GENERATOR] Call train_e_1_s_11_gen_initial completed in 1.89s
+[LOG] generator call logged to generator_train_e_1_s_11_gen_initial_20261112_114339_561.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_11_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_11_reflect_on_correct completed in 2.90s
+[LOG] reflector call logged to reflector_train_e_1_s_11_reflect_on_correct_20261112_114342_459.json
+
+--- Running Curator at step 11 ---
+[CURATOR] Starting call train_e_1_s_11...
+[CURATOR] Call train_e_1_s_11 completed in 1.78s
+[LOG] curator call logged to curator_train_e_1_s_11_20261112_114344_236.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00011 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_11_post_curate...
+[GENERATOR] Call train_e_1_s_11_post_curate completed in 1.83s
+[LOG] generator call logged to generator_train_e_1_s_11_post_curate_20261112_114346_067.json
+
+--- Step 12/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_12_gen_initial...
+[GENERATOR] Call train_e_1_s_12_gen_initial completed in 1.63s
+[LOG] generator call logged to generator_train_e_1_s_12_gen_initial_20261112_114347_698.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_12_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_12_reflect_on_correct completed in 3.14s
+[LOG] reflector call logged to reflector_train_e_1_s_12_reflect_on_correct_20261112_114350_834.json
+
+--- Running Curator at step 12 ---
+[CURATOR] Starting call train_e_1_s_12...
+[CURATOR] Call train_e_1_s_12 completed in 2.02s
+[LOG] curator call logged to curator_train_e_1_s_12_20261112_114352_855.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00012 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_12_post_curate...
+[GENERATOR] Call train_e_1_s_12_post_curate completed in 1.71s
+[LOG] generator call logged to generator_train_e_1_s_12_post_curate_20261112_114354_570.json
+
+--- Step 13/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_13_gen_initial...
+[GENERATOR] Call train_e_1_s_13_gen_initial completed in 3.45s
+[LOG] generator call logged to generator_train_e_1_s_13_gen_initial_20261112_114358_018.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_13_round_0...
+[REFLECTOR] Call train_e_1_s_13_round_0 completed in 5.47s
+[LOG] reflector call logged to reflector_train_e_1_s_13_round_0_20261112_114403_486.json
+[GENERATOR] Starting call train_e_1_s_13_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_13_post_reflect_round_0 completed in 2.65s
+[LOG] generator call logged to generator_train_e_1_s_13_post_reflect_round_0_20261112_114406_141.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_13_round_1...
+[REFLECTOR] Call train_e_1_s_13_round_1 completed in 6.05s
+[LOG] reflector call logged to reflector_train_e_1_s_13_round_1_20261112_114412_195.json
+[GENERATOR] Starting call train_e_1_s_13_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_13_post_reflect_round_1 completed in 2.84s
+[LOG] generator call logged to generator_train_e_1_s_13_post_reflect_round_1_20261112_114415_034.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_13_round_2...
+[REFLECTOR] Call train_e_1_s_13_round_2 completed in 6.42s
+[LOG] reflector call logged to reflector_train_e_1_s_13_round_2_20261112_114421_460.json
+[GENERATOR] Starting call train_e_1_s_13_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_13_post_reflect_round_2 completed in 3.25s
+[LOG] generator call logged to generator_train_e_1_s_13_post_reflect_round_2_20261112_114424_707.json
+
+--- Running Curator at step 13 ---
+[CURATOR] Starting call train_e_1_s_13...
+[CURATOR] Call train_e_1_s_13 completed in 1.74s
+[LOG] curator call logged to curator_train_e_1_s_13_20261112_114426_444.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00013 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_13_post_curate...
+[GENERATOR] Call train_e_1_s_13_post_curate completed in 2.14s
+[LOG] generator call logged to generator_train_e_1_s_13_post_curate_20261112_114428_585.json
+
+--- Step 14/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_14_gen_initial...
+[GENERATOR] Call train_e_1_s_14_gen_initial completed in 1.26s
+[LOG] generator call logged to generator_train_e_1_s_14_gen_initial_20261112_114429_845.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_14_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_14_reflect_on_correct completed in 2.65s
+[LOG] reflector call logged to reflector_train_e_1_s_14_reflect_on_correct_20261112_114432_494.json
+
+--- Running Curator at step 14 ---
+[CURATOR] Starting call train_e_1_s_14...
+[CURATOR] Call train_e_1_s_14 completed in 1.98s
+[LOG] curator call logged to curator_train_e_1_s_14_20261112_114434_471.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00014 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_14_post_curate...
+[GENERATOR] Call train_e_1_s_14_post_curate completed in 1.29s
+[LOG] generator call logged to generator_train_e_1_s_14_post_curate_20261112_114435_765.json
+
+--- Step 15/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_15_gen_initial...
+[GENERATOR] Call train_e_1_s_15_gen_initial completed in 1.57s
+[LOG] generator call logged to generator_train_e_1_s_15_gen_initial_20261112_114437_338.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_15_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_15_reflect_on_correct completed in 2.70s
+[LOG] reflector call logged to reflector_train_e_1_s_15_reflect_on_correct_20261112_114440_037.json
+
+--- Running Curator at step 15 ---
+[CURATOR] Starting call train_e_1_s_15...
+[CURATOR] Call train_e_1_s_15 completed in 1.72s
+[LOG] curator call logged to curator_train_e_1_s_15_20261112_114441_754.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00015 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_15_post_curate...
+[GENERATOR] Call train_e_1_s_15_post_curate completed in 1.56s
+[LOG] generator call logged to generator_train_e_1_s_15_post_curate_20261112_114443_318.json
+
+--- Step 16/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_16_gen_initial...
+[GENERATOR] Call train_e_1_s_16_gen_initial completed in 1.41s
+[LOG] generator call logged to generator_train_e_1_s_16_gen_initial_20261112_114444_726.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_16_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_16_reflect_on_correct completed in 2.55s
+[LOG] reflector call logged to reflector_train_e_1_s_16_reflect_on_correct_20261112_114447_279.json
+
+--- Running Curator at step 16 ---
+[CURATOR] Starting call train_e_1_s_16...
+[CURATOR] Call train_e_1_s_16 completed in 2.00s
+[LOG] curator call logged to curator_train_e_1_s_16_20261112_114449_281.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00016 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_16_post_curate...
+[GENERATOR] Call train_e_1_s_16_post_curate completed in 1.22s
+[LOG] generator call logged to generator_train_e_1_s_16_post_curate_20261112_114450_500.json
+
+--- Step 17/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_17_gen_initial...
+[GENERATOR] Call train_e_1_s_17_gen_initial completed in 1.83s
+[LOG] generator call logged to generator_train_e_1_s_17_gen_initial_20261112_114452_327.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_17_round_0...
+[REFLECTOR] Call train_e_1_s_17_round_0 completed in 3.64s
+[LOG] reflector call logged to reflector_train_e_1_s_17_round_0_20261112_114455_963.json
+[GENERATOR] Starting call train_e_1_s_17_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_17_post_reflect_round_0 completed in 2.17s
+[LOG] generator call logged to generator_train_e_1_s_17_post_reflect_round_0_20261112_114458_133.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 17 ---
+[CURATOR] Starting call train_e_1_s_17...
+[CURATOR] Call train_e_1_s_17 completed in 1.97s
+[LOG] curator call logged to curator_train_e_1_s_17_20261112_114500_105.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00017 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_17_post_curate...
+[GENERATOR] Call train_e_1_s_17_post_curate completed in 2.24s
+[LOG] generator call logged to generator_train_e_1_s_17_post_curate_20261112_114502_566.json
+
+--- Step 18/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_18_gen_initial...
+[GENERATOR] Call train_e_1_s_18_gen_initial completed in 1.72s
+[LOG] generator call logged to generator_train_e_1_s_18_gen_initial_20261112_114504_292.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_18_round_0...
+[REFLECTOR] Call train_e_1_s_18_round_0 completed in 4.11s
+[LOG] reflector call logged to reflector_train_e_1_s_18_round_0_20261112_114508_406.json
+[GENERATOR] Starting call train_e_1_s_18_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_18_post_reflect_round_0 completed in 1.90s
+[LOG] generator call logged to generator_train_e_1_s_18_post_reflect_round_0_20261112_114510_304.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 18 ---
+[CURATOR] Starting call train_e_1_s_18...
+[CURATOR] Call train_e_1_s_18 completed in 2.09s
+[LOG] curator call logged to curator_train_e_1_s_18_20261112_114512_391.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00018 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_18_post_curate...
+[GENERATOR] Call train_e_1_s_18_post_curate completed in 1.97s
+[LOG] generator call logged to generator_train_e_1_s_18_post_curate_20261112_114514_359.json
+
+--- Step 19/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_19_gen_initial...
+[GENERATOR] Call train_e_1_s_19_gen_initial completed in 3.08s
+[LOG] generator call logged to generator_train_e_1_s_19_gen_initial_20261112_114517_443.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_19_round_0...
+[REFLECTOR] Call train_e_1_s_19_round_0 completed in 4.42s
+[LOG] reflector call logged to reflector_train_e_1_s_19_round_0_20261112_114521_870.json
+[GENERATOR] Starting call train_e_1_s_19_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_19_post_reflect_round_0 completed in 2.90s
+[LOG] generator call logged to generator_train_e_1_s_19_post_reflect_round_0_20261112_114524_774.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_19_round_1...
+[REFLECTOR] Call train_e_1_s_19_round_1 completed in 4.09s
+[LOG] reflector call logged to reflector_train_e_1_s_19_round_1_20261112_114528_861.json
+[GENERATOR] Starting call train_e_1_s_19_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_19_post_reflect_round_1 completed in 2.43s
+[LOG] generator call logged to generator_train_e_1_s_19_post_reflect_round_1_20261112_114531_293.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_19_round_2...
+[REFLECTOR] Call train_e_1_s_19_round_2 completed in 3.76s
+[LOG] reflector call logged to reflector_train_e_1_s_19_round_2_20261112_114535_057.json
+[GENERATOR] Starting call train_e_1_s_19_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_19_post_reflect_round_2 completed in 2.62s
+[LOG] generator call logged to generator_train_e_1_s_19_post_reflect_round_2_20261112_114537_674.json
+
+--- Running Curator at step 19 ---
+[CURATOR] Starting call train_e_1_s_19...
+[CURATOR] Call train_e_1_s_19 completed in 1.96s
+[LOG] curator call logged to curator_train_e_1_s_19_20261112_114539_637.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00019 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_19_post_curate...
+[GENERATOR] Call train_e_1_s_19_post_curate completed in 3.12s
+[LOG] generator call logged to generator_train_e_1_s_19_post_curate_20261112_114542_761.json
+
+--- Step 20/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_20_gen_initial...
+[GENERATOR] Call train_e_1_s_20_gen_initial completed in 2.27s
+[LOG] generator call logged to generator_train_e_1_s_20_gen_initial_20261112_114545_036.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_20_round_0...
+[REFLECTOR] Call train_e_1_s_20_round_0 completed in 7.61s
+[LOG] reflector call logged to reflector_train_e_1_s_20_round_0_20261112_114552_648.json
+[GENERATOR] Starting call train_e_1_s_20_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_20_post_reflect_round_0 completed in 3.22s
+[LOG] generator call logged to generator_train_e_1_s_20_post_reflect_round_0_20261112_114555_983.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_20_round_1...
+[REFLECTOR] Call train_e_1_s_20_round_1 completed in 6.37s
+[LOG] reflector call logged to reflector_train_e_1_s_20_round_1_20261112_114602_354.json
+[GENERATOR] Starting call train_e_1_s_20_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_20_post_reflect_round_1 completed in 2.93s
+[LOG] generator call logged to generator_train_e_1_s_20_post_reflect_round_1_20261112_114605_289.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_20_round_2...
+[REFLECTOR] Call train_e_1_s_20_round_2 completed in 6.10s
+[LOG] reflector call logged to reflector_train_e_1_s_20_round_2_20261112_114611_387.json
+[GENERATOR] Starting call train_e_1_s_20_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_20_post_reflect_round_2 completed in 2.59s
+[LOG] generator call logged to generator_train_e_1_s_20_post_reflect_round_2_20261112_114613_981.json
+Corrected after reflection round 3!
+
+--- Running Curator at step 20 ---
+[CURATOR] Starting call train_e_1_s_20...
+[CURATOR] Call train_e_1_s_20 completed in 2.42s
+[LOG] curator call logged to curator_train_e_1_s_20_20261112_114616_406.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00020 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_20_post_curate...
+[GENERATOR] Call train_e_1_s_20_post_curate completed in 3.36s
+[LOG] generator call logged to generator_train_e_1_s_20_post_curate_20261112_114619_762.json
+
+========================================
+EVALUATION AT EPOCH 1, STEP 20
+========================================
+
+========================================
+EVALUATING TEST SET - 50 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...[GENERATOR] Starting call test_eval_3...
+
+[GENERATOR] Starting call test_eval_4...
+[GENERATOR] Starting call test_eval_5...
+[GENERATOR] Starting call test_eval_6...
+[GENERATOR] Starting call test_eval_7...
+[GENERATOR] Starting call test_eval_8...
+[GENERATOR] Starting call test_eval_9...
+[GENERATOR] Starting call test_eval_10...
+[GENERATOR] Starting call test_eval_11...
+[GENERATOR] Starting call test_eval_12...
+[GENERATOR] Starting call test_eval_13...
+[GENERATOR] Starting call test_eval_14...
+[GENERATOR] Starting call test_eval_15...
+[GENERATOR] Call test_eval_6 completed in 1.55s
+[LOG] generator call logged to generator_test_eval_6_20261112_114621_321.json
+[GENERATOR] Starting call test_eval_16...
+[GENERATOR] Call test_eval_5 completed in 1.65s
+[LOG] generator call logged to generator_test_eval_5_20261112_114621_423.json
+[GENERATOR] Starting call test_eval_17...
+[GENERATOR] Call test_eval_0 completed in 1.83s
+[LOG] generator call logged to generator_test_eval_0_20261112_114621_595.json
+[GENERATOR] Starting call test_eval_18...
+[GENERATOR] Call test_eval_14 completed in 1.85s
+[LOG] generator call logged to generator_test_eval_14_20261112_114621_625.json
+[GENERATOR] Starting call test_eval_19...
+[GENERATOR] Call test_eval_11 completed in 1.88s
+[LOG] generator call logged to generator_test_eval_11_20261112_114621_659.json
+[GENERATOR] Starting call test_eval_20...
+[GENERATOR] Call test_eval_2 completed in 1.93s
+[LOG] generator call logged to generator_test_eval_2_20261112_114621_700.json
+[GENERATOR] Starting call test_eval_21...
+[GENERATOR] Call test_eval_13 completed in 2.17s
+[LOG] generator call logged to generator_test_eval_13_20261112_114621_951.json
+[GENERATOR] Starting call test_eval_22...
+[GENERATOR] Call test_eval_15 completed in 2.20s
+[LOG] generator call logged to generator_test_eval_15_20261112_114621_980.json
+[GENERATOR] Starting call test_eval_23...
+[GENERATOR] Call test_eval_1 completed in 2.38s
+[LOG] generator call logged to generator_test_eval_1_20261112_114622_143.json
+[GENERATOR] Starting call test_eval_24...
+[GENERATOR] Call test_eval_3 completed in 2.40s
+[LOG] generator call logged to generator_test_eval_3_20261112_114622_163.json
+[GENERATOR] Starting call test_eval_25...
+[GENERATOR] Call test_eval_8 completed in 2.41s
+[LOG] generator call logged to generator_test_eval_8_20261112_114622_185.json
+[GENERATOR] Starting call test_eval_26...
+[GENERATOR] Call test_eval_12 completed in 2.45s
+[LOG] generator call logged to generator_test_eval_12_20261112_114622_226.json
+[GENERATOR] Starting call test_eval_27...
+[GENERATOR] Call test_eval_4 completed in 2.48s
+[LOG] generator call logged to generator_test_eval_4_20261112_114622_246.json
+[GENERATOR] Starting call test_eval_28...
+[GENERATOR] Call test_eval_9 completed in 2.49s
+[LOG] generator call logged to generator_test_eval_9_20261112_114622_258.json
+[GENERATOR] Starting call test_eval_29...
+[GENERATOR] Call test_eval_10 completed in 3.04s
+[LOG] generator call logged to generator_test_eval_10_20261112_114622_816.json
+[GENERATOR] Starting call test_eval_30...
+[GENERATOR] Call test_eval_7 completed in 3.14s
+[LOG] generator call logged to generator_test_eval_7_20261112_114622_907.json
+[GENERATOR] Starting call test_eval_31...
+[GENERATOR] Call test_eval_18 completed in 1.79s
+[LOG] generator call logged to generator_test_eval_18_20261112_114623_387.json
+[GENERATOR] Starting call test_eval_32...
+[GENERATOR] Call test_eval_21 completed in 1.75s
+[LOG] generator call logged to generator_test_eval_21_20261112_114623_448.json
+[GENERATOR] Starting call test_eval_33...
+[GENERATOR] Call test_eval_19 completed in 1.87s
+[LOG] generator call logged to generator_test_eval_19_20261112_114623_499.json
+[GENERATOR] Starting call test_eval_34...
+[GENERATOR] Call test_eval_17 completed in 2.30s
+[LOG] generator call logged to generator_test_eval_17_20261112_114623_721.json
+[GENERATOR] Starting call test_eval_35...
+[GENERATOR] Call test_eval_29 completed in 1.54s
+[LOG] generator call logged to generator_test_eval_29_20261112_114623_802.json
+[GENERATOR] Starting call test_eval_36...
+[GENERATOR] Call test_eval_23 completed in 1.84s
+[LOG] generator call logged to generator_test_eval_23_20261112_114623_821.json
+[GENERATOR] Starting call test_eval_37...
+[GENERATOR] Call test_eval_20 completed in 2.32s
+[LOG] generator call logged to generator_test_eval_20_20261112_114623_978.json
+[GENERATOR] Starting call test_eval_38...
+[GENERATOR] Call test_eval_25 completed in 1.97s
+[LOG] generator call logged to generator_test_eval_25_20261112_114624_129.json
+[GENERATOR] Starting call test_eval_39...
+[GENERATOR] Call test_eval_28 completed in 2.08s
+[LOG] generator call logged to generator_test_eval_28_20261112_114624_330.json
+[GENERATOR] Starting call test_eval_40...
+[GENERATOR] Call test_eval_24 completed in 2.24s
+[LOG] generator call logged to generator_test_eval_24_20261112_114624_381.json
+[GENERATOR] Starting call test_eval_41...
+[GENERATOR] Call test_eval_22 completed in 2.52s
+[LOG] generator call logged to generator_test_eval_22_20261112_114624_473.json
+[GENERATOR] Starting call test_eval_42...
+[GENERATOR] Call test_eval_26 completed in 2.43s
+[LOG] generator call logged to generator_test_eval_26_20261112_114624_614.json
+[GENERATOR] Starting call test_eval_43...
+[GENERATOR] Call test_eval_30 completed in 1.90s
+[LOG] generator call logged to generator_test_eval_30_20261112_114624_715.json
+[GENERATOR] Starting call test_eval_44...
+[GENERATOR] Call test_eval_27 completed in 2.90s
+[LOG] generator call logged to generator_test_eval_27_20261112_114625_127.json
+[GENERATOR] Starting call test_eval_45...
+[GENERATOR] Call test_eval_16 completed in 4.16s
+[LOG] generator call logged to generator_test_eval_16_20261112_114625_480.json
+[GENERATOR] Starting call test_eval_46...
+[GENERATOR] Call test_eval_37 completed in 1.68s
+[LOG] generator call logged to generator_test_eval_37_20261112_114625_500.json
+[GENERATOR] Starting call test_eval_47...
+[GENERATOR] Call test_eval_36 completed in 1.83s
+[LOG] generator call logged to generator_test_eval_36_20261112_114625_634.json
+[GENERATOR] Starting call test_eval_48...
+[GENERATOR] Call test_eval_38 completed in 1.74s
+[LOG] generator call logged to generator_test_eval_38_20261112_114625_716.json
+[GENERATOR] Starting call test_eval_49...
+[GENERATOR] Call test_eval_33 completed in 2.35s
+[LOG] generator call logged to generator_test_eval_33_20261112_114625_797.json
+[GENERATOR] Call test_eval_35 completed in 2.10s
+[LOG] generator call logged to generator_test_eval_35_20261112_114625_817.json
+[GENERATOR] Call test_eval_32 completed in 2.46s
+[LOG] generator call logged to generator_test_eval_32_20261112_114625_847.json
+[GENERATOR] Call test_eval_41 completed in 1.61s
+[LOG] generator call logged to generator_test_eval_41_20261112_114625_997.json
+[GENERATOR] Call test_eval_34 completed in 2.54s
+[LOG] generator call logged to generator_test_eval_34_20261112_114626_035.json
+[GENERATOR] Call test_eval_31 completed in 3.27s
+[LOG] generator call logged to generator_test_eval_31_20261112_114626_181.json
+[GENERATOR] Call test_eval_39 completed in 2.18s
+[LOG] generator call logged to generator_test_eval_39_20261112_114626_306.json
+[GENERATOR] Call test_eval_43 completed in 1.93s
+[LOG] generator call logged to generator_test_eval_43_20261112_114626_547.json
+[GENERATOR] Call test_eval_40 completed in 2.31s
+[LOG] generator call logged to generator_test_eval_40_20261112_114626_641.json
+[GENERATOR] Call test_eval_44 completed in 2.21s
+[LOG] generator call logged to generator_test_eval_44_20261112_114626_925.json
+[GENERATOR] Call test_eval_47 completed in 2.13s
+[LOG] generator call logged to generator_test_eval_47_20261112_114627_627.json
+[GENERATOR] Call test_eval_45 completed in 2.52s
+[LOG] generator call logged to generator_test_eval_45_20261112_114627_645.json
+[GENERATOR] Call test_eval_49 completed in 2.23s
+[LOG] generator call logged to generator_test_eval_49_20261112_114627_943.json
+[GENERATOR] Call test_eval_48 completed in 2.36s
+[LOG] generator call logged to generator_test_eval_48_20261112_114627_997.json
+[GENERATOR] Call test_eval_46 completed in 2.66s
+[LOG] generator call logged to generator_test_eval_46_20261112_114628_138.json
+[GENERATOR] Call test_eval_42 completed in 3.81s
+[LOG] generator call logged to generator_test_eval_42_20261112_114628_281.json
+Progress: 50/50, Accuracy: 0.600
+
+📊 Final Accuracy: 0.600 (30/50)
+🎉 New best accuracy: 0.600
+
+--- Step 21/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_21_gen_initial...
+[GENERATOR] Call train_e_1_s_21_gen_initial completed in 1.67s
+[LOG] generator call logged to generator_train_e_1_s_21_gen_initial_20261112_114629_959.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_21_round_0...
+[REFLECTOR] Call train_e_1_s_21_round_0 completed in 4.12s
+[LOG] reflector call logged to reflector_train_e_1_s_21_round_0_20261112_114634_081.json
+[GENERATOR] Starting call train_e_1_s_21_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_21_post_reflect_round_0 completed in 1.53s
+[LOG] generator call logged to generator_train_e_1_s_21_post_reflect_round_0_20261112_114635_608.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 21 ---
+[CURATOR] Starting call train_e_1_s_21...
+[CURATOR] Call train_e_1_s_21 completed in 2.26s
+[LOG] curator call logged to curator_train_e_1_s_21_20261112_114637_867.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00021 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_21_post_curate...
+[GENERATOR] Call train_e_1_s_21_post_curate completed in 1.52s
+[LOG] generator call logged to generator_train_e_1_s_21_post_curate_20261112_114639_387.json
+
+--- Step 22/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_22_gen_initial...
+[GENERATOR] Call train_e_1_s_22_gen_initial completed in 1.52s
+[LOG] generator call logged to generator_train_e_1_s_22_gen_initial_20261112_114640_906.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_22_round_0...
+[REFLECTOR] Call train_e_1_s_22_round_0 completed in 4.08s
+[LOG] reflector call logged to reflector_train_e_1_s_22_round_0_20261112_114644_986.json
+[GENERATOR] Starting call train_e_1_s_22_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_22_post_reflect_round_0 completed in 1.75s
+[LOG] generator call logged to generator_train_e_1_s_22_post_reflect_round_0_20261112_114646_734.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 22 ---
+[CURATOR] Starting call train_e_1_s_22...
+[CURATOR] Call train_e_1_s_22 completed in 2.35s
+[LOG] curator call logged to curator_train_e_1_s_22_20261112_114649_089.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00022 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_22_post_curate...
+[GENERATOR] Call train_e_1_s_22_post_curate completed in 1.53s
+[LOG] generator call logged to generator_train_e_1_s_22_post_curate_20261112_114650_623.json
+
+--- Step 23/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_23_gen_initial...
+[GENERATOR] Call train_e_1_s_23_gen_initial completed in 1.57s
+[LOG] generator call logged to generator_train_e_1_s_23_gen_initial_20261112_114652_193.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_23_round_0...
+[REFLECTOR] Call train_e_1_s_23_round_0 completed in 3.82s
+[LOG] reflector call logged to reflector_train_e_1_s_23_round_0_20261112_114656_014.json
+[GENERATOR] Starting call train_e_1_s_23_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_23_post_reflect_round_0 completed in 2.78s
+[LOG] generator call logged to generator_train_e_1_s_23_post_reflect_round_0_20261112_114658_799.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_23_round_1...
+[REFLECTOR] Call train_e_1_s_23_round_1 completed in 4.55s
+[LOG] reflector call logged to reflector_train_e_1_s_23_round_1_20261112_114703_345.json
+[GENERATOR] Starting call train_e_1_s_23_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_23_post_reflect_round_1 completed in 2.05s
+[LOG] generator call logged to generator_train_e_1_s_23_post_reflect_round_1_20261112_114705_392.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_23_round_2...
+[REFLECTOR] Call train_e_1_s_23_round_2 completed in 4.90s
+[LOG] reflector call logged to reflector_train_e_1_s_23_round_2_20261112_114710_289.json
+[GENERATOR] Starting call train_e_1_s_23_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_23_post_reflect_round_2 completed in 2.55s
+[LOG] generator call logged to generator_train_e_1_s_23_post_reflect_round_2_20261112_114712_845.json
+Corrected after reflection round 3!
+
+--- Running Curator at step 23 ---
+[CURATOR] Starting call train_e_1_s_23...
+[CURATOR] Call train_e_1_s_23 completed in 1.70s
+[LOG] curator call logged to curator_train_e_1_s_23_20261112_114714_541.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00023 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_23_post_curate...
+[GENERATOR] Call train_e_1_s_23_post_curate completed in 1.94s
+[LOG] generator call logged to generator_train_e_1_s_23_post_curate_20261112_114717_123.json
+
+--- Step 24/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_24_gen_initial...
+[GENERATOR] Call train_e_1_s_24_gen_initial completed in 1.66s
+[LOG] generator call logged to generator_train_e_1_s_24_gen_initial_20261112_114718_779.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_24_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_24_reflect_on_correct completed in 2.90s
+[LOG] reflector call logged to reflector_train_e_1_s_24_reflect_on_correct_20261112_114721_677.json
+
+--- Running Curator at step 24 ---
+[CURATOR] Starting call train_e_1_s_24...
+[CURATOR] Call train_e_1_s_24 completed in 2.16s
+[LOG] curator call logged to curator_train_e_1_s_24_20261112_114723_834.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00024 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_24_post_curate...
+[GENERATOR] Call train_e_1_s_24_post_curate completed in 2.01s
+[LOG] generator call logged to generator_train_e_1_s_24_post_curate_20261112_114725_847.json
+
+--- Step 25/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_25_gen_initial...
+[GENERATOR] Call train_e_1_s_25_gen_initial completed in 2.57s
+[LOG] generator call logged to generator_train_e_1_s_25_gen_initial_20261112_114728_419.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_25_round_0...
+[REFLECTOR] Call train_e_1_s_25_round_0 completed in 5.30s
+[LOG] reflector call logged to reflector_train_e_1_s_25_round_0_20261112_114733_717.json
+[GENERATOR] Starting call train_e_1_s_25_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_25_post_reflect_round_0 completed in 2.47s
+[LOG] generator call logged to generator_train_e_1_s_25_post_reflect_round_0_20261112_114736_188.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 25 ---
+[CURATOR] Starting call train_e_1_s_25...
+[CURATOR] Call train_e_1_s_25 completed in 2.02s
+[LOG] curator call logged to curator_train_e_1_s_25_20261112_114738_205.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00025 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_25_post_curate...
+[GENERATOR] Call train_e_1_s_25_post_curate completed in 2.09s
+[LOG] generator call logged to generator_train_e_1_s_25_post_curate_20261112_114740_292.json
+
+--- Step 26/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_26_gen_initial...
+[GENERATOR] Call train_e_1_s_26_gen_initial completed in 1.38s
+[LOG] generator call logged to generator_train_e_1_s_26_gen_initial_20261112_114741_671.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_26_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_26_reflect_on_correct completed in 2.91s
+[LOG] reflector call logged to reflector_train_e_1_s_26_reflect_on_correct_20261112_114744_581.json
+
+--- Running Curator at step 26 ---
+[CURATOR] Starting call train_e_1_s_26...
+[CURATOR] Call train_e_1_s_26 completed in 1.75s
+[LOG] curator call logged to curator_train_e_1_s_26_20261112_114746_336.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00026 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_26_post_curate...
+[GENERATOR] Call train_e_1_s_26_post_curate completed in 1.77s
+[LOG] generator call logged to generator_train_e_1_s_26_post_curate_20261112_114748_110.json
+
+--- Step 27/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_27_gen_initial...
+[GENERATOR] Call train_e_1_s_27_gen_initial completed in 2.03s
+[LOG] generator call logged to generator_train_e_1_s_27_gen_initial_20261112_114750_138.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_27_round_0...
+[REFLECTOR] Call train_e_1_s_27_round_0 completed in 3.66s
+[LOG] reflector call logged to reflector_train_e_1_s_27_round_0_20261112_114753_799.json
+[GENERATOR] Starting call train_e_1_s_27_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_27_post_reflect_round_0 completed in 2.45s
+[LOG] generator call logged to generator_train_e_1_s_27_post_reflect_round_0_20261112_114756_249.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 27 ---
+[CURATOR] Starting call train_e_1_s_27...
+[CURATOR] Call train_e_1_s_27 completed in 2.08s
+[LOG] curator call logged to curator_train_e_1_s_27_20261112_114758_334.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00027 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_27_post_curate...
+[GENERATOR] Call train_e_1_s_27_post_curate completed in 1.80s
+[LOG] generator call logged to generator_train_e_1_s_27_post_curate_20261112_114800_133.json
+
+--- Step 28/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_28_gen_initial...
+[GENERATOR] Call train_e_1_s_28_gen_initial completed in 1.61s
+[LOG] generator call logged to generator_train_e_1_s_28_gen_initial_20261112_114801_740.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_28_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_28_reflect_on_correct completed in 3.31s
+[LOG] reflector call logged to reflector_train_e_1_s_28_reflect_on_correct_20261112_114805_055.json
+
+--- Running Curator at step 28 ---
+[CURATOR] Starting call train_e_1_s_28...
+[CURATOR] Call train_e_1_s_28 completed in 1.81s
+[LOG] curator call logged to curator_train_e_1_s_28_20261112_114806_869.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00028 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_28_post_curate...
+[GENERATOR] Call train_e_1_s_28_post_curate completed in 1.77s
+[LOG] generator call logged to generator_train_e_1_s_28_post_curate_20261112_114808_642.json
+
+--- Step 29/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_29_gen_initial...
+[GENERATOR] Call train_e_1_s_29_gen_initial completed in 2.29s
+[LOG] generator call logged to generator_train_e_1_s_29_gen_initial_20261112_114810_937.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_29_round_0...
+[REFLECTOR] Call train_e_1_s_29_round_0 completed in 5.41s
+[LOG] reflector call logged to reflector_train_e_1_s_29_round_0_20261112_114816_349.json
+[GENERATOR] Starting call train_e_1_s_29_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_29_post_reflect_round_0 completed in 2.34s
+[LOG] generator call logged to generator_train_e_1_s_29_post_reflect_round_0_20261112_114818_693.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_29_round_1...
+[REFLECTOR] Call train_e_1_s_29_round_1 completed in 5.87s
+[LOG] reflector call logged to reflector_train_e_1_s_29_round_1_20261112_114824_562.json
+[GENERATOR] Starting call train_e_1_s_29_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_29_post_reflect_round_1 completed in 2.40s
+[LOG] generator call logged to generator_train_e_1_s_29_post_reflect_round_1_20261112_114826_966.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_29_round_2...
+[REFLECTOR] Call train_e_1_s_29_round_2 completed in 5.77s
+[LOG] reflector call logged to reflector_train_e_1_s_29_round_2_20261112_114832_735.json
+[GENERATOR] Starting call train_e_1_s_29_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_29_post_reflect_round_2 completed in 2.71s
+[LOG] generator call logged to generator_train_e_1_s_29_post_reflect_round_2_20261112_114835_447.json
+Corrected after reflection round 3!
+
+--- Running Curator at step 29 ---
+[CURATOR] Starting call train_e_1_s_29...
+[CURATOR] Call train_e_1_s_29 completed in 2.20s
+[LOG] curator call logged to curator_train_e_1_s_29_20261112_114837_652.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00029 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_29_post_curate...
+[GENERATOR] Call train_e_1_s_29_post_curate completed in 2.26s
+[LOG] generator call logged to generator_train_e_1_s_29_post_curate_20261112_114839_917.json
+
+--- Step 30/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_30_gen_initial...
+[GENERATOR] Call train_e_1_s_30_gen_initial completed in 1.86s
+[LOG] generator call logged to generator_train_e_1_s_30_gen_initial_20261112_114841_778.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_30_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_30_reflect_on_correct completed in 3.17s
+[LOG] reflector call logged to reflector_train_e_1_s_30_reflect_on_correct_20261112_114844_955.json
+
+--- Running Curator at step 30 ---
+[CURATOR] Starting call train_e_1_s_30...
+[CURATOR] Call train_e_1_s_30 completed in 1.72s
+[LOG] curator call logged to curator_train_e_1_s_30_20261112_114846_673.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00030 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_30_post_curate...
+[GENERATOR] Call train_e_1_s_30_post_curate completed in 1.99s
+[LOG] generator call logged to generator_train_e_1_s_30_post_curate_20261112_114849_439.json
+
+========================================
+EVALUATION AT EPOCH 1, STEP 30
+========================================
+
+========================================
+EVALUATING TEST SET - 50 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...[GENERATOR] Starting call test_eval_2...
+
+[GENERATOR] Starting call test_eval_3...
+[GENERATOR] Starting call test_eval_4...[GENERATOR] Starting call test_eval_5...
+[GENERATOR] Starting call test_eval_6...
+
+[GENERATOR] Starting call test_eval_7...
+[GENERATOR] Starting call test_eval_8...[GENERATOR] Starting call test_eval_9...
+
+[GENERATOR] Starting call test_eval_10...
+[GENERATOR] Starting call test_eval_11...
+[GENERATOR] Starting call test_eval_12...
+[GENERATOR] Starting call test_eval_13...[GENERATOR] Starting call test_eval_14...
+
+[GENERATOR] Starting call test_eval_15...
+[GENERATOR] Call test_eval_5 completed in 1.68s
+[LOG] generator call logged to generator_test_eval_5_20261112_114851_127.json
+[GENERATOR] Starting call test_eval_16...
+[GENERATOR] Call test_eval_0 completed in 1.75s
+[LOG] generator call logged to generator_test_eval_0_20261112_114851_191.json
+[GENERATOR] Starting call test_eval_17...
+[GENERATOR] Call test_eval_6 completed in 1.78s
+[LOG] generator call logged to generator_test_eval_6_20261112_114851_222.json
+[GENERATOR] Starting call test_eval_18...
+[GENERATOR] Call test_eval_11 completed in 1.83s
+[LOG] generator call logged to generator_test_eval_11_20261112_114851_288.json
+[GENERATOR] Starting call test_eval_19...
+[GENERATOR] Call test_eval_14 completed in 2.03s
+[LOG] generator call logged to generator_test_eval_14_20261112_114851_484.json
+[GENERATOR] Starting call test_eval_20...
+[GENERATOR] Call test_eval_3 completed in 2.16s
+[LOG] generator call logged to generator_test_eval_3_20261112_114851_600.json
+[GENERATOR] Starting call test_eval_21...
+[GENERATOR] Call test_eval_15 completed in 2.22s[GENERATOR] Call test_eval_2 completed in 2.23s
+
+[LOG] generator call logged to generator_test_eval_2_20261112_114851_674.json[LOG] generator call logged to generator_test_eval_15_20261112_114851_674.json
+
+[GENERATOR] Starting call test_eval_22...[GENERATOR] Starting call test_eval_23...
+
+[GENERATOR] Call test_eval_13 completed in 2.27s
+[LOG] generator call logged to generator_test_eval_13_20261112_114851_728.json
+[GENERATOR] Starting call test_eval_24...
+[GENERATOR] Call test_eval_12 completed in 2.38s
+[LOG] generator call logged to generator_test_eval_12_20261112_114851_833.json
+[GENERATOR] Starting call test_eval_25...
+[GENERATOR] Call test_eval_7 completed in 2.40s
+[LOG] generator call logged to generator_test_eval_7_20261112_114851_853.json
+[GENERATOR] Starting call test_eval_26...
+[GENERATOR] Call test_eval_1 completed in 2.52s
+[LOG] generator call logged to generator_test_eval_1_20261112_114851_958.json
+[GENERATOR] Starting call test_eval_27...
+[GENERATOR] Call test_eval_4 completed in 2.58s
+[LOG] generator call logged to generator_test_eval_4_20261112_114852_021.json
+[GENERATOR] Starting call test_eval_28...
+[GENERATOR] Call test_eval_9 completed in 2.73s
+[LOG] generator call logged to generator_test_eval_9_20261112_114852_176.json
+[GENERATOR] Starting call test_eval_29...
+[GENERATOR] Call test_eval_8 completed in 2.80s
+[LOG] generator call logged to generator_test_eval_8_20261112_114852_249.json
+[GENERATOR] Starting call test_eval_30...
+[GENERATOR] Call test_eval_10 completed in 3.03s
+[LOG] generator call logged to generator_test_eval_10_20261112_114852_486.json
+[GENERATOR] Starting call test_eval_31...
+[GENERATOR] Call test_eval_18 completed in 1.77s
+[LOG] generator call logged to generator_test_eval_18_20261112_114852_992.json
+[GENERATOR] Starting call test_eval_32...
+[GENERATOR] Call test_eval_19 completed in 1.94s
+[LOG] generator call logged to generator_test_eval_19_20261112_114853_230.json
+[GENERATOR] Starting call test_eval_33...
+[GENERATOR] Call test_eval_20 completed in 1.91s
+[LOG] generator call logged to generator_test_eval_20_20261112_114853_397.json
+[GENERATOR] Starting call test_eval_34...
+[GENERATOR] Call test_eval_17 completed in 2.31s
+[LOG] generator call logged to generator_test_eval_17_20261112_114853_501.json
+[GENERATOR] Starting call test_eval_35...
+[GENERATOR] Call test_eval_23 completed in 1.85s
+[LOG] generator call logged to generator_test_eval_23_20261112_114853_522.json
+[GENERATOR] Starting call test_eval_36...
+[GENERATOR] Call test_eval_21 completed in 1.94s
+[LOG] generator call logged to generator_test_eval_21_20261112_114853_545.json
+[GENERATOR] Starting call test_eval_37...
+[GENERATOR] Call test_eval_28 completed in 1.61s
+[LOG] generator call logged to generator_test_eval_28_20261112_114853_630.json
+[GENERATOR] Starting call test_eval_38...
+[GENERATOR] Call test_eval_25 completed in 2.00s
+[LOG] generator call logged to generator_test_eval_25_20261112_114853_837.json
+[GENERATOR] Starting call test_eval_39...
+[GENERATOR] Call test_eval_29 completed in 1.76s
+[LOG] generator call logged to generator_test_eval_29_20261112_114853_942.json
+[GENERATOR] Starting call test_eval_40...
+[GENERATOR] Call test_eval_30 completed in 1.85s
+[LOG] generator call logged to generator_test_eval_30_20261112_114854_098.json
+[GENERATOR] Starting call test_eval_41...
+[GENERATOR] Call test_eval_24 completed in 2.48s
+[LOG] generator call logged to generator_test_eval_24_20261112_114854_213.json
+[GENERATOR] Starting call test_eval_42...
+[GENERATOR] Call test_eval_22 completed in 2.61s
+[LOG] generator call logged to generator_test_eval_22_20261112_114854_287.json
+[GENERATOR] Starting call test_eval_43...
+[GENERATOR] Call test_eval_27 completed in 2.76s
+[LOG] generator call logged to generator_test_eval_27_20261112_114854_721.json
+[GENERATOR] Starting call test_eval_44...
+[GENERATOR] Call test_eval_26 completed in 3.25s
+[LOG] generator call logged to generator_test_eval_26_20261112_114855_105.json
+[GENERATOR] Starting call test_eval_45...
+[GENERATOR] Call test_eval_35 completed in 1.73s
+[LOG] generator call logged to generator_test_eval_35_20261112_114855_231.json
+[GENERATOR] Starting call test_eval_46...
+[GENERATOR] Call test_eval_37 completed in 1.74s
+[LOG] generator call logged to generator_test_eval_37_20261112_114855_284.json
+[GENERATOR] Starting call test_eval_47...
+[GENERATOR] Call test_eval_33 completed in 2.06s
+[LOG] generator call logged to generator_test_eval_33_20261112_114855_294.json
+[GENERATOR] Starting call test_eval_48...
+[GENERATOR] Call test_eval_16 completed in 4.28s
+[LOG] generator call logged to generator_test_eval_16_20261112_114855_411.json
+[GENERATOR] Starting call test_eval_49...
+[GENERATOR] Call test_eval_38 completed in 1.82s[GENERATOR] Call test_eval_32 completed in 2.46s
+
+[GENERATOR] Call test_eval_36 completed in 2.14s
+[GENERATOR] Call test_eval_41 completed in 1.65s
+[GENERATOR] Call test_eval_31 completed in 3.37s
+[GENERATOR] Call test_eval_34 completed in 2.60s
+[GENERATOR] Call test_eval_43 completed in 2.04s
+[GENERATOR] Call test_eval_39 completed in 2.61s
+[GENERATOR] Call test_eval_44 completed in 1.87s
+[GENERATOR] Call test_eval_40 completed in 2.68s
+[LOG] generator call logged to generator_test_eval_38_20261112_114855_455.json
+[LOG] generator call logged to generator_test_eval_32_20261112_114855_455.json
+[LOG] generator call logged to generator_test_eval_36_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_41_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_31_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_34_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_39_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_43_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_44_20261112_114856_659.json
+[LOG] generator call logged to generator_test_eval_40_20261112_114856_659.json
+[GENERATOR] Call test_eval_47 completed in 1.83s
+[LOG] generator call logged to generator_test_eval_47_20261112_114857_115.json
+[GENERATOR] Call test_eval_45 completed in 2.52s
+[LOG] generator call logged to generator_test_eval_45_20261112_114857_630.json
+[GENERATOR] Call test_eval_49 completed in 2.34s
+[LOG] generator call logged to generator_test_eval_49_20261112_114857_749.json
+[GENERATOR] Call test_eval_48 completed in 2.77s
+[LOG] generator call logged to generator_test_eval_48_20261112_114858_064.json
+[GENERATOR] Call test_eval_46 completed in 2.89s
+[LOG] generator call logged to generator_test_eval_46_20261112_114858_118.json
+[GENERATOR] Call test_eval_42 completed in 4.11s
+[LOG] generator call logged to generator_test_eval_42_20261112_114858_323.json
+Progress: 50/50, Accuracy: 0.620
+
+📊 Final Accuracy: 0.620 (31/50)
+🎉 New best accuracy: 0.620
+
+--- Step 31/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_31_gen_initial...
+[GENERATOR] Call train_e_1_s_31_gen_initial completed in 1.56s
+[LOG] generator call logged to generator_train_e_1_s_31_gen_initial_20261112_114900_060.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_31_round_0...
+[REFLECTOR] Call train_e_1_s_31_round_0 completed in 4.04s
+[LOG] reflector call logged to reflector_train_e_1_s_31_round_0_20261112_114904_099.json
+[GENERATOR] Starting call train_e_1_s_31_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_31_post_reflect_round_0 completed in 2.38s
+[LOG] generator call logged to generator_train_e_1_s_31_post_reflect_round_0_20261112_114906_484.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 31 ---
+[CURATOR] Starting call train_e_1_s_31...
+[CURATOR] Call train_e_1_s_31 completed in 2.51s
+[LOG] curator call logged to curator_train_e_1_s_31_20261112_114908_999.json
+✅ Curator JSON schema validated successfully: 2 operations
+  Added bullet calc-00031 to section formulas_and_calculations
+  Added bullet calc-00032 to section formulas_and_calculations
+  - ADD: No reason given
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_31_post_curate...
+[GENERATOR] Call train_e_1_s_31_post_curate completed in 2.09s
+[LOG] generator call logged to generator_train_e_1_s_31_post_curate_20261112_114911_092.json
+
+--- Step 32/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_32_gen_initial...
+[GENERATOR] Call train_e_1_s_32_gen_initial completed in 2.30s
+[LOG] generator call logged to generator_train_e_1_s_32_gen_initial_20261112_114913_393.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_32_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_32_reflect_on_correct completed in 3.03s
+[LOG] reflector call logged to reflector_train_e_1_s_32_reflect_on_correct_20261112_114916_427.json
+
+--- Running Curator at step 32 ---
+[CURATOR] Starting call train_e_1_s_32...
+[CURATOR] Call train_e_1_s_32 completed in 1.91s
+[LOG] curator call logged to curator_train_e_1_s_32_20261112_114918_342.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00033 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_32_post_curate...
+[GENERATOR] Call train_e_1_s_32_post_curate completed in 1.87s
+[LOG] generator call logged to generator_train_e_1_s_32_post_curate_20261112_114920_213.json
+
+--- Step 33/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_33_gen_initial...
+[GENERATOR] Call train_e_1_s_33_gen_initial completed in 1.37s
+[LOG] generator call logged to generator_train_e_1_s_33_gen_initial_20261112_114921_582.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_33_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_33_reflect_on_correct completed in 2.65s
+[LOG] reflector call logged to reflector_train_e_1_s_33_reflect_on_correct_20261112_114924_233.json
+
+--- Running Curator at step 33 ---
+[CURATOR] Starting call train_e_1_s_33...
+[CURATOR] Call train_e_1_s_33 completed in 1.89s
+[LOG] curator call logged to curator_train_e_1_s_33_20261112_114926_122.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00034 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_33_post_curate...
+[GENERATOR] Call train_e_1_s_33_post_curate completed in 1.42s
+[LOG] generator call logged to generator_train_e_1_s_33_post_curate_20261112_114927_542.json
+
+--- Step 34/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_34_gen_initial...
+[GENERATOR] Call train_e_1_s_34_gen_initial completed in 1.77s
+[LOG] generator call logged to generator_train_e_1_s_34_gen_initial_20261112_114929_309.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_34_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_34_reflect_on_correct completed in 3.27s
+[LOG] reflector call logged to reflector_train_e_1_s_34_reflect_on_correct_20261112_114932_582.json
+
+--- Running Curator at step 34 ---
+[CURATOR] Starting call train_e_1_s_34...
+[CURATOR] Call train_e_1_s_34 completed in 1.98s
+[LOG] curator call logged to curator_train_e_1_s_34_20261112_114934_561.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00035 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_34_post_curate...
+[GENERATOR] Call train_e_1_s_34_post_curate completed in 1.87s
+[LOG] generator call logged to generator_train_e_1_s_34_post_curate_20261112_114936_429.json
+
+--- Step 35/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_35_gen_initial...
+[GENERATOR] Call train_e_1_s_35_gen_initial completed in 1.85s
+[LOG] generator call logged to generator_train_e_1_s_35_gen_initial_20261112_114938_282.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_35_round_0...
+[REFLECTOR] Call train_e_1_s_35_round_0 completed in 4.46s
+[LOG] reflector call logged to reflector_train_e_1_s_35_round_0_20261112_114942_748.json
+[GENERATOR] Starting call train_e_1_s_35_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_35_post_reflect_round_0 completed in 1.68s
+[LOG] generator call logged to generator_train_e_1_s_35_post_reflect_round_0_20261112_114944_431.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 35 ---
+[CURATOR] Starting call train_e_1_s_35...
+[CURATOR] Call train_e_1_s_35 completed in 2.14s
+[LOG] curator call logged to curator_train_e_1_s_35_20261112_114946_573.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00036 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_35_post_curate...
+[GENERATOR] Call train_e_1_s_35_post_curate completed in 1.90s
+[LOG] generator call logged to generator_train_e_1_s_35_post_curate_20261112_114948_475.json
+
+--- Step 36/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_36_gen_initial...
+[GENERATOR] Call train_e_1_s_36_gen_initial completed in 2.21s
+[LOG] generator call logged to generator_train_e_1_s_36_gen_initial_20261112_114950_687.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_36_round_0...
+[REFLECTOR] Call train_e_1_s_36_round_0 completed in 4.63s
+[LOG] reflector call logged to reflector_train_e_1_s_36_round_0_20261112_114955_322.json
+[GENERATOR] Starting call train_e_1_s_36_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_36_post_reflect_round_0 completed in 2.86s
+[LOG] generator call logged to generator_train_e_1_s_36_post_reflect_round_0_20261112_114958_186.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 36 ---
+[CURATOR] Starting call train_e_1_s_36...
+[CURATOR] Call train_e_1_s_36 completed in 2.11s
+[LOG] curator call logged to curator_train_e_1_s_36_20261112_115000_293.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00037 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_36_post_curate...
+[GENERATOR] Call train_e_1_s_36_post_curate completed in 2.25s
+[LOG] generator call logged to generator_train_e_1_s_36_post_curate_20261112_115002_544.json
+
+--- Step 37/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_37_gen_initial...
+[GENERATOR] Call train_e_1_s_37_gen_initial completed in 2.18s
+[LOG] generator call logged to generator_train_e_1_s_37_gen_initial_20261112_115004_723.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_37_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_37_reflect_on_correct completed in 3.00s
+[LOG] reflector call logged to reflector_train_e_1_s_37_reflect_on_correct_20261112_115007_724.json
+
+--- Running Curator at step 37 ---
+[CURATOR] Starting call train_e_1_s_37...
+[CURATOR] Call train_e_1_s_37 completed in 2.45s
+[LOG] curator call logged to curator_train_e_1_s_37_20261112_115010_172.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00038 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_37_post_curate...
+[GENERATOR] Call train_e_1_s_37_post_curate completed in 1.93s
+[LOG] generator call logged to generator_train_e_1_s_37_post_curate_20261112_115012_105.json
+
+--- Step 38/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_38_gen_initial...
+[GENERATOR] Call train_e_1_s_38_gen_initial completed in 4.09s
+[LOG] generator call logged to generator_train_e_1_s_38_gen_initial_20261112_115016_195.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_38_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_38_reflect_on_correct completed in 3.74s
+[LOG] reflector call logged to reflector_train_e_1_s_38_reflect_on_correct_20261112_115019_940.json
+
+--- Running Curator at step 38 ---
+[CURATOR] Starting call train_e_1_s_38...
+[CURATOR] Call train_e_1_s_38 completed in 1.77s
+[LOG] curator call logged to curator_train_e_1_s_38_20261112_115021_715.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00039 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_38_post_curate...
+[GENERATOR] Call train_e_1_s_38_post_curate completed in 3.88s
+[LOG] generator call logged to generator_train_e_1_s_38_post_curate_20261112_115025_602.json
+
+--- Step 39/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_39_gen_initial...
+[GENERATOR] Call train_e_1_s_39_gen_initial completed in 1.55s
+[LOG] generator call logged to generator_train_e_1_s_39_gen_initial_20261112_115027_152.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_39_round_0...
+[REFLECTOR] Call train_e_1_s_39_round_0 completed in 3.36s
+[LOG] reflector call logged to reflector_train_e_1_s_39_round_0_20261112_115030_513.json
+[GENERATOR] Starting call train_e_1_s_39_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_39_post_reflect_round_0 completed in 2.00s
+[LOG] generator call logged to generator_train_e_1_s_39_post_reflect_round_0_20261112_115032_514.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 39 ---
+[CURATOR] Starting call train_e_1_s_39...
+[CURATOR] Call train_e_1_s_39 completed in 1.98s
+[LOG] curator call logged to curator_train_e_1_s_39_20261112_115034_499.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00040 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_39_post_curate...
+[GENERATOR] Call train_e_1_s_39_post_curate completed in 1.75s
+[LOG] generator call logged to generator_train_e_1_s_39_post_curate_20261112_115036_246.json
+
+--- Step 40/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_40_gen_initial...
+[GENERATOR] Call train_e_1_s_40_gen_initial completed in 2.31s
+[LOG] generator call logged to generator_train_e_1_s_40_gen_initial_20261112_115038_559.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_40_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_40_reflect_on_correct completed in 2.99s
+[LOG] reflector call logged to reflector_train_e_1_s_40_reflect_on_correct_20261112_115041_556.json
+
+--- Running Curator at step 40 ---
+[CURATOR] Starting call train_e_1_s_40...
+[CURATOR] Call train_e_1_s_40 completed in 1.56s
+[LOG] curator call logged to curator_train_e_1_s_40_20261112_115043_118.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00041 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_40_post_curate...
+[GENERATOR] Call train_e_1_s_40_post_curate completed in 2.80s
+[LOG] generator call logged to generator_train_e_1_s_40_post_curate_20261112_115045_916.json
+
+========================================
+EVALUATION AT EPOCH 1, STEP 40
+========================================
+
+========================================
+EVALUATING TEST SET - 50 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...
+[GENERATOR] Starting call test_eval_3...
+[GENERATOR] Starting call test_eval_4...[GENERATOR] Starting call test_eval_5...
+
+[GENERATOR] Starting call test_eval_6...[GENERATOR] Starting call test_eval_7...
+[GENERATOR] Starting call test_eval_8...
+[GENERATOR] Starting call test_eval_9...
+
+[GENERATOR] Starting call test_eval_10...
+[GENERATOR] Starting call test_eval_11...
+[GENERATOR] Starting call test_eval_12...
+[GENERATOR] Starting call test_eval_13...
+[GENERATOR] Starting call test_eval_14...
+[GENERATOR] Starting call test_eval_15...
+[GENERATOR] Call test_eval_5 completed in 1.76s
+[GENERATOR] Call test_eval_6 completed in 1.80s
+[LOG] generator call logged to generator_test_eval_6_20261112_115047_721.json
+[GENERATOR] Starting call test_eval_16...
+[LOG] generator call logged to generator_test_eval_5_20261112_115047_678.json
+[GENERATOR] Starting call test_eval_17...
+[GENERATOR] Call test_eval_11 completed in 1.86s
+[LOG] generator call logged to generator_test_eval_11_20261112_115047_789.json
+[GENERATOR] Starting call test_eval_18...
+[GENERATOR] Call test_eval_0 completed in 1.94s
+[LOG] generator call logged to generator_test_eval_0_20261112_115047_855.json
+[GENERATOR] Starting call test_eval_19...
+[GENERATOR] Call test_eval_14 completed in 2.05s
+[LOG] generator call logged to generator_test_eval_14_20261112_115047_985.json
+[GENERATOR] Starting call test_eval_20...
+[GENERATOR] Call test_eval_2 completed in 2.09s
+[LOG] generator call logged to generator_test_eval_2_20261112_115048_006.json
+[GENERATOR] Starting call test_eval_21...
+[GENERATOR] Call test_eval_3 completed in 2.24s
+[LOG] generator call logged to generator_test_eval_3_20261112_115048_159.json
+[GENERATOR] Starting call test_eval_22...
+[GENERATOR] Call test_eval_15 completed in 2.34s
+[LOG] generator call logged to generator_test_eval_15_20261112_115048_279.json
+[GENERATOR] Starting call test_eval_23...
+[GENERATOR] Call test_eval_7 completed in 2.36s
+[LOG] generator call logged to generator_test_eval_7_20261112_115048_289.json
+[GENERATOR] Starting call test_eval_24...
+[GENERATOR] Call test_eval_13 completed in 2.41s
+[LOG] generator call logged to generator_test_eval_13_20261112_115048_337.json
+[GENERATOR] Starting call test_eval_25...
+[GENERATOR] Call test_eval_4 completed in 2.54s
+[LOG] generator call logged to generator_test_eval_4_20261112_115048_461.json
+[GENERATOR] Starting call test_eval_26...
+[GENERATOR] Call test_eval_1 completed in 2.59s
+[LOG] generator call logged to generator_test_eval_1_20261112_115048_507.json
+[GENERATOR] Starting call test_eval_27...
+[GENERATOR] Call test_eval_8 completed in 2.60s
+[LOG] generator call logged to generator_test_eval_8_20261112_115048_526.json
+[GENERATOR] Starting call test_eval_28...
+[GENERATOR] Call test_eval_9 completed in 2.70s
+[LOG] generator call logged to generator_test_eval_9_20261112_115048_625.json
+[GENERATOR] Starting call test_eval_29...
+[GENERATOR] Call test_eval_12 completed in 2.77s
+[LOG] generator call logged to generator_test_eval_12_20261112_115048_700.json
+[GENERATOR] Starting call test_eval_30...
+[GENERATOR] Call test_eval_10 completed in 3.44s
+[LOG] generator call logged to generator_test_eval_10_20261112_115049_370.json
+[GENERATOR] Starting call test_eval_31...
+[GENERATOR] Call test_eval_18 completed in 1.89s
+[LOG] generator call logged to generator_test_eval_18_20261112_115049_681.json
+[GENERATOR] Starting call test_eval_32...
+[GENERATOR] Call test_eval_19 completed in 1.90s
+[LOG] generator call logged to generator_test_eval_19_20261112_115049_757.json
+[GENERATOR] Starting call test_eval_33...
+[GENERATOR] Call test_eval_21 completed in 1.88s
+[LOG] generator call logged to generator_test_eval_21_20261112_115049_887.json
+[GENERATOR] Starting call test_eval_34...
+[GENERATOR] Call test_eval_17 completed in 2.39s
+[LOG] generator call logged to generator_test_eval_17_20261112_115050_124.json
+[GENERATOR] Starting call test_eval_35...
+[GENERATOR] Call test_eval_23 completed in 1.94s
+[LOG] generator call logged to generator_test_eval_23_20261112_115050_222.json
+[GENERATOR] Starting call test_eval_36...
+[GENERATOR] Call test_eval_22 completed in 2.24s
+[LOG] generator call logged to generator_test_eval_22_20261112_115050_405.json
+[GENERATOR] Starting call test_eval_37...
+[GENERATOR] Call test_eval_29 completed in 1.81s
+[LOG] generator call logged to generator_test_eval_29_20261112_115050_437.json
+[GENERATOR] Starting call test_eval_38...
+[GENERATOR] Call test_eval_30 completed in 1.85s
+[LOG] generator call logged to generator_test_eval_30_20261112_115050_547.json
+[GENERATOR] Starting call test_eval_39...
+[GENERATOR] Call test_eval_20 completed in 2.61s
+[LOG] generator call logged to generator_test_eval_20_20261112_115050_593.json
+[GENERATOR] Starting call test_eval_40...
+[GENERATOR] Call test_eval_24 completed in 2.35s
+[LOG] generator call logged to generator_test_eval_24_20261112_115050_637.json
+[GENERATOR] Starting call test_eval_41...
+[GENERATOR] Call test_eval_28 completed in 2.38s
+[LOG] generator call logged to generator_test_eval_28_20261112_115050_904.json
+[GENERATOR] Starting call test_eval_42...
+[GENERATOR] Call test_eval_25 completed in 2.61s
+[LOG] generator call logged to generator_test_eval_25_20261112_115050_950.json
+[GENERATOR] Starting call test_eval_43...
+[GENERATOR] Call test_eval_27 completed in 3.19s
+[LOG] generator call logged to generator_test_eval_27_20261112_115051_697.json
+[GENERATOR] Starting call test_eval_44...
+[GENERATOR] Call test_eval_26 completed in 3.33s
+[LOG] generator call logged to generator_test_eval_26_20261112_115051_795.json
+[GENERATOR] Starting call test_eval_45...
+[GENERATOR] Call test_eval_35 completed in 1.96s
+[LOG] generator call logged to generator_test_eval_35_20261112_115052_086.json
+[GENERATOR] Starting call test_eval_46...
+[GENERATOR] Call test_eval_37 completed in 1.80s
+[LOG] generator call logged to generator_test_eval_37_20261112_115052_206.json
+[GENERATOR] Starting call test_eval_47...
+[GENERATOR] Call test_eval_32 completed in 2.55s
+[LOG] generator call logged to generator_test_eval_32_20261112_115052_227.json
+[GENERATOR] Starting call test_eval_48...
+[GENERATOR] Call test_eval_38 completed in 1.81s[GENERATOR] Call test_eval_41 completed in 1.62s
+
+[LOG] generator call logged to generator_test_eval_41_20261112_115052_253.json
+[GENERATOR] Starting call test_eval_49...
+[LOG] generator call logged to generator_test_eval_38_20261112_115052_253.json
+[GENERATOR] Call test_eval_33 completed in 2.51s
+[LOG] generator call logged to generator_test_eval_33_20261112_115052_270.json
+[GENERATOR] Call test_eval_16 completed in 4.61s
+[LOG] generator call logged to generator_test_eval_16_20261112_115052_327.json
+[GENERATOR] Call test_eval_36 completed in 2.25s
+[LOG] generator call logged to generator_test_eval_36_20261112_115052_475.json
+[GENERATOR] Call test_eval_34 completed in 2.76s
+[LOG] generator call logged to generator_test_eval_34_20261112_115052_649.json
+[GENERATOR] Call test_eval_31 completed in 3.35s
+[LOG] generator call logged to generator_test_eval_31_20261112_115052_718.json
+[GENERATOR] Call test_eval_39 completed in 2.39s
+[LOG] generator call logged to generator_test_eval_39_20261112_115052_935.json
+[GENERATOR] Call test_eval_40 completed in 2.35s
+[LOG] generator call logged to generator_test_eval_40_20261112_115052_944.json
+[GENERATOR] Call test_eval_43 completed in 2.14s
+[LOG] generator call logged to generator_test_eval_43_20261112_115053_092.json
+[GENERATOR] Call test_eval_44 completed in 2.21s
+[LOG] generator call logged to generator_test_eval_44_20261112_115053_908.json
+[GENERATOR] Call test_eval_47 completed in 1.95s
+[LOG] generator call logged to generator_test_eval_47_20261112_115054_152.json
+[GENERATOR] Call test_eval_45 completed in 2.41s
+[LOG] generator call logged to generator_test_eval_45_20261112_115054_208.json
+[GENERATOR] Call test_eval_46 completed in 2.38s
+[LOG] generator call logged to generator_test_eval_46_20261112_115054_466.json
+[GENERATOR] Call test_eval_49 completed in 2.34s
+[LOG] generator call logged to generator_test_eval_49_20261112_115054_590.json
+[GENERATOR] Call test_eval_48 completed in 2.46s
+[LOG] generator call logged to generator_test_eval_48_20261112_115054_690.json
+[GENERATOR] Call test_eval_42 completed in 4.12s
+[LOG] generator call logged to generator_test_eval_42_20261112_115055_028.json
+Progress: 50/50, Accuracy: 0.600
+
+📊 Final Accuracy: 0.600 (30/50)
+
+--- Step 41/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_41_gen_initial...
+[GENERATOR] Call train_e_1_s_41_gen_initial completed in 1.54s
+[LOG] generator call logged to generator_train_e_1_s_41_gen_initial_20261112_115056_628.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_41_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_41_reflect_on_correct completed in 3.52s
+[LOG] reflector call logged to reflector_train_e_1_s_41_reflect_on_correct_20261112_115100_150.json
+
+--- Running Curator at step 41 ---
+[CURATOR] Starting call train_e_1_s_41...
+[CURATOR] Call train_e_1_s_41 completed in 1.99s
+[LOG] curator call logged to curator_train_e_1_s_41_20261112_115102_139.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00042 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_41_post_curate...
+[GENERATOR] Call train_e_1_s_41_post_curate completed in 1.54s
+[LOG] generator call logged to generator_train_e_1_s_41_post_curate_20261112_115103_685.json
+
+--- Step 42/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_42_gen_initial...
+[GENERATOR] Call train_e_1_s_42_gen_initial completed in 2.12s
+[LOG] generator call logged to generator_train_e_1_s_42_gen_initial_20261112_115105_807.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_42_round_0...
+[REFLECTOR] Call train_e_1_s_42_round_0 completed in 4.32s
+[LOG] reflector call logged to reflector_train_e_1_s_42_round_0_20261112_115110_133.json
+[GENERATOR] Starting call train_e_1_s_42_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_42_post_reflect_round_0 completed in 2.41s
+[LOG] generator call logged to generator_train_e_1_s_42_post_reflect_round_0_20261112_115112_543.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 42 ---
+[CURATOR] Starting call train_e_1_s_42...
+[CURATOR] Call train_e_1_s_42 completed in 1.90s
+[LOG] curator call logged to curator_train_e_1_s_42_20261112_115114_442.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00043 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_42_post_curate...
+[GENERATOR] Call train_e_1_s_42_post_curate completed in 1.55s
+[LOG] generator call logged to generator_train_e_1_s_42_post_curate_20261112_115115_995.json
+
+--- Step 43/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_43_gen_initial...
+[GENERATOR] Call train_e_1_s_43_gen_initial completed in 1.70s
+[LOG] generator call logged to generator_train_e_1_s_43_gen_initial_20261112_115117_696.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_43_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_43_reflect_on_correct completed in 2.82s
+[LOG] reflector call logged to reflector_train_e_1_s_43_reflect_on_correct_20261112_115120_519.json
+
+--- Running Curator at step 43 ---
+[CURATOR] Starting call train_e_1_s_43...
+[CURATOR] Call train_e_1_s_43 completed in 1.88s
+[LOG] curator call logged to curator_train_e_1_s_43_20261112_115122_397.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00044 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_43_post_curate...
+[GENERATOR] Call train_e_1_s_43_post_curate completed in 1.70s
+[LOG] generator call logged to generator_train_e_1_s_43_post_curate_20261112_115124_094.json
+
+--- Step 44/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_44_gen_initial...
+[GENERATOR] Call train_e_1_s_44_gen_initial completed in 1.92s
+[LOG] generator call logged to generator_train_e_1_s_44_gen_initial_20261112_115126_012.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_44_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_44_reflect_on_correct completed in 3.16s
+[LOG] reflector call logged to reflector_train_e_1_s_44_reflect_on_correct_20261112_115129_170.json
+
+--- Running Curator at step 44 ---
+[CURATOR] Starting call train_e_1_s_44...
+[CURATOR] Call train_e_1_s_44 completed in 2.12s
+[LOG] curator call logged to curator_train_e_1_s_44_20261112_115131_288.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00045 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_44_post_curate...
+[GENERATOR] Call train_e_1_s_44_post_curate completed in 1.91s
+[LOG] generator call logged to generator_train_e_1_s_44_post_curate_20261112_115133_198.json
+
+--- Step 45/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_45_gen_initial...
+[GENERATOR] Call train_e_1_s_45_gen_initial completed in 1.88s
+[LOG] generator call logged to generator_train_e_1_s_45_gen_initial_20261112_115135_082.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_45_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_45_reflect_on_correct completed in 3.17s
+[LOG] reflector call logged to reflector_train_e_1_s_45_reflect_on_correct_20261112_115138_355.json
+
+--- Running Curator at step 45 ---
+[CURATOR] Starting call train_e_1_s_45...
+[CURATOR] Call train_e_1_s_45 completed in 2.36s
+[LOG] curator call logged to curator_train_e_1_s_45_20261112_115140_754.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00046 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_45_post_curate...
+[GENERATOR] Call train_e_1_s_45_post_curate completed in 2.14s
+[LOG] generator call logged to generator_train_e_1_s_45_post_curate_20261112_115142_899.json
+
+--- Step 46/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_46_gen_initial...
+[GENERATOR] Call train_e_1_s_46_gen_initial completed in 1.93s
+[LOG] generator call logged to generator_train_e_1_s_46_gen_initial_20261112_115144_833.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_46_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_46_reflect_on_correct completed in 2.56s
+[LOG] reflector call logged to reflector_train_e_1_s_46_reflect_on_correct_20261112_115147_395.json
+
+--- Running Curator at step 46 ---
+[CURATOR] Starting call train_e_1_s_46...
+[CURATOR] Call train_e_1_s_46 completed in 1.95s
+[LOG] curator call logged to curator_train_e_1_s_46_20261112_115149_351.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00047 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_46_post_curate...
+[GENERATOR] Call train_e_1_s_46_post_curate completed in 1.99s
+[LOG] generator call logged to generator_train_e_1_s_46_post_curate_20261112_115151_343.json
+
+--- Step 47/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_47_gen_initial...
+[GENERATOR] Call train_e_1_s_47_gen_initial completed in 2.26s
+[LOG] generator call logged to generator_train_e_1_s_47_gen_initial_20261112_115153_603.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_47_round_0...
+[REFLECTOR] Call train_e_1_s_47_round_0 completed in 4.46s
+[LOG] reflector call logged to reflector_train_e_1_s_47_round_0_20261112_115158_070.json
+[GENERATOR] Starting call train_e_1_s_47_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_47_post_reflect_round_0 completed in 2.47s
+[LOG] generator call logged to generator_train_e_1_s_47_post_reflect_round_0_20261112_115200_536.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_47_round_1...
+[REFLECTOR] Call train_e_1_s_47_round_1 completed in 4.67s
+[LOG] reflector call logged to reflector_train_e_1_s_47_round_1_20261112_115205_208.json
+[GENERATOR] Starting call train_e_1_s_47_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_47_post_reflect_round_1 completed in 2.76s
+[LOG] generator call logged to generator_train_e_1_s_47_post_reflect_round_1_20261112_115207_967.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_47_round_2...
+[REFLECTOR] Call train_e_1_s_47_round_2 completed in 4.55s
+[LOG] reflector call logged to reflector_train_e_1_s_47_round_2_20261112_115212_513.json
+[GENERATOR] Starting call train_e_1_s_47_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_47_post_reflect_round_2 completed in 2.13s
+[LOG] generator call logged to generator_train_e_1_s_47_post_reflect_round_2_20261112_115214_642.json
+Corrected after reflection round 3!
+
+--- Running Curator at step 47 ---
+[CURATOR] Starting call train_e_1_s_47...
+[CURATOR] Call train_e_1_s_47 completed in 2.34s
+[LOG] curator call logged to curator_train_e_1_s_47_20261112_115216_985.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00048 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_47_post_curate...
+[GENERATOR] Call train_e_1_s_47_post_curate completed in 2.20s
+[LOG] generator call logged to generator_train_e_1_s_47_post_curate_20261112_115219_187.json
+
+--- Step 48/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_48_gen_initial...
+[GENERATOR] Call train_e_1_s_48_gen_initial completed in 1.77s
+[LOG] generator call logged to generator_train_e_1_s_48_gen_initial_20261112_115220_957.json
+Correct: False
+Reflection round 1/3
+[REFLECTOR] Starting call train_e_1_s_48_round_0...
+[REFLECTOR] Call train_e_1_s_48_round_0 completed in 4.37s
+[LOG] reflector call logged to reflector_train_e_1_s_48_round_0_20261112_115225_331.json
+[GENERATOR] Starting call train_e_1_s_48_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_48_post_reflect_round_0 completed in 1.64s
+[LOG] generator call logged to generator_train_e_1_s_48_post_reflect_round_0_20261112_115226_968.json
+Reflection round 2/3
+[REFLECTOR] Starting call train_e_1_s_48_round_1...
+[REFLECTOR] Call train_e_1_s_48_round_1 completed in 3.80s
+[LOG] reflector call logged to reflector_train_e_1_s_48_round_1_20261112_115230_771.json
+[GENERATOR] Starting call train_e_1_s_48_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_48_post_reflect_round_1 completed in 1.56s
+[LOG] generator call logged to generator_train_e_1_s_48_post_reflect_round_1_20261112_115232_332.json
+Reflection round 3/3
+[REFLECTOR] Starting call train_e_1_s_48_round_2...
+[REFLECTOR] Call train_e_1_s_48_round_2 completed in 4.07s
+[LOG] reflector call logged to reflector_train_e_1_s_48_round_2_20261112_115236_400.json
+[GENERATOR] Starting call train_e_1_s_48_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_48_post_reflect_round_2 completed in 1.41s
+[LOG] generator call logged to generator_train_e_1_s_48_post_reflect_round_2_20261112_115237_808.json
+
+--- Running Curator at step 48 ---
+[CURATOR] Starting call train_e_1_s_48...
+[CURATOR] Call train_e_1_s_48 completed in 2.36s
+[LOG] curator call logged to curator_train_e_1_s_48_20261112_115240_170.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00049 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_48_post_curate...
+[GENERATOR] Call train_e_1_s_48_post_curate completed in 1.79s
+[LOG] generator call logged to generator_train_e_1_s_48_post_curate_20261112_115241_960.json
+
+--- Step 49/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_49_gen_initial...
+[GENERATOR] Call train_e_1_s_49_gen_initial completed in 1.44s
+[LOG] generator call logged to generator_train_e_1_s_49_gen_initial_20261112_115243_399.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_49_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_49_reflect_on_correct completed in 2.98s
+[LOG] reflector call logged to reflector_train_e_1_s_49_reflect_on_correct_20261112_115246_380.json
+
+--- Running Curator at step 49 ---
+[CURATOR] Starting call train_e_1_s_49...
+[CURATOR] Call train_e_1_s_49 completed in 1.84s
+[LOG] curator call logged to curator_train_e_1_s_49_20261112_115248_219.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00050 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_49_post_curate...
+[GENERATOR] Call train_e_1_s_49_post_curate completed in 1.34s
+[LOG] generator call logged to generator_train_e_1_s_49_post_curate_20261112_115249_924.json
+
+--- Step 50/50 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_50_gen_initial...
+[GENERATOR] Call train_e_1_s_50_gen_initial completed in 2.30s
+[LOG] generator call logged to generator_train_e_1_s_50_gen_initial_20261112_115252_227.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_50_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_50_reflect_on_correct completed in 2.58s
+[LOG] reflector call logged to reflector_train_e_1_s_50_reflect_on_correct_20261112_115254_808.json
+
+--- Running Curator at step 50 ---
+[CURATOR] Starting call train_e_1_s_50...
+[CURATOR] Call train_e_1_s_50 completed in 2.22s
+[LOG] curator call logged to curator_train_e_1_s_50_20261112_115257_026.json
+✅ Curator JSON schema validated successfully: 1 operations
+  Added bullet calc-00051 to section formulas_and_calculations
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_50_post_curate...
+[GENERATOR] Call train_e_1_s_50_post_curate completed in 2.24s
+[LOG] generator call logged to generator_train_e_1_s_50_post_curate_20261112_115259_267.json
+
+========================================
+EVALUATION AT EPOCH 1, STEP 50
+========================================
+
+========================================
+EVALUATING TEST SET - 50 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...
+[GENERATOR] Starting call test_eval_3...
+[GENERATOR] Starting call test_eval_4...
+[GENERATOR] Starting call test_eval_5...
+[GENERATOR] Starting call test_eval_6...
+[GENERATOR] Starting call test_eval_7...
+[GENERATOR] Starting call test_eval_8...
+[GENERATOR] Starting call test_eval_9...
+[GENERATOR] Starting call test_eval_10...
+[GENERATOR] Starting call test_eval_11...
+[GENERATOR] Starting call test_eval_12...
+[GENERATOR] Starting call test_eval_13...
+[GENERATOR] Starting call test_eval_14...
+[GENERATOR] Starting call test_eval_15...
+[GENERATOR] Call test_eval_5 completed in 1.72s
+[LOG] generator call logged to generator_test_eval_5_20261112_115300_990.json
+[GENERATOR] Starting call test_eval_16...
+[GENERATOR] Call test_eval_6 completed in 1.77s
+[LOG] generator call logged to generator_test_eval_6_20261112_115301_046.json
+[GENERATOR] Starting call test_eval_17...
+[GENERATOR] Call test_eval_14 completed in 1.85s
+[LOG] generator call logged to generator_test_eval_14_20261112_115301_135.json
+[GENERATOR] Starting call test_eval_18...
+[GENERATOR] Call test_eval_0 completed in 1.93s
+[LOG] generator call logged to generator_test_eval_0_20261112_115301_202.json
+[GENERATOR] Starting call test_eval_19...
+[GENERATOR] Call test_eval_11 completed in 2.01s
+[LOG] generator call logged to generator_test_eval_11_20261112_115301_291.json
+[GENERATOR] Starting call test_eval_20...
+[GENERATOR] Call test_eval_2 completed in 2.10s
+[LOG] generator call logged to generator_test_eval_2_20261112_115301_369.json
+[GENERATOR] Starting call test_eval_21...
+[GENERATOR] Call test_eval_15 completed in 2.32s
+[LOG] generator call logged to generator_test_eval_15_20261112_115301_609.json
+[GENERATOR] Starting call test_eval_22...
+[GENERATOR] Call test_eval_7 completed in 2.38s
+[LOG] generator call logged to generator_test_eval_7_20261112_115301_656.json
+[GENERATOR] Starting call test_eval_23...
+[GENERATOR] Call test_eval_13 completed in 2.43s
+[LOG] generator call logged to generator_test_eval_13_20261112_115301_711.json
+[GENERATOR] Starting call test_eval_24...
+[GENERATOR] Call test_eval_3 completed in 2.63s
+[LOG] generator call logged to generator_test_eval_3_20261112_115301_907.json
+[GENERATOR] Starting call test_eval_25...
+[GENERATOR] Call test_eval_8 completed in 2.65s
+[LOG] generator call logged to generator_test_eval_8_20261112_115301_928.json
+[GENERATOR] Starting call test_eval_26...
+[GENERATOR] Call test_eval_1 completed in 2.69s
+[LOG] generator call logged to generator_test_eval_1_20261112_115301_963.json
+[GENERATOR] Starting call test_eval_27...
+[GENERATOR] Call test_eval_9 completed in 2.73s
+[LOG] generator call logged to generator_test_eval_9_20261112_115302_012.json
+[GENERATOR] Starting call test_eval_28...
+[GENERATOR] Call test_eval_12 completed in 2.81s
+[LOG] generator call logged to generator_test_eval_12_20261112_115302_088.json
+[GENERATOR] Starting call test_eval_29...
+[GENERATOR] Call test_eval_4 completed in 3.19s
+[LOG] generator call logged to generator_test_eval_4_20261112_115302_466.json
+[GENERATOR] Starting call test_eval_30...
+[GENERATOR] Call test_eval_10 completed in 3.27s
+[LOG] generator call logged to generator_test_eval_10_20261112_115302_554.json
+[GENERATOR] Starting call test_eval_31...
+[GENERATOR] Call test_eval_18 completed in 1.89s
+[LOG] generator call logged to generator_test_eval_18_20261112_115303_031.json
+[GENERATOR] Starting call test_eval_32...
+[GENERATOR] Call test_eval_20 completed in 1.98s
+[LOG] generator call logged to generator_test_eval_20_20261112_115303_270.json
+[GENERATOR] Starting call test_eval_33...
+[GENERATOR] Call test_eval_21 completed in 1.92s
+[LOG] generator call logged to generator_test_eval_21_20261112_115303_292.json
+[GENERATOR] Starting call test_eval_34...
+[GENERATOR] Call test_eval_23 completed in 1.95s
+[LOG] generator call logged to generator_test_eval_23_20261112_115303_610.json
+[GENERATOR] Starting call test_eval_35...
+[GENERATOR] Call test_eval_17 completed in 2.65s
+[LOG] generator call logged to generator_test_eval_17_20261112_115303_699.json
+[GENERATOR] Starting call test_eval_36...
+[GENERATOR] Call test_eval_22 completed in 2.27s
+[LOG] generator call logged to generator_test_eval_22_20261112_115303_885.json
+[GENERATOR] Starting call test_eval_37...
+[GENERATOR] Call test_eval_24 completed in 2.22s[GENERATOR] Call test_eval_29 completed in 1.84s
+
+[LOG] generator call logged to generator_test_eval_29_20261112_115303_933.json
+[GENERATOR] Starting call test_eval_38...[LOG] generator call logged to generator_test_eval_24_20261112_115303_933.json
+
+[GENERATOR] Starting call test_eval_39...
+[GENERATOR] Call test_eval_19 completed in 2.83s
+[LOG] generator call logged to generator_test_eval_19_20261112_115304_029.json
+[GENERATOR] Starting call test_eval_40...
+[GENERATOR] Call test_eval_26 completed in 2.45s
+[LOG] generator call logged to generator_test_eval_26_20261112_115304_377.json
+[GENERATOR] Starting call test_eval_41...
+[GENERATOR] Call test_eval_30 completed in 2.06s
+[LOG] generator call logged to generator_test_eval_30_20261112_115304_530.json
+[GENERATOR] Starting call test_eval_42...
+[GENERATOR] Call test_eval_25 completed in 2.68s
+[LOG] generator call logged to generator_test_eval_25_20261112_115304_586.json
+[GENERATOR] Starting call test_eval_43...
+[GENERATOR] Call test_eval_28 completed in 2.78s
+[LOG] generator call logged to generator_test_eval_28_20261112_115304_794.json
+[GENERATOR] Starting call test_eval_44...
+[GENERATOR] Call test_eval_27 completed in 3.25s
+[LOG] generator call logged to generator_test_eval_27_20261112_115305_209.json
+[GENERATOR] Starting call test_eval_45...
+[GENERATOR] Call test_eval_32 completed in 2.35s
+[LOG] generator call logged to generator_test_eval_32_20261112_115305_385.json
+[GENERATOR] Starting call test_eval_46...
+[GENERATOR] Call test_eval_16 completed in 4.52s
+[LOG] generator call logged to generator_test_eval_16_20261112_115305_507.json
+[GENERATOR] Starting call test_eval_47...
+[GENERATOR] Call test_eval_33 completed in 2.26s
+[LOG] generator call logged to generator_test_eval_33_20261112_115305_528.json
+[GENERATOR] Starting call test_eval_48...
+[GENERATOR] Call test_eval_37 completed in 1.67s
+[LOG] generator call logged to generator_test_eval_37_20261112_115305_554.json
+[GENERATOR] Starting call test_eval_49...
+[GENERATOR] Call test_eval_38 completed in 1.88s
+[LOG] generator call logged to generator_test_eval_38_20261112_115305_817.json
+[GENERATOR] Call test_eval_41 completed in 1.56s
+[LOG] generator call logged to generator_test_eval_41_20261112_115305_936.json
+[GENERATOR] Call test_eval_36 completed in 2.30s
+[LOG] generator call logged to generator_test_eval_36_20261112_115305_999.json
+[GENERATOR] Call test_eval_34 completed in 2.79s
+[LOG] generator call logged to generator_test_eval_34_20261112_115306_083.json
+[GENERATOR] Call test_eval_35 completed in 2.48s
+[LOG] generator call logged to generator_test_eval_35_20261112_115306_093.json
+[GENERATOR] Call test_eval_31 completed in 3.56s
+[LOG] generator call logged to generator_test_eval_31_20261112_115306_113.json
+[GENERATOR] Call test_eval_43 completed in 1.84s
+[LOG] generator call logged to generator_test_eval_43_20261112_115306_430.json
+[GENERATOR] Call test_eval_39 completed in 2.50s
+[LOG] generator call logged to generator_test_eval_39_20261112_115306_439.json
+[GENERATOR] Call test_eval_40 completed in 2.70s
+[LOG] generator call logged to generator_test_eval_40_20261112_115306_728.json
+[GENERATOR] Call test_eval_44 completed in 2.50s
+[LOG] generator call logged to generator_test_eval_44_20261112_115307_295.json
+[GENERATOR] Call test_eval_47 completed in 1.96s
+[LOG] generator call logged to generator_test_eval_47_20261112_115307_470.json
+[GENERATOR] Call test_eval_45 completed in 2.40s
+[LOG] generator call logged to generator_test_eval_45_20261112_115307_612.json
+[GENERATOR] Call test_eval_49 completed in 2.35s
+[LOG] generator call logged to generator_test_eval_49_20261112_115307_902.json
+[GENERATOR] Call test_eval_46 completed in 2.70s
+[LOG] generator call logged to generator_test_eval_46_20261112_115308_087.json
+[GENERATOR] Call test_eval_48 completed in 2.59s
+[LOG] generator call logged to generator_test_eval_48_20261112_115308_122.json
+[GENERATOR] Call test_eval_42 completed in 4.08s
+[LOG] generator call logged to generator_test_eval_42_20261112_115308_610.json
+Progress: 50/50, Accuracy: 0.600
+
+📊 Final Accuracy: 0.600 (30/50)
+
+============================================================
+OFFLINE TRAINING COMPLETE
+============================================================
+Best Validation Accuracy: 0.620
+============================================================
+
+
+============================================================
+RUN COMPLETE
+============================================================
+Mode: OFFLINE
+Best Validation Accuracy: 0.620
+Results saved to: /scratch-shared/scur0941/ace/results/formula_qwen3-8b_n50_s0/ace/ace_run_20261112_114129_formula_offline
+============================================================
+
+{
+  "val_curve": [
+    {
+      "step": 10,
+      "val_acc": 0.58,
+      "playbook_tokens": 635,
+      "no_answer": 0
+    },
+    {
+      "step": 20,
+      "val_acc": 0.6,
+      "playbook_tokens": 1209,
+      "no_answer": 0
+    },
+    {
+      "step": 30,
+      "val_acc": 0.62,
+      "playbook_tokens": 1791,
+      "no_answer": 0
+    },
+    {
+      "step": 40,
+      "val_acc": 0.6,
+      "playbook_tokens": 2425,
+      "no_answer": 0
+    },
+    {
+      "step": 50,
+      "val_acc": 0.6,
+      "playbook_tokens": 3079,
+      "no_answer": 0
+    }
+  ],
+  "best_val_acc": 0.62,
+  "best_step": 30,
+  "train_pre_acc": 0.54,
+  "train_post_acc": 0.68,
+  "best_playbook": {
+    "tokens": 1791,
+    "bullets": 30
+  },
+  "final_playbook": {
+    "tokens": 3079,
+    "bullets": 51
+  },
+  "curator_failures": 0
+}

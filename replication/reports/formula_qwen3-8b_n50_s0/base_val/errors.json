@@ -1,0 +1,100 @@
+{
+  "accuracy": 0.62,
+  "errors": [
+    {
+      "index": 14,
+      "prediction": "0.06",
+      "ground_truth": "5.71"
+    },
+    {
+      "index": 6,
+      "prediction": "6.0",
+      "ground_truth": "0.06"
+    },
+    {
+      "index": 13,
+      "prediction": "20000.0",
+      "ground_truth": "0.0"
+    },
+    {
+      "index": 3,
+      "prediction": "0.69",
+      "ground_truth": "69.44"
+    },
+    {
+      "index": 4,
+      "prediction": "1096.72",
+      "ground_truth": "0.16"
+    },
+    {
+      "index": 9,
+      "prediction": "12300.0",
+      "ground_truth": "12300000000000.0"
+    },
+    {
+      "index": 10,
+      "prediction": "12.34",
+      "ground_truth": "13.85"
+    },
+    {
+      "index": 30,
+      "prediction": "0.25",
+      "ground_truth": "25.0"
+    },
+    {
+      "index": 22,
+      "prediction": "0.36",
+      "ground_truth": "0.24"
+    },
+    {
+      "index": 27,
+      "prediction": "5.44",
+      "ground_truth": "0.05"
+    },
+    {
+      "index": 19,
+      "prediction": "15000.0",
+      "ground_truth": "0.0"
+    },
+    {
+      "index": 31,
+      "prediction": "0.04",
+      "ground_truth": "99.1"
+    },
+    {
+      "index": 36,
+      "prediction": "0.2",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 33,
+      "prediction": "11397.82",
+      "ground_truth": "11398.77"
+    },
+    {
+      "index": 34,
+      "prediction": "6800.0",
+      "ground_truth": "6800000000.0"
+    },
+    {
+      "index": 39,
+      "prediction": "0.33",
+      "ground_truth": "33.33"
+    },
+    {
+      "index": 44,
+      "prediction": "66",
+      "ground_truth": "59913.95"
+    },
+    {
+      "index": 49,
+      "prediction": "41.67",
+      "ground_truth": "0.42"
+    },
+    {
+      "index": 42,
+      "prediction": "10.72",
+      "ground_truth": "0.11"
+    }
+  ]
+}

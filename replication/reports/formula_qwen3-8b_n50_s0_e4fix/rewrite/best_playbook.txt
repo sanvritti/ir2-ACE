@@ -1,0 +1,69 @@
+## STRATEGIES & INSIGHTS
+[calc-00001] helpful=11 harmful=0 :: Always use the correct formula for financial ratios and ensure that the inputs are properly aligned with the formula's requirements. In this case, the P/E Ratio is simply the market price per share divided by the earnings per share.
+[fin-00002] helpful=1 harmful=9 :: Verify that the inputs provided in the question are correctly interpreted and applied to the formula. For example, ensure that the market price per share and earnings per share are clearly identified and not confused with other financial metrics.
+[fin-00003] helpful=0 harmful=0 :: When performing calculations, double-check that the arithmetic operations are executed correctly, especially when dealing with division and multiplication.
+[fin-00004] helpful=0 harmful=0 :: Pay attention to rounding instructions. If the question specifies rounding to a certain decimal place, ensure that the final answer adheres to those instructions.
+[fin-00005] helpful=0 harmful=0 :: Maintain clarity in the final answer by presenting it in the required format, such as including decimal places or using a specific notation.
+[fin-00029] helpful=1 harmful=0 :: When applying economic theories like purchasing power parity (PPP), carefully consider the direction of exchange rate changes and their impact on domestic price levels. A stronger foreign currency typically leads to higher domestic price levels due to increased import costs.
+[fin-00030] helpful=1 harmful=0 :: Use the correct formula for PPP calculations. If the domestic currency appreciates (i.e., the exchange rate decreases), the formula should be P_1 = P_0 * (S_0 / S_1) to reflect the increase in domestic price levels.
+[fin-00036] helpful=1 harmful=0 :: Understand the correct structure of financial formulas, such as APR, and avoid unnecessary scaling steps like multiplying by 100 unless explicitly required by the formula's format.
+[fin-00042] helpful=1 harmful=0 :: When applying complex formulas like the Black-Scholes model, ensure that all intermediate steps are calculated explicitly and verified to avoid errors in the final result.
+[fin-00048] helpful=1 harmful=0 :: Always ensure that the final answer is in the correct format, especially when dealing with percentages and decimals in financial calculations. WACC is typically expressed as a decimal (e.g., 0.04 for 4%), not as a percentage.
+[fin-00050] helpful=1 harmful=0 :: Always present the final answer with the required number of decimal places, even if the result is a whole number, to ensure compliance with formatting instructions.
+[fin-00052] helpful=1 harmful=0 :: Always ensure that the net exports (X - M) are correctly calculated by subtracting imports from exports before adding them to the other components of GDP. This is a critical step in the expenditure approach formula.
+[fin-00053] helpful=1 harmful=0 :: Always use the correct formula for working capital (Current Assets - Current Liabilities) and ensure the final answer is formatted as a floating point number, rounded to the nearest hundredth if necessary.
+[fin-00054] helpful=1 harmful=0 :: Always adhere strictly to formatting instructions, especially when rounding to a specific decimal place. Ensure the final answer matches the required format, even if it appears to be a minor detail.
+[fin-00055] helpful=1 harmful=0 :: Always ensure that the final answer is formatted as a percentage when calculating Net Profit Margin, even if the question asks for a floating point number. This means multiplying the ratio by 100 and presenting the result as a percentage (e.g., 20.0).
+
+## FORMULAS & CALCULATIONS
+[calc-00006] helpful=1 harmful=0 :: The P/E Ratio is calculated as Market Price per Share divided by Earnings per Share.
+[calc-00007] helpful=1 harmful=0 :: When calculating ratios, ensure that the numerator and denominator are correctly identified and that the units are consistent.
+[calc-00008] helpful=1 harmful=0 :: If the result of a calculation is a whole number, it is acceptable to present it without decimal places unless specified otherwise.
+[calc-00009] helpful=1 harmful=0 :: Always confirm that the formula used is appropriate for the type of calculation required, such as ratios, percentages, or absolute values.
+[calc-00031] helpful=1 harmful=0 :: The purchasing power parity (PPP) formula for calculating the new price level is P_1 = P_0 * (S_0 / S_1) when the domestic currency appreciates, reflecting the increased cost of imported goods and subsequent inflation.
+[calc-00037] helpful=1 harmful=0 :: The correct formula for Annual Percentage Rate (APR) is APR = (Total Finance Charge / Principal) * (365 / Number of Days). Multiplying by 100 is not required unless the formula is expressed in decimal form and needs to be converted to a percentage.
+[calc-00043] helpful=1 harmful=0 :: The Black-Scholes formula for a call option is C = S * N(d1) - X * e^(-rT) * N(d2), where d1 and d2 are calculated using the formulae d1 = (ln(S/X) + (r + σ²/2)T) / (σ√T) and d2 = d1 - σ√T. Ensure that all intermediate values are computed accurately and verified.
+
+## CODE SNIPPETS & TEMPLATES
+[calc-00010] helpful=0 harmful=0 :: Use a calculator or spreadsheet to verify complex calculations, especially when dealing with large numbers or multiple steps.
+[calc-00011] helpful=0 harmful=0 :: For financial ratios, use a template that clearly separates the inputs (e.g., market price, earnings) and the formula to avoid confusion.
+[calc-00012] helpful=0 harmful=0 :: When writing code for financial calculations, ensure that the data types (e.g., integers, floats) are correctly handled to prevent errors in the output.
+
+## COMMON MISTAKES TO AVOID
+[calc-00013] helpful=1 harmful=0 :: Confusing the numerator and denominator in a ratio calculation can lead to incorrect results.
+[calc-00014] helpful=1 harmful=0 :: Misinterpreting the inputs (e.g., using total earnings instead of earnings per share) can result in an incorrect application of the formula.
+[calc-00015] helpful=1 harmful=0 :: Failing to check for rounding instructions can lead to discrepancies between the calculated result and the expected answer.
+[calc-00016] helpful=1 harmful=0 :: Not verifying the final answer against the required format (e.g., decimal places, notation) can result in an incorrect presentation of the solution.
+[calc-00032] helpful=1 harmful=0 :: Incorrectly applying the PPP formula by using P_1 = P_0 * (S_1 / S_0) instead of P_1 = P_0 * (S_0 / S_1) can lead to significant errors in predicting price levels.
+[calc-00038] helpful=1 harmful=0 :: Incorrectly applying the APR formula by multiplying the result by 100 when it is already in decimal form can lead to overestimation of the APR.
+[calc-00044] helpful=1 harmful=0 :: Failing to compute and verify intermediate values in the Black-Scholes formula can lead to incorrect final results, as seen in the example where the final answer did not match the ground truth.
+
+## PROBLEM-SOLVING HEURISTICS
+[calc-00017] helpful=1 harmful=0 :: Start by identifying the type of problem (e.g., financial ratio, percentage, absolute value) and select the appropriate formula.
+[calc-00018] helpful=1 harmful=0 :: Break down the problem into smaller steps to ensure that each part is correctly calculated before combining the results.
+[calc-00019] helpful=1 harmful=0 :: Use the ground truth answer as a reference to verify that the final result is logically consistent with the inputs and the formula.
+[calc-00020] helpful=1 harmful=0 :: If the result seems off, recheck the arithmetic and ensure that the formula was applied correctly.
+[calc-00033] helpful=1 harmful=0 :: When applying economic theories, cross-verify the direction of the impact (e.g., exchange rate appreciation leading to higher domestic price levels) to avoid conceptual errors.
+[calc-00039] helpful=1 harmful=0 :: When applying financial formulas like APR, double-check the formula structure and avoid unnecessary scaling steps unless explicitly required.
+[calc-00045] helpful=1 harmful=0 :: When applying complex formulas like the Black-Scholes model, verify each step of the calculation and ensure that all parameters are correctly used, including the risk-free rate and volatility.
+
+## CONTEXT CLUES & INDICATORS
+[calc-00021] helpful=1 harmful=0 :: Look for keywords such as "ratio," "per share," or "market price" to identify the correct formula to use.
+[calc-00022] helpful=1 harmful=0 :: Pay attention to units (e.g., dollars, shares) to ensure that the inputs are correctly aligned with the formula.
+[calc-00023] helpful=1 harmful=0 :: If the question provides a ground truth answer, use it as a benchmark to validate the correctness of your calculation.
+[calc-00024] helpful=1 harmful=0 :: Context clues such as "no rounding required" or "present the answer as a whole number" can guide the final presentation of the result.
+[calc-00034] helpful=1 harmful=0 :: Look for indicators of exchange rate changes and their implications on domestic price levels, such as "appreciation" or "depreciation" of a currency.
+[calc-00040] helpful=1 harmful=0 :: Look for indicators of financial formula application, such as "APR," "total finance charge," or "principal," to identify the correct formula and avoid scaling errors.
+[calc-00046] helpful=1 harmful=0 :: Look for indicators of complex formula application, such as "Black-Scholes," "call option," or "volatility," to identify the need for detailed step-by-step calculations.
+
+## OTHERS
+[calc-00025] helpful=0 harmful=0 :: When in doubt, re-derive the formula from first principles to ensure that it is being applied correctly.
+[calc-00026] helpful=0 harmful=0 :: Use examples or similar problems to test the application of the formula and identify any potential errors.
+[calc-00027] helpful=0 harmful=0 :: Keep a record of common financial formulas and their applications to improve speed and accuracy in future calculations.
+[calc-00028] helpful=0 harmful=0 :: Regularly review and update the playbook to incorporate new insights and correct any outdated or misleading information.
+[calc-00035] helpful=1 harmful=0 :: Continuously refine your understanding of economic theories like PPP to ensure accurate application in real-world scenarios.
+[calc-00041] helpful=1 harmful=0 :: Continuously refine your understanding of financial formulas like APR to ensure accurate application and avoid common scaling errors.
+[calc-00047] helpful=1 harmful=0 :: Continuously refine your understanding of complex formulas like the Black-Scholes model to ensure accurate application and avoid miscalculations.
+[calc-00049] helpful=1 harmful=0 :: Always convert the final percentage result to a decimal by dividing by 100, especially in financial calculations like WACC, to ensure the answer is in the standard format.
+[calc-00051] helpful=1 harmful=0 :: Always ensure that the final answer is formatted exactly as required, even if the result is a whole number, to avoid minor formatting discrepancies.
+[calc-00053] helpful=1 harmful=0 :: Always ensure that the final answer is formatted as a floating point number, rounded to the nearest hundredth if necessary, to match the required presentation.

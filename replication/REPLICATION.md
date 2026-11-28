@@ -22,10 +22,13 @@ one Snellius GPU and point the upstream Generator / Reflector / Curator at that 
 | 6 | Build the four conditions E1-E4 | done | `curators.py`, `run_ace.py` |
 | 7 | Dry-run everything against a fake server | done | Found and fixed 3 bugs before using GPU time |
 | 8 | Experiment 0, smoke test (6 train / 6 val per method) | **passed** | Job 29160129 on H100, see below |
-| 9 | Pilot: 50 train / 50 val, test untouched | **submitted** | Job 29162559, results pending |
-| 10 | Scale up, seeds, test split, FiNER | to do | |
-| 11 | Qwen3-32B, Llama-3.3-70B | to do | Needs HF access for Llama |
-| 12 | Transfer experiments, retrieval | to do | |
+| 9 | Pilot: 50 train / 50 val, test untouched | **done** | Job 29162559, results below. All runs finished in ~40 min; the job then hung (fixed) |
+| 10 | E4 fix: 16k curator output budget, rerun the pilot | **done** | Job 29187334. 49 of 50 rewrites accepted (was 15 of 50) |
+| 11 | Full Formula run: 200 train / 300 val / 200 test, seeds 0-2 | **done** | 5 complete runs (H100 seeds 0-2, A100 seeds 0-1; A100 seed 2 timed out). Results below |
+| 12 | FiNER, Qwen3-8B: 100 train / 200 val / 441 test, seeds 0-2, H100 | **done** | Jobs 29456919-21. Seed 0 E4 crashed (bug fixed); rerun done, E4 is below base on FiNER. Results below |
+| 13 | Qwen3-32B, Llama-3.3-70B | to do | Needs HF access for Llama |
+| 14 | Transfer experiments, retrieval | to do | |
+| 15 | AppWorld, Qwen3-8B (ReAct baseline, ACE offline with and without GT, online) | **inspection only** | `ace-appworld` submodule pinned at `9f3e921`; code and configs read, nothing installed, no data, no jobs. Findings and open points: [SUMMARY.md](SUMMARY.md) section 11 |
 
 ### Smoke test result (plumbing check, accuracies are meaningless at 6 examples)
 
@@ -38,6 +41,83 @@ one Snellius GPU and point the upstream Generator / Reflector / Curator at that 
 
 All four conditions ran end to end with no failed LLM calls. Playbooks grew as expected.
 Per-step cost was about 11 s (ACE) and 17 s (rewrite) with the server to itself.
+
+### Pilot result (Qwen3-8B, Formula, 50 train / 50 val, seed 0)
+
+Row E4 below is the original run with the 4096-token curator budget; the fixed rerun follows after the notes.
+
+| Condition | Val acc (best step) | Playbook tokens | Adapt tokens | Curator failures | Failed calls |
+|---|---|---|---|---|---|
+| E1 base | 62% | 0 | 0 | n/a | 0 |
+| E2 append | 64% (40) | 2311 | 0.41M | 0 | 0 |
+| E3 ACE | 62% (30) | 1791 | 0.56M | 0 | 0 |
+| E4 rewrite | 64% (30) | 3798 | 1.08M | 35 of 50 | 0 |
+
+How to read it:
+- **No condition clearly beats the base.** With 50 validation questions, 1 question is 2 points, so a
+  2-point gap is noise. Val accuracy is also the best checkpoint on the same questions, so it is optimistic.
+- **Pipeline is healthy:** no failed calls, no format failures, ACE curator never failed.
+- **E4 was mostly not rewriting.** 35 of 50 rewrites were rejected (`rewrite_no_playbook_tags`, the output is
+  cut off at 4096 tokens once the playbook is long), so the playbook was frozen from about step 17.
+  The pilot E4 is therefore not a clean test of "no incremental updates". Fixed, see the rerun below.
+- Training accuracy rose within the run for ACE (54% before, 68% after the update on the same question),
+  but that is the model seeing the answer through the reflection, so it is not evidence of learning.
+- Many errors are scale and unit mistakes (for example 0.25 instead of 25.0, millions vs units).
+
+### E4 rerun with a 16k curator output budget (job 29187334, same data and seed)
+
+| | Pilot E4 (4k budget) | Rerun E4 (16k budget) |
+|---|---|---|
+| Rewrites accepted | 15 / 50 | 49 / 50 |
+| Playbook at step 50 (tokens / bullets) | 3,798 / 85, frozen from step 17 | 10,636 / 217 |
+| Val acc at steps 10 / 20 / 30 / 40 / 50 | 62 / 62 / 64 / 60 / 62 | 66 / 58 / 60 / 62 / 64 |
+| Adaptation tokens | 1.08M | 1.43M |
+
+E4 is now a valid rewrite condition. The model ignores the 8000-token budget in the prompt, so rewriting
+did not keep the playbook small (10.6k tokens, 3.5x ACE's). Accuracy is still within noise of the base (62%).
+Full details: [SUMMARY.md](SUMMARY.md) section 5.5.
+
+### Full Formula run result (test split, 200 questions, mean of 5 runs)
+
+| Condition | Test acc (%) | SD | Gain vs E1 |
+|---|---|---|---|
+| E1 base | 61.5 | 0.9 | - |
+| E2 append | 73.0 | 2.1 | +11.5 |
+| E3 ACE | 76.0 | 1.9 | +14.5 |
+| E4 rewrite | 70.4 | 1.1 | +8.9 |
+
+- All three adaptation methods beat the base in every run. ACE (E3) is best on average and beat E4 in 5 of 5 runs and E2 in 4 of 5.
+- 0 format failures and 0 failed calls everywhere. E4's curator rejected its rewrite on 28% to 83% of steps (so E4 is a weakened baseline).
+- Caveats: test formulas all also appear in training (in-distribution test); the same seed on H100 vs A100 differs by up to 5 points.
+- Details and per-run numbers: [SUMMARY.md](SUMMARY.md) 5.6 and `reports/formula_n200_aggregate.md`.
+
+### Where the results are
+
+| What | File |
+|---|---|
+| Every assumption and design choice, with the original setting | [DESIGN_CHOICES.md](DESIGN_CHOICES.md) |
+| Interpreted results, caveats, all numbers | [SUMMARY.md](SUMMARY.md) section 5 |
+| Full-run Formula aggregate (mean, sd, per run) | `reports/formula_n200_aggregate.md` |
+| One table per run (val, test, playbook size, tokens, failures) | `reports/<run>/table.md` |
+| Raw per-condition numbers (val curve, token usage per role) | `reports/<run>/<ace\|append\|rewrite>/summary.json`, `reports/<run>/{base,*_test}/summary.json` |
+| Learned playbooks | `reports/<run>/<method>/best_playbook.txt`, `final_playbook.txt` |
+| Wrong answers per condition | `reports/<run>/*_test/errors.json` |
+| Per-call prompts and responses (big, deleted after 14 days) | `/scratch-shared/scur0941/ace/results/<run>/` |
+
+Runs: `formula_qwen3-8b_n50_s0` (pilot), `..._n50_s0_e4fix`, `formula_qwen3-8b_n200_s{0,1,2}` (H100) and `..._s{0,1}_a100`.
+
+### FiNER result (test split, 441 questions, label-level accuracy, 3 seeds)
+
+| Condition | Test acc (%) | Gain vs E1 |
+|---|---|---|
+| E1 base | 50.8 | - |
+| E2 append | 54.2 | +3.5 |
+| E3 ACE | 58.2 | +7.4 |
+| E4 rewrite | 48.7 (seed 0 from the fixed-curator rerun) | -2.1 |
+
+E3 beat the base in 3 of 3 seeds and append in 2 of 3. E4 is about at base level and mostly failed to rewrite (75 to 80% of steps rejected).
+Seed 0 E4 crashed on a context overflow in my rewrite curator; the bug is fixed and the rerun scored 42.6 (below base 50.5), with 94 of 100 rewrites rejected. Details: [SUMMARY.md](SUMMARY.md) 5.7.
+Aggregate: `reports/finer_n100_aggregate.md`.
 
 ---
 
@@ -52,8 +132,10 @@ The loop (generate, reflect, curate, regenerate) is identical. Only the curator 
 | E3 | Full ACE | Upstream curator emits `ADD` delta operations |
 | E4 | Rewrite | The curator LLM re-outputs the whole playbook every step |
 
-E4 uses the same reflector, bullet format and token budget as E3. A rewrite that is truncated or drops
-sections is rejected and counted as a curator failure.
+E4 uses the same reflector and bullet format as E3. A rewrite that is truncated or drops sections is rejected
+and counted as a curator failure. E4's curator has a 16384-token output budget (other roles 4096). In the full
+run E4 additionally has an enforced 8000-token playbook cap (`--enforce_budget`): an over-budget rewrite gets one
+compression retry and is rejected if still too long. E2 and E3 are not capped, as in upstream.
 
 ---
 
@@ -87,8 +169,9 @@ TIKTOKEN_CACHE_DIR=~/.cache/ace-tiktoken .venv/bin/python -c "import tiktoken; t
 | Command | What it does |
 |---|---|
 | `sbatch jobs/smoke.job` | Experiment 0, about 8 minutes |
-| `sbatch jobs/formula.job` | Pilot: 50 train / 50 val, test split untouched |
-| `sbatch --export=ALL,N_TRAIN=500,N_VAL=300,SEED=1,RUN_TEST=1 --time=12:00:00 jobs/formula.job` | Full-size run, evaluates on the test split once |
+| `sbatch jobs/compare.job` | Pilot: 50 train / 50 val, test split untouched, about 40 minutes |
+| `sbatch --export=ALL,N_TRAIN=200,N_VAL=300,EVAL_STEPS=50,SEED=0,RUN_TEST=1,ENFORCE_BUDGET=1 --time=08:00:00 jobs/compare.job` | Full run for one seed (we submit seeds 0, 1, 2 as three jobs), evaluates on the test split once |
+| `sbatch --export=ALL,METHODS=rewrite,RUN_BASE=0,TAG=_e4fix jobs/compare.job` | Rerun a single condition into its own folder (`TAG`) |
 | `sbatch jobs/serve.job` | Hosts Qwen3-8B for 1 hour so you can test it by hand with curl |
 
 `RUN_TEST=1` evaluates E1 and each condition's best-on-val playbook on the test split exactly once.
@@ -133,8 +216,8 @@ Use the test column for the fair comparison.
 
 ## 7. Next steps
 
-1. Read the pilot results, check for pipeline problems.
-2. Scale Formula to 500 train / 300 val with 3 seeds and `RUN_TEST=1`. Then FiNER (`--task finer`, already supported).
+1. Decide what to do with E4 (see [SUMMARY.md](SUMMARY.md) section 9).
+2. FiNER (`--task finer`, already supported), or move to the transfer questions, which need a held-out formula split.
 3. Qwen3-32B and Llama-3.3-70B: set `MODEL_DIR` and `MODEL_NAME`, request more GPUs, and pass
    `--tensor-parallel-size` via the extra arguments of `serve_vllm`. Record any quantization.
    Request Hugging Face access to `meta-llama/Llama-3.3-70B-Instruct` early.
@@ -149,10 +232,10 @@ Use the test column for the fair comparison.
 |---|---|
 | `local_llm.py` | Swaps upstream's API clients for the local vLLM server |
 | `curators.py` | `AppendCurator` (E2) and `RewriteCurator` (E4) |
-| `run_ace.py` | `train` and `eval` commands |
-| `summarize.py` | Builds the comparison table |
+| `run_ace.py` | `train` and `eval` commands (thin wiring around upstream) |
+| `summarize.py` | Per-run summaries and the comparison table |
 | `jobs/env.sh` | Paths, pinned settings, vLLM start/stop helpers |
-| `jobs/smoke.job`, `jobs/formula.job`, `jobs/serve.job` | The Slurm jobs |
+| `jobs/smoke.job`, `jobs/compare.job`, `jobs/serve.job` | The Slurm jobs |
 | `reports/` | Small outputs kept in home (summaries, playbooks, tables) |
 
 Big outputs (per-call LLM logs) go to `/scratch-shared/$USER/ace/results/`, which is deleted after 14 days.

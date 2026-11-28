@@ -1,0 +1,19 @@
+Loaded 441 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/finer_test_subset_006_seed42.jsonl
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/gpfs/home5/scur0941/ir2-ACE/replication/run_ace.py", line 124, in <module>
+    func(args)
+  File "/gpfs/home5/scur0941/ir2-ACE/replication/run_ace.py", line 73, in cmd_eval
+    system = build_ace(args, client, args.playbook)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home5/scur0941/ir2-ACE/replication/run_ace.py", line 40, in build_ace
+    playbook = Path(playbook_path).read_text() if playbook_path and playbook_path != "none" else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home5/scur0941/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home5/scur0941/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch-shared/scur0941/ace/results/finer_qwen3-8b_n100_s0/rewrite/best_playbook.txt'
