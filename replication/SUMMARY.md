@@ -473,3 +473,9 @@ Supersedes the "queued / pending" statements in 11.8: the AppWorld jobs have sin
 ### 11.10 GPT-OSS FiNER checkpoint choice (2026-11-30, evening)
 
 Step-500 re-validation on all 500 examples: **76.65%** (was 77.62% on 458). Full-validation curve: 71.1, 74.3, **77.45** (step 300), 75.65, 76.65. By upstream's rule the best checkpoint is **step 300**; its test evaluation (441 examples) is the next step (DESIGN_CHOICES.md 11.10). Qwen and AppWorld backups verified; the GPT-OSS archive is redone after that test.
+
+### 11.11 Test sets and scoring verified (2026-11-30, evening; details: DESIGN_CHOICES.md section 12)
+
+- **Test sets:** FiNER test = the authors' file with **441 examples** (4 entities each); Formula test = 200. No overlap with train or validation. The same 441 were used for every FiNER test score (Qwen3-8B all conditions and seeds, GPT-OSS base, the queued Llama run). FiNER validation was a seeded 200 of 500 for Qwen and the full 500 for GPT-OSS.
+- **Scoring:** upstream code unchanged. FiNER `accuracy` is **per entity** (GPT-OSS base 58.2%); only 23.4% of examples are fully correct. Formula is exact float equality.
+- **Not verified against the paper:** how the 441-example file was built, whether the paper uses the entity-level metric, the base-model prompt (paper: "default prompts provided by dataset authors"; ours: ACE Generator with an empty playbook, a candidate cause of the 7 to 8 point baseline gap) and whether deduplication was on for the authors' FiNER runs.

@@ -454,3 +454,58 @@ Upstream's rule (strictly higher validation accuracy wins) therefore selects **s
 Not yet run: the test evaluation of the step-300 playbook (441 examples).
 
 Backups checked: the Qwen (339 MB) and AppWorld (144 MB and 5 MB) archives completed with `tar` exit 0 and `gzip -t` passing. The GPT-OSS archive from the first attempt is incomplete by construction and will be redone after the step-300 test finishes.
+
+## 12. Verification of the test sets and the scoring procedure (2026-11-30, evening; read-only audit, nothing rerun)
+
+Sources: the data files and `sample_config.json`, `eval/finance/data_processor.py`, `utils.py`, `ace/ace.py`, `eval/finance/run.py` (pinned upstream), every saved `summary.json` in `replication/reports/`, and the paper's HTML text (arXiv 2510.04618, fetched 2026-11-30).
+
+### 12.1 What the test sets are (measured)
+
+| Task | Split file (from upstream `sample_config.json`) | Rows | Unique contexts | Overlap with train / val |
+|---|---|---|---|---|
+| FiNER | `finer_test_subset_006_seed42.jsonl` | **441** | 441 | none / none |
+| FiNER | `finer_train_batched_1000_samples.jsonl` | 1000 | 995 (5 duplicate rows) | 1 context shared with val |
+| FiNER | `finer_val_batched_500_samples.jsonl` | 500 | 499 | |
+| Formula | `formula_test.jsonl` | 200 | 200 | none / none |
+| Formula | `formula_train_subset_500.jsonl` / `formula_val_subset_300.jsonl` | 500 / 300 | all unique | none |
+
+Every FiNER row asks for exactly **4 entities** (1764 in the test set). The 441 is simply the number of lines in the authors' file; we did not choose or subsample it. We always evaluate the whole file (`--n` unset); `load_split` shuffles the rows by seed, which cannot change an accuracy at temperature 0. No train/test leakage was found. The one duplicate context across train and val is negligible.
+
+### 12.2 Where the 441 (and the other splits) were used
+
+| Evaluation | Split and size actually used |
+|---|---|
+| Qwen3-8B FiNER, E1 to E4, seeds 0 to 2: final score | **test, all 441**, every condition and seed (including the E4 rerun of seed 0) |
+| Qwen3-8B FiNER: baseline and checkpoint selection | validation: a **seeded random 200 of the 500** (different subset per seed); training used 100 of 1000 (seeded shuffle) |
+| Qwen3-8B Formula, seeds 0 to 2 (H100 and A100 reruns) | test, all 200; validation, all 300; training, a seeded 200 of 500 |
+| GPT-OSS-120B FiNER | baseline test **all 441** (done); validation **all 500**; training in file order, planned 1000, stopped at step 526; the step-300 ACE test (441) is not run yet |
+| GPT-OSS-120B Formula | test all 200; validation all 300; training all 500 in file order |
+| Llama-3.3-70B benchmark (mini run) | validation, first 30 of a seeded shuffle of 500; 12 training steps. Not a result |
+| Llama FiNER 64K (queued) | by design: validation 500, **test all 441**, 300 training steps in file order |
+| Smoke tests and the 5/5 API checks | 5 to 6 validation examples. Not results |
+
+So the same 441 examples were used for every FiNER test score, and the same 200 for every Formula test score. FiNER validation sets differ between our Qwen runs (200, per seed) and our GPT-OSS runs (500), so validation numbers are not comparable across those two models.
+
+### 12.3 How scoring works (read from the code), and a point that matters
+
+- Both tasks use upstream's `DataProcessor` through upstream's `evaluate_test_set`. Our runner calls these unchanged; we added no scoring code. The generator prompt, answer extraction (`extract_answer`: JSON `final_answer`, else `Finish[...]`, else regex) and temperature 0.0 are upstream's.
+- **Formula:** correct if `float(prediction) == float(target)` after removing commas (exact equality, no tolerance); otherwise string equality. Accuracy = correct / scored examples.
+- **FiNER has two different numbers.** The `accuracy` we (and upstream's logs) report is **per entity**: correct entities / total entities over all scored examples. The `correct`/`total` fields count examples whose 4 entities are **all** right. On our results: GPT-OSS FiNER base test is **58.2% by entity but only 103 of 441 = 23.4% by example**; Qwen3-8B FiNER base test (seed 0) is 50.5% by entity and 17.7% by example. All FiNER figures in our tables and in the paper comparison are the entity-level number.
+- `eval()` is applied to the model's text and the target when scoring FiNER entities (upstream behaviour); an answer that cannot be parsed simply does not match.
+- Examples whose model call raised an error are skipped by upstream's loop, not counted as wrong, so a score can cover fewer examples than requested. Since 2026-11-30 our runner records `unscored` and warns (11.9). All 441 and 200 test scores in this report cover every requested example (`requested` equals `total` in every test `summary.json` checked).
+
+### 12.4 Does our evaluation exactly match the authors'? What is unverified
+
+| Item | Status |
+|---|---|
+| Test file and scoring code | **Identical to the pinned upstream repository** (same files, same functions). Whether the paper's tables were produced from these exact files is **not verified** |
+| How the 441-example FiNER test file was made | **Unknown.** The file name suggests a seeded subset (seed 42) of a larger test set; neither the repository nor the paper (which says only "all datasets follow the original train/validation/test splits") describes it. The paper does not state a FiNER test size |
+| Metric | The paper says accuracy is "the proportion of predicted answers that exactly match the ground truth". For FiNER the repository computes it per entity; the paper's scale (base 62 to 74) fits the entity-level number, not our 17 to 23% example-level one, so entity-level is probably right, but the paper does not say so explicitly |
+| Base-model prompt | The paper says the base LLM is evaluated "using the default prompts provided by dataset authors". Our base is upstream's ACE Generator prompt with an empty playbook. If the authors' base used a different prompt, **this could explain part of our 7 to 8 point baseline gap** on GPT-OSS (Formula 64.5 vs 71.5, FiNER 58.2 vs 66.6). Untested |
+| Deduplication | The paper has a deduplication-threshold ablation on FiNER, so some authors' FiNER runs may have used the bulletpoint analyzer. Upstream's default is off and ours is off. Whether the main-table FiNER numbers used it is unknown |
+| Paper table identification | Which paper column is FiNER vs Formula was inferred earlier from the column order in Table 2; the GPT-OSS and GPT-5.1 table text also lists FiNER before Formula, consistent with that |
+| Offline protocol | Upstream (and the paper) pick the best playbook on validation and test it once; we do the same with a separate frozen `eval` instead of upstream's in-run test. Same selection rule (strictly higher validation accuracy), same temperature 0; no known difference |
+| Validation sets | Authors' `*_val_*` files as given, but our Qwen runs used a seeded 200 of the 500 FiNER validation examples |
+| Test size vs noise | A 441-example FiNER test has 1764 entities (standard error about 1.2 points if entities were independent, which they are not within an example); a 200-example Formula test has a standard error of about 2.3 to 3.4 points. Differences of one or two points are not meaningful |
+
+Conclusion: our evaluation matches the **repository** exactly, and therefore the authors' code path, but we cannot show that it matches the **paper's tables**: the origin of the 441-example subset, the base-model prompt and possible deduplication are undocumented.
