@@ -1,0 +1,47 @@
+#!/bin/bash
+#SBATCH --job-name=aw-uva-smoke
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=02:30:00
+#SBATCH --output=logs/%x_%j.out
+
+# AppWorld smoke test with GPT-OSS-120B through the UvA API (CPU node, no GPU): 3 train + 3 dev tasks (every 30th / 19th, so different
+# scenarios). Purpose: compatibility, context use, API reliability, runtime and token use. NOT accuracy.
+# Phase A: ground-truth ACE adaptation alone (clean timings). Phase B: baseline and frozen-playbook evaluation concurrently.
+# Usage (from replication/):  sbatch appworld/jobs/uva_smoke.job
+
+source $HOME/ir2-ACE/replication/appworld/jobs/uva_common.sh
+ROOT=$ACE_SCRATCH/appworld_uva_smoke_$SLURM_JOB_ID
+OUT=$ROOT/experiments/outputs
+LABEL=uva_smoke_$SLURM_JOB_ID
+KEEP_NAME=uva_smoke_$SLURM_JOB_ID
+mkdir -p $ROOT $ACE_SCRATCH/logs
+RUN="$PYAW -m replication.appworld.run_appworld_uva --root $ROOT --model $SERVED_MODEL --seed 0"
+SEED_PLAYBOOK=$REPO/ace-appworld/experiments/playbooks/appworld_initial_playbook.txt
+echo "settings: effort=$REASONING_EFFORT max_tokens=$GEN_MAX_TOKENS retries=${API_MAX_RETRIES}x${API_RETRY_SECONDS}s context=$MAX_MODEL_LEN" | tee $ROOT/settings.txt
+
+uva_cleanup_smoke() {
+    trap - EXIT TERM
+    kill $(jobs -p) 2>/dev/null
+    keep_results $KEEP_NAME
+    local dest=$REPO/replication/appworld/reports/$KEEP_NAME
+    $PYAW -m replication.appworld.report $OUT/*/run > $dest/report.md 2>&1
+    $PYAW -m replication.appworld.api_stats $ROOT --scan-key > $dest/api_stats.txt 2>&1
+    cp $ROOT/settings.txt $dest/ 2>/dev/null
+    sacct -j $SLURM_JOB_ID -o JobID,Elapsed,MaxRSS,AllocTRES%60 > $dest/sacct.txt 2>&1
+    echo "Results copied to $dest"
+}
+trap uva_cleanup_smoke EXIT TERM
+
+echo "=== phase A: ACE offline adaptation with ground-truth feedback, 3 train tasks (alone)"
+$RUN --config uva_ace_adapt_gt --name smoke_gt --stride 30 > $ROOT/smoke_gt.log 2>&1
+
+echo "=== phase B: concurrent runs"
+PIDS=()
+$RUN --config uva_react_baseline --name smoke_base_train --dataset train --stride 30 > $ROOT/smoke_base_train.log 2>&1 & PIDS+=($!)
+$RUN --config uva_react_baseline --name smoke_base_dev --dataset dev --stride 19 > $ROOT/smoke_base_dev.log 2>&1 & PIDS+=($!)
+$RUN --config uva_ace_eval --name smoke_eval_seedplaybook --dataset dev --stride 19 --playbook $SEED_PLAYBOOK > $ROOT/smoke_eval_seed.log 2>&1 & PIDS+=($!)
+$RUN --config uva_ace_eval --name smoke_eval_gtplaybook --dataset dev --stride 19 --playbook $OUT/smoke_gt/run/playbook.txt > $ROOT/smoke_eval_gt.log 2>&1 & PIDS+=($!)
+wait "${PIDS[@]}"
+echo "=== all runs finished"

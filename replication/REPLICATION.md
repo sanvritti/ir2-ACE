@@ -178,6 +178,7 @@ TIKTOKEN_CACHE_DIR=~/.cache/ace-tiktoken .venv/bin/python -c "import tiktoken; t
 | `sbatch --export=ALL,TASK=finer,RUN_NAME=<run>,WHAT=base\|ace\|both jobs/api_eval.job` | Test evaluation of an existing GPT-OSS run on a CPU node (empty playbook and/or best-on-val checkpoint from `best_checkpoint.py`). `WHAT=valstep,STEP=500,WORKERS=8` re-validates one checkpoint on the whole val split |
 | `sbatch --time=08:00:00 --export=ALL,SEED=0 appworld/jobs/full_seed.job` and `sbatch --time=04:00:00 appworld/jobs/baseline.job` | Resume the AppWorld runs after the evaluation-wrapper fix; finished stages are skipped, adaptation is not repeated |
 | Llama FiNER 64K | full command in DESIGN_CHOICES.md 11.7 (`compare.job` with `SERVE_ARGS`, `RUN_ARGS`, `TRAIN_ARGS` set as environment variables) |
+| `sbatch appworld/jobs/uva_smoke.job`, then `uva_baseline.job` and `sbatch --export=ALL,SEED=0 appworld/jobs/uva_full_seed.job` | AppWorld with GPT-OSS-120B through the UvA API on CPU nodes (smoke first; the two full jobs only after its numbers are read). Settings and estimates: DESIGN_CHOICES.md section 13 |
 | `sbatch jobs/serve.job` | Hosts Qwen3-8B for 1 hour so you can test it by hand with curl |
 
 `RUN_TEST=1` evaluates E1 and each condition's best-on-val playbook on the test split exactly once.

@@ -509,3 +509,58 @@ So the same 441 examples were used for every FiNER test score, and the same 200 
 | Test size vs noise | A 441-example FiNER test has 1764 entities (standard error about 1.2 points if entities were independent, which they are not within an example); a 200-example Formula test has a standard error of about 2.3 to 3.4 points. Differences of one or two points are not meaningful |
 
 Conclusion: our evaluation matches the **repository** exactly, and therefore the authors' code path, but we cannot show that it matches the **paper's tables**: the origin of the 441-example subset, the base-model prompt and possible deduplication are undocumented.
+
+## 13. GPT-OSS-120B on AppWorld through the UvA API (prepared 2026-11-30; smoke test not yet run, nothing submitted)
+
+Scope: baseline (official ReAct, no playbook) and offline ACE with ground truth. No online adaptation, no no-GT variant. Reuses the AppWorld pipeline of section 9 unchanged; the model is the hosted API instead of a local vLLM server.
+
+### 13.1 What was added (new files only; nothing the queued Qwen jobs read was edited)
+
+| File | Purpose |
+|---|---|
+| `replication/appworld/run_appworld_uva.py` | Wrapper: reads the key inside Python (`~/.config/ace/uva.env`, refused if other users can read it, or `UVA_API_KEY`), sets `OPENAI_API_KEY` for this process only and `LOCAL_VLLM_URL` to the API address (the name `runtime.configure_environment` already reads), sets defaults for the variables below, then calls the unchanged `run_appworld.main()`. Worker processes inherit the environment. |
+| `configs/lib_uva.libsonnet`, `uva_react_baseline.jsonnet`, `uva_ace_adapt_gt.jsonnet`, `uva_ace_eval.jsonnet` | Copies of the Qwen configs; checked to differ only in the imported library (and one comment). |
+| `api_stats.py` | Per run: calls, failures, latency (mean, p95, max, calls over 80 s), prompt/completion/reasoning tokens, cut-offs, empty replies, trims; `--scan-key` counts output files containing the key (in memory, never printed). |
+| `jobs/uva_common.sh`, `uva_smoke.job`, `uva_baseline.job`, `uva_full_seed.job` | CPU jobs (`genoa`, 8 to 12 cores, no GPU) mirroring the Qwen jobs, including finished-stage markers, `--resume` and the 15-minute TERM warning. `common.sh` is sourced, not changed. |
+
+Not changed and still used as is: `run_appworld.py`, `runtime.py` (context guard, event log), `agents.py`, `report.py`, `official_eval.py`, `select_playbook.py`. Verified unchanged against the commit for all of them, `common.sh`, `full_seed.job`, `baseline.job`, `lib.libsonnet`, the three Qwen configs and `jobs/env.sh`.
+Latent issue noticed and left alone (the queued jobs read that file): `report.py --official` still passes `aggregate_only=True`, the same bug fixed in `official_eval.py`. No job uses `--official`.
+
+### 13.2 Settings (user decisions 2026-11-30; the paper states none of them for AppWorld with GPT-OSS)
+
+| Setting | Value | Notes |
+|---|---|---|
+| Model / endpoint | `gpt-oss-120b`, `https://llmproxy.uva.nl/v1`; Generator = Reflector = Curator | as the other GPT-OSS runs |
+| Reasoning effort | **medium** | chosen for consistency with the Formula and FiNER runs (an earlier answer, low, was withdrawn); sent as `extra_body.reasoning_effort` because upstream `non_cached_chat_completion` does not forward `reasoning_effort` as a parameter |
+| Output limit | 8192 tokens per call | reasoning tokens count toward it; the Qwen runs used 4096 |
+| Temperature, stop list, steps | 0, the authors' stop list, `max_steps` 40 | unchanged |
+| Context limit used by our guard | 120,000 tokens | API window 131,072; our token estimate uses Qwen's tokenizer, so about 8% margin. Real prompt sizes are recorded from the API's `usage` |
+| Retries | 8 retries, 30 s apart, then the step counts as failed | upstream's loop has a fixed sleep and retries every error, including a context 422; the existing guard aborts a run after 20 consecutive failed calls. Differs from the bounded exponential backoff of `api_llm.py` (FiNER/Formula), because upstream's AppWorld generator is not edited |
+| Parallel tasks in evaluation | 8 | Qwen used 16 on one GPU; adaptation is always one task at a time |
+| Cache | off | as the Qwen runs |
+| Seeds | 0 | file order for seed 0 |
+
+Differences from the Qwen runs that affect comparisons: Qwen had a 32K window and its guard trimmed 779 of about 8,000 adaptation calls (measured); at 120K trimming should be rare, so adaptation prompts will be longer and unrelated to the Qwen trimming behaviour. Qwen thinking was off; GPT-OSS always reasons. Whether the authors used these settings, or any reasoning effort, is unknown (section 10.6).
+
+### 13.3 Checks done (no real AppWorld run with the API yet)
+
+- **Real API, 4 calls through the pipeline's own `LiteLLMGenerator`:** the config block loads, the stop list and `extra_body.reasoning_effort` are accepted, replies have a Python code block and a separate `reasoning_content`, `usage` reports reasoning tokens. A trivial prompt took 2.3 s (low) and 3.0 s (medium). litellm has no price data for the model (cosmetic: cost stays 0). Only the assistant `content` is appended to the conversation, so reasoning text is never sent back.
+- **Plumbing on the stub server with a fake key:** adaptation, baseline and 2-process evaluation all exited 0; `run_config.json` shows medium, 8192, 8 retries of 30 s, context 120000 and the model name; `report --gate` passed; the key scan found 0 of 166 files; a planted key was found (positive control). Not covered: real model behaviour, the 90 s gateway limit, real prompt sizes, real runtimes.
+
+### 13.4 Estimates before the smoke test (projections, not measurements; replace them with the smoke numbers)
+
+Inputs measured on the Qwen3-8B runs (event logs): adaptation, 90 tasks: 8,000 calls, 170M prompt tokens, 1.8M completion tokens, 2.3 s per call; baseline test-normal, 168 tasks: 26.3 calls per task, 8.9k prompt tokens per call, 39.5M prompt tokens in total; ACE evaluation, dev, 57 tasks: 18.5 calls per task, 13.0k prompt tokens per call. GPT-OSS latency assumption: 6 to 25 s per call, central 12 s (our FiNER runs: median 8.8 s below 20k prompt tokens, 24 s at 20 to 40k; AppWorld prompts average 9k to 21k).
+
+| Work | Calls | Prompt tokens | Wall time (8 parallel for evaluation) | CPU cost |
+|---|---|---|---|---|
+| Baseline: test-normal 168 + test-challenge 417 + dev 57 tasks | about 17k | about 150M | about 7 h (4 to 12) | about 0.2k SBU |
+| ACE adaptation, 90 train tasks, one at a time | about 8k | about 170M (more if trimming disappears) | about 27 h (13 to 55) | about 0.7k SBU |
+| ACE dev checkpoints (4 x 57 tasks) + test-normal + test-challenge | about 15k | about 200 to 250M | about 6 h (3.5 to 10) | about 0.2k SBU |
+| **Total, one seed** | **about 40k** | **about 520 to 570M** | **baseline about 7 h; ACE job about 35 to 45 h** | **about 1.1k SBU (0.6 to 2.5k)** |
+
+CPU billing: the `genoa` weight is 1 SBU per core-hour (measured: 24 cores billed 24); a request for 12 cores and 48 GB is billed by the larger of cores and memory, about 12 to 27 SBU per hour, to be confirmed from the smoke job's `sacct`. Completion tokens are the largest unknown: Qwen produced 115 to 225 per call, GPT-OSS with medium reasoning produced about 900 per call on FiNER, so perhaps 30 to 40M in total. The UvA API's usage quota is unknown; about 550M prompt tokens plus about 35M completion tokens would be the largest use so far.
+Risks: the API gateway cuts calls at 90 s (a 504 retry produces a new generation, so scores may be biased towards fast-finishing steps; untested); a 5xx outage costs up to 4 minutes per failed call and stops the run after 20 consecutive failures; a failed or empty generator call wastes a step and is counted in the report, not hidden. Adaptation cannot be parallelised (one shared playbook), so it sets the wall time; `uva_full_seed.job` has a 96 h limit (partition maximum 5 days) and resumes after a time-out.
+
+### 13.5 Commands (nothing submitted yet)
+
+Smoke test (CPU, 2.5 h limit, 3 train + 3 dev tasks, about 500 API calls and at most 45 SBU): `cd ~/ir2-ACE/replication && sbatch appworld/jobs/uva_smoke.job`. Its results go to `replication/appworld/reports/uva_smoke_<jobid>/` (`report.md`, `api_stats.txt` with the key scan, `sacct.txt`). **Then** (after the smoke numbers are read and the time limits checked): `sbatch appworld/jobs/uva_baseline.job` and `sbatch --export=ALL,SEED=0 appworld/jobs/uva_full_seed.job`. Both can run at the same time (8 + 8 parallel API calls).

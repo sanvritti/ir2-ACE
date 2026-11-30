@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH --job-name=aw-uva-base
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=48G
+#SBATCH --time=24:00:00
+#SBATCH --signal=B:TERM@900
+#SBATCH --output=logs/%x_%j.out
+
+# AppWorld baseline (official ReAct, no playbook), GPT-OSS-120B through the UvA API, CPU node. Counterpart of baseline.job.
+# Usage (from replication/):  sbatch appworld/jobs/uva_baseline.job      (resubmit the same way to resume; finished stages are skipped)
+# Do NOT submit before the smoke test (uva_smoke.job) has been read and the time limit below checked against its numbers.
+
+source $HOME/ir2-ACE/replication/appworld/jobs/uva_common.sh
+uva_setup_run uva_baseline
+KEEP_NAME=uva_baseline
+trap uva_cleanup EXIT TERM
+
+step canary uva_canary_check || { echo "canary failed: aborting before the long run"; exit 1; }
+for d in test_normal test_challenge dev; do
+    step base_$d $RUN --config uva_react_baseline --name aw_uva_base_$d --dataset $d --num-processes $NPROC --seed 0 --resume || exit 1
+    step base_${d}_official official aw_uva_base_$d $d || exit 1
+done
+echo "=== baseline finished"
