@@ -43,7 +43,9 @@ def install_client(args):
     if args.provider == "uva":
         from replication import api_llm
         return api_llm.install(reasoning_effort=args.reasoning_effort, max_tokens_param=args.max_tokens_param,
-                               seed=args.seed, usage_file=os.path.join(args.out, "api_usage.jsonl"))
+                               seed=args.seed, usage_file=os.path.join(args.out, "api_usage.jsonl"),
+                               max_attempts=args.api_max_attempts, backoff_base=args.api_backoff_base,
+                               backoff_cap=args.api_backoff_cap)
     return local_llm.install(enable_thinking=None if args.no_thinking_flag else args.thinking, seed=args.seed)
 
 
@@ -95,6 +97,9 @@ def cmd_eval(args):
     results, error_log = evaluate_test_set(DataProcessor(args.task), system.generator, system.playbook,
                                            samples, args.max_tokens, log_dir, max_workers=args.workers)
     results["requested"] = len(samples)
+    results["unscored"] = len(samples) - results["total"]     # upstream silently skips an example whose call raised
+    if results["unscored"]:
+        print(f"WARNING: only {results['total']} of {len(samples)} examples were scored; the accuracy is a partial score")
     results["format_failure_rate"] = results["no_answer"] / max(results["total"], 1)
     summary = {"args": vars(args), "results": results, "playbook": playbook_summary(system.playbook),
                "llm_usage": llm_usage(log_dir)}
@@ -121,6 +126,10 @@ def parse_args():
     common.add_argument("--reasoning_effort", default=None, help="uva only: low|medium|high, sent as reasoning_effort")
     common.add_argument("--max_tokens_param", default="max_tokens", choices=["max_tokens", "max_completion_tokens"],
                         help="uva only: name of the output-limit parameter the server accepts")
+    common.add_argument("--api_max_attempts", type=int, default=8,
+                        help="uva only: attempts per call for 5xx/429/timeouts before ApiUnavailable is raised (upstream: 1000)")
+    common.add_argument("--api_backoff_base", type=float, default=10.0, help="uva only: first retry wait in seconds (doubles each time)")
+    common.add_argument("--api_backoff_cap", type=float, default=120.0, help="uva only: longest single retry wait in seconds")
 
     t = sub.add_parser("train", parents=[common])
     t.add_argument("--method", choices=["ace", "append", "rewrite"], default="ace")

@@ -59,7 +59,8 @@ def train_summary(out, args):
         "args": args,
         "val_curve": [{"step": r["step"], "val_acc": r["val_result"]["accuracy"],
                        "playbook_tokens": r["playbook_num_tokens"],
-                       "no_answer": r["val_result"].get("no_answer", 0)} for r in curve],
+                       "no_answer": r["val_result"].get("no_answer", 0),
+                       "scored": r["val_result"].get("total")} for r in curve],
         "best_val_acc": best_acc,
         "best_step": best_step,
         "train_pre_acc": sum(s["pre_train_result"]["is_correct"] for s in steps) / len(steps),
@@ -85,6 +86,22 @@ def _pct(x):
     return "-" if x is None else f"{100 * x:.1f}"
 
 
+def partial_scores(folder, n_val=None):
+    """Plain-text warnings for every score that did not cover all requested examples (upstream drops failed calls silently)."""
+    folder, notes = Path(folder), []
+    for name in ("base_val", "base_test", "ace_test", "append_test", "rewrite_test", "ace_nogt_test", "val_step500"):
+        s = _load(folder / name / "summary.json")
+        if s and s["results"].get("total", 0) < s["results"].get("requested", s["results"].get("total", 0)):
+            notes.append(f"{name}: scored {s['results']['total']} of {s['results']['requested']} examples")
+    for method in ("ace", "append", "rewrite", "ace_nogt"):
+        s = _load(folder / method / "summary.json")
+        n = s and s["args"].get("n_val")
+        for point in (s["val_curve"] if s else []):
+            if point.get("scored") is not None and n and point["scored"] < n:
+                notes.append(f"{method} validation at step {point['step']}: scored {point['scored']} of {n} examples")
+    return notes
+
+
 def table(folder):
     folder = Path(folder)
     lines = ["| Condition | Val acc | Test acc | Format fail (val) % | Playbook tokens | Bullets | "
@@ -107,6 +124,8 @@ def table(folder):
         lines.append("| " + " | ".join(row) + " |")
     lines.append("\nVal acc of E2-E4 is the best checkpoint on that same val set (optimistic); "
                  "compare conditions on the test column once it is filled.")
+    for note in partial_scores(folder):
+        lines.append(f"\nWARNING partial score, {note}.")
     return "\n".join(lines)
 
 
