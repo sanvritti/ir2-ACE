@@ -437,3 +437,20 @@ Tested against a local stub server with a fake key (never the real API): 2 trans
 **Llama 64K job.** Submitted by the user as 29869459 (`sbatch --export=ALL --gpus=2 --cpus-per-task=32 --time=18:00:00 jobs/compare.job`), pending on `gpu_h100`. By `compare.job` design with the 11.7 environment variables it runs: base (empty playbook) validation on 500 and test on all 441; ACE training 300 steps with validation every 100 steps (5 rounds, file order, playbook checkpoint every 10 steps); the best-on-validation playbook on all 441 test examples; small files and checkpoints copied to `reports/`. The environment variables are not visible to us before the job starts, so the saved `run_config.json` and `summary.json` `args` of the finished run are the authority for what it used.
 
 **Backups (`~/ace_backups/`, not in git).** Job 29868978 (first attempt) failed: `tar` exited 1 with "file changed as we read it" because the evaluation jobs were still writing into the folder, and `set -e` aborted the remaining archives; its GPT-OSS archive (347 MB) was taken while files were changing and **must be redone after the FiNER evaluation jobs finish**. Qwen archive 29869559 (Formula and FiNER Qwen3-8B results and the smoke test) and AppWorld archive 29871274 were running or submitted at the time of writing; integrity checks (`gzip -t`) and checksums are part of those jobs and are verified before anything is called complete. Lesson recorded: archive scripts must tolerate tar's exit status 1 and exclude folders that jobs are still writing.
+
+### 11.10 GPT-OSS FiNER: corrected validation and checkpoint choice (2026-11-30, evening)
+
+Job 29868309 (re-validation of the step-500 playbook on all 500 validation examples, 8 workers, old 1000-retry loop) completed in 2 h 00 min: **76.65% (500 of 500 scored, 0 without answer)**, against the 77.62% originally recorded on 458 of 500. 364 failed attempts (HTTP 504: 262, 502: 102) were retried before all 500 succeeded.
+
+| Checkpoint | Validation accuracy (all 500 scored) | Playbook tokens |
+|---|---|---|
+| step 100 | 71.10 | 17.9k |
+| step 200 | 74.30 | 34.8k |
+| step 300 | **77.45** | 50.2k |
+| step 400 | 75.65 | 64.3k |
+| step 500 (re-validated) | 76.65 | 78.6k |
+
+Upstream's rule (strictly higher validation accuracy wins) therefore selects **step 300**. Using the original step-500 number would have selected step 500, which is why `best_checkpoint.py` alone must not be used for this run. `jobs/api_eval.job` gained `CHECKPOINT_STEP=<n>` (test that checkpoint explicitly; records the choice in `best_checkpoint.json`). The choice was made from validation scores only, before any test score of the ACE playbook exists. Differences between steps 300, 400 and 500 (about 1 point) are smaller than the noise of 500 examples (standard error about 1.9 points), so "step 300 is best" is a rule outcome, not evidence that it is truly better.
+Not yet run: the test evaluation of the step-300 playbook (441 examples).
+
+Backups checked: the Qwen (339 MB) and AppWorld (144 MB and 5 MB) archives completed with `tar` exit 0 and `gzip -t` passing. The GPT-OSS archive from the first attempt is incomplete by construction and will be redone after the step-300 test finishes.

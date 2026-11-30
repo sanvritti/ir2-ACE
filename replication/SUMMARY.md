@@ -469,3 +469,7 @@ Supersedes the "queued / pending" statements in 11.8: the AppWorld jobs have sin
 | GPT-OSS FiNER base | **test 58.2** (441/441 scored; paper 66.6), val 62.6. Step-500 re-validation still running (150 of 500 after 55 min; many HTTP 504s at the 90 s gateway limit); best-playbook test waits for it |
 | Llama 64K job | submitted by the user as 29869459 (2 H100, 18 h limit), pending; its saved config is the authority for the settings it used |
 | AppWorld resume jobs | submitted by the user as 29869061 (full) and 29869062 (baseline), pending |
+
+### 11.10 GPT-OSS FiNER checkpoint choice (2026-11-30, evening)
+
+Step-500 re-validation on all 500 examples: **76.65%** (was 77.62% on 458). Full-validation curve: 71.1, 74.3, **77.45** (step 300), 75.65, 76.65. By upstream's rule the best checkpoint is **step 300**; its test evaluation (441 examples) is the next step (DESIGN_CHOICES.md 11.10). Qwen and AppWorld backups verified; the GPT-OSS archive is redone after that test.

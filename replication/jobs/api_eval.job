@@ -23,6 +23,7 @@ MAX_TOKENS=${MAX_TOKENS:-8192}
 REASONING=${REASONING:-medium}
 WORKERS=${WORKERS:-16}
 SEED=${SEED:-0}
+CHECKPOINT_STEP=${CHECKPOINT_STEP:-}   # WHAT=ace: test this checkpoint instead of the one best_checkpoint.py picks
 
 source $HOME/ir2-ACE/replication/jobs/env.sh
 cd $REPO
@@ -46,6 +47,10 @@ fi
 if [ "$WHAT" = ace ] || [ "$WHAT" = both ]; then
     [ -f $RUN/ace_test/summary.json ] && echo "ace_test already exists, skipping" || {
         PB=$RUN/ace/best_playbook.txt
+        if [ -n "$CHECKPOINT_STEP" ]; then   # explicit choice, e.g. after a corrected re-validation (see DESIGN_CHOICES.md 11.10)
+            PB=$(ls $RUN/ace/ace_run_*/intermediate_playbooks/epoch_1_step_${CHECKPOINT_STEP}_playbook.txt | head -1)
+            echo "{\"checkpoint_step\": $CHECKPOINT_STEP, \"path\": \"$PB\"}" > $RUN/best_checkpoint.json
+        fi
         [ -f $PB ] || { PB=$RUN/best_playbook_from_checkpoints.txt; $PY -m replication.best_checkpoint $RUN/ace --copy_to $PB | tee $RUN/best_checkpoint.json || exit 1; }
         $PY -m replication.run_ace eval --split test --playbook $PB --out $RUN/ace_test $COMMON > $RUN/ace_test.log 2>&1 & PIDS+=($!); }
 fi
