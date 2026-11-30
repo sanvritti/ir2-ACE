@@ -1,0 +1,68 @@
+#!/bin/bash
+#SBATCH --job-name=ace-api
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=4
+#SBATCH --time=24:00:00
+#SBATCH --output=logs/%x_%j.out
+
+# GPT-OSS-120B through the UvA API, Formula or FiNER, upstream adaptation settings. No GPU: CPU nodes reach the API.
+#   E1 base (empty playbook)  |  E3 ACE offline with ground truth  |  optional: E3b ACE offline without ground truth
+# then each best-on-val playbook and the empty playbook are evaluated once on the test split (RUN_TEST=1).
+# Defaults = the full upstream datasets (Formula 500 train / 300 val / 200 test, FiNER 1000 / 500 / 441), one epoch,
+# train split in file order (as upstream), playbook budget 80000 (upstream default; only a Curator prompt hint, not enforced).
+# The API key is read from ~/.config/ace/uva.env by the Python code. Do not `source` that file in the shell you submit from:
+# sbatch would copy the key into the job environment.
+#
+# Usage (from replication/), see DESIGN_CHOICES.md section 11 for the estimates behind --time:
+#   sbatch --time=12:00:00 --export=ALL,TASK=formula,RUN_TEST=1 jobs/api.job
+#   sbatch --time=72:00:00 --export=ALL,TASK=finer,RUN_TEST=1 jobs/api.job
+# Small compatibility check: add N_TRAIN=20,N_VAL=20 (then file order is still used).
+
+TASK=${TASK:-formula}
+case $TASK in
+    formula) N_TRAIN=${N_TRAIN:-500}; N_VAL=${N_VAL:-300} ;;
+    finer)   N_TRAIN=${N_TRAIN:-1000}; N_VAL=${N_VAL:-500} ;;
+esac
+EVAL_STEPS=${EVAL_STEPS:-100}          # upstream default; also the checkpoint interval (intermediate_playbooks/, train_results.json)
+EPOCHS=${EPOCHS:-1}                    # upstream default 1; the paper says up to 5
+ROUNDS=${ROUNDS:-5}                    # paper: max reflector refinement rounds 5 (upstream default 3)
+BUDGET=${BUDGET:-80000}                # upstream default playbook token budget
+MAX_TOKENS=${MAX_TOKENS:-8192}         # output limit per call; reasoning tokens count toward it (upstream 4096; a 16-token limit left the answer empty)
+REASONING=${REASONING:-medium}         # not stated in the paper; set explicitly instead of relying on the API default. low|medium|high
+WORKERS=${WORKERS:-16}                 # parallel requests during evaluation (no rate limit seen up to 32)
+SEED=${SEED:-0}
+RUN_NOGT=${RUN_NOGT:-0}                # 1: also run ACE without ground truth
+RUN_TEST=${RUN_TEST:-0}
+TAG=${TAG:-}
+
+source $HOME/ir2-ACE/replication/jobs/env.sh
+cd $REPO
+NAME=${TASK}_gpt-oss-120b_n${N_TRAIN}_s${SEED}${TAG}
+RUN=$ACE_SCRATCH/results/$NAME
+mkdir -p $RUN
+
+COMMON="--provider uva --task $TASK --model gpt-oss-120b --seed $SEED --max_tokens $MAX_TOKENS --workers $WORKERS --reasoning_effort $REASONING"
+TRAIN="--n_train $N_TRAIN --n_val $N_VAL --eval_steps $EVAL_STEPS --num_epochs $EPOCHS --max_num_rounds $ROUNDS --playbook_token_budget $BUDGET --file_order"
+METHODS="ace"
+[ "$RUN_NOGT" = 1 ] && METHODS="ace ace_nogt"
+
+PIDS=()
+$PY -m replication.run_ace eval --split val --n $N_VAL --playbook none --out $RUN/base_val $COMMON > $RUN/base_val.log 2>&1 & PIDS+=($!)
+$PY -m replication.run_ace train --method ace $TRAIN --out $RUN/ace $COMMON > $RUN/ace.log 2>&1 & PIDS+=($!)
+[ "$RUN_NOGT" = 1 ] && { $PY -m replication.run_ace train --method ace --no_ground_truth $TRAIN --out $RUN/ace_nogt $COMMON > $RUN/ace_nogt.log 2>&1 & PIDS+=($!); }
+wait "${PIDS[@]}"
+
+if [ "$RUN_TEST" = 1 ]; then
+    PIDS=()
+    $PY -m replication.run_ace eval --split test --playbook none --out $RUN/base_test $COMMON > $RUN/base_test.log 2>&1 & PIDS+=($!)
+    for m in $METHODS; do
+        # a run that died has no best_playbook.txt; fall back to the playbook saved by the crash handler
+        PB=$RUN/$m/best_playbook.txt; [ -f $PB ] || PB=$RUN/$m/partial_best_playbook.txt
+        [ -f $PB ] || continue
+        $PY -m replication.run_ace eval --split test --playbook $PB --out $RUN/${m}_test $COMMON > $RUN/${m}_test.log 2>&1 & PIDS+=($!)
+    done
+    wait "${PIDS[@]}"
+fi
+
+keep_results $RUN $NAME
+$PY -m replication.summarize $REPO/replication/reports/$NAME | tee $REPO/replication/reports/$NAME/table.md

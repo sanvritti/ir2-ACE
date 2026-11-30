@@ -1,0 +1,50 @@
+#!/bin/bash
+#SBATCH --job-name=aw-smoke
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=03:00:00
+#SBATCH --output=logs/%x_%j.out
+
+# AppWorld smoke test with Qwen3-8B on 3 train and 3 dev tasks (every 30th / 19th task, so different scenarios).
+# Purpose: check the pipeline, not accuracy. Phase A runs the ground-truth adaptation alone so its timings are clean;
+# phase B runs the other conditions concurrently. Results are copied to the repo even on a timeout.
+
+source $HOME/ir2-ACE/replication/jobs/env.sh
+cd $REPO
+PYAW=$REPO/.venv-appworld/bin/python
+export LITELLM_LOCAL_MODEL_COST_MAP=True   # compute nodes have no internet: do not fetch litellm's price map
+ROOT=$ACE_SCRATCH/appworld_smoke_$SLURM_JOB_ID
+OUT=$ROOT/experiments/outputs
+mkdir -p $ROOT $ACE_SCRATCH/logs
+RUN="$PYAW -m replication.appworld.run_appworld --root $ROOT --seed 0"
+SEED_PLAYBOOK=$REPO/ace-appworld/experiments/playbooks/appworld_initial_playbook.txt
+
+keep_smoke() {
+    local dest=$REPO/replication/appworld/reports/smoke_$SLURM_JOB_ID
+    mkdir -p $dest
+    for d in $OUT/*/run; do
+        n=$(basename $(dirname $d)); mkdir -p $dest/$n
+        rsync -a --exclude attempts $d/ $dest/$n/
+    done
+    cp $ACE_SCRATCH/logs/vllm_aw_smoke_$SLURM_JOB_ID.log.gpu $dest/ 2>/dev/null
+    $PYAW -m replication.appworld.report $OUT/*/run > $dest/report.md 2>&1
+    echo "Results copied to $dest"
+}
+cleanup() { trap - EXIT TERM; keep_smoke; stop_vllm; }
+
+serve_vllm $ACE_SCRATCH/models/qwen3-8b qwen3-8b $ACE_SCRATCH/logs/vllm_aw_smoke_$SLURM_JOB_ID.log
+trap cleanup EXIT TERM
+
+echo "=== phase A: ACE offline adaptation with ground-truth feedback, 3 train tasks (alone)"
+$RUN --config ace_adapt_gt --name smoke_gt --stride 30 > $ROOT/smoke_gt.log 2>&1
+
+echo "=== phase B: concurrent runs"
+PIDS=()
+$RUN --config react_baseline --name smoke_base_train --dataset train --stride 30 > $ROOT/smoke_base_train.log 2>&1 & PIDS+=($!)
+$RUN --config react_baseline --name smoke_base_dev --dataset dev --stride 19 > $ROOT/smoke_base_dev.log 2>&1 & PIDS+=($!)
+$RUN --config ace_adapt_nogt --name smoke_nogt --stride 30 > $ROOT/smoke_nogt.log 2>&1 & PIDS+=($!)
+$RUN --config ace_eval --name smoke_eval_seedplaybook --dataset dev --stride 19 --playbook $SEED_PLAYBOOK > $ROOT/smoke_eval_seed.log 2>&1 & PIDS+=($!)
+$RUN --config ace_eval --name smoke_eval_gtplaybook --dataset dev --stride 19 --playbook $OUT/smoke_gt/run/playbook.txt > $ROOT/smoke_eval_gt.log 2>&1 & PIDS+=($!)
+wait "${PIDS[@]}"
+echo "=== all runs finished"

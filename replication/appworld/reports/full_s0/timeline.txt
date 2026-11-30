@@ -1,0 +1,8 @@
+[start] canary 2026-11-29_03:33:49
+[done]  canary 2026-11-29_03:35:35
+[start] adapt 2026-11-29_03:35:35
+[done]  adapt 2026-11-29_09:59:51
+[start] dev_seed 2026-11-29_09:59:51
+[done]  dev_seed 2026-11-29_10:10:19
+[start] dev_seed_official 2026-11-29_10:10:19
+[FAILED] dev_seed_official (exit 1) 10:10:34

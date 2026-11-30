@@ -1,0 +1,360 @@
+{
+  "accuracy": 0.645,
+  "errors": [
+    {
+      "index": 11,
+      "prediction": "100000000.0",
+      "ground_truth": "-100000000.0"
+    },
+    {
+      "index": 15,
+      "prediction": "0.18",
+      "ground_truth": "18.0"
+    },
+    {
+      "index": 14,
+      "prediction": "0.2",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 7,
+      "prediction": "51.10",
+      "ground_truth": "0.51"
+    },
+    {
+      "index": 21,
+      "prediction": "11314.47",
+      "ground_truth": "7600.0"
+    },
+    {
+      "index": 33,
+      "prediction": "0.25",
+      "ground_truth": "25.0"
+    },
+    {
+      "index": 18,
+      "prediction": "Call price \u2248 1.92, Put price = 0.00",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 37,
+      "prediction": "13.18",
+      "ground_truth": "0.13"
+    },
+    {
+      "index": 34,
+      "prediction": "118.52",
+      "ground_truth": "326.04"
+    },
+    {
+      "index": 50,
+      "prediction": "0.25",
+      "ground_truth": "25.0"
+    },
+    {
+      "index": 49,
+      "prediction": "500.0",
+      "ground_truth": "-1499.76"
+    },
+    {
+      "index": 13,
+      "prediction": "18761.21",
+      "ground_truth": "18761.26"
+    },
+    {
+      "index": 52,
+      "prediction": "9.69",
+      "ground_truth": "0.1"
+    },
+    {
+      "index": 62,
+      "prediction": "0.05",
+      "ground_truth": "5.45"
+    },
+    {
+      "index": 42,
+      "prediction": "0.17",
+      "ground_truth": "0.18"
+    },
+    {
+      "index": 59,
+      "prediction": "300.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 58,
+      "prediction": "3.96",
+      "ground_truth": "0.04"
+    },
+    {
+      "index": 79,
+      "prediction": "0.48",
+      "ground_truth": "0.47"
+    },
+    {
+      "index": 72,
+      "prediction": "1.79",
+      "ground_truth": "94.29"
+    },
+    {
+      "index": 80,
+      "prediction": "36.07",
+      "ground_truth": "35.71"
+    },
+    {
+      "index": 55,
+      "prediction": "61027.50",
+      "ground_truth": "61027.09"
+    },
+    {
+      "index": 81,
+      "prediction": "0.37",
+      "ground_truth": "37.14"
+    },
+    {
+      "index": 87,
+      "prediction": "70.39",
+      "ground_truth": "69.49"
+    },
+    {
+      "index": 92,
+      "prediction": "11.00",
+      "ground_truth": "0.11"
+    },
+    {
+      "index": 94,
+      "prediction": "0.30",
+      "ground_truth": "30.0"
+    },
+    {
+      "index": 70,
+      "prediction": "37161.60",
+      "ground_truth": "37161.62"
+    },
+    {
+      "index": 47,
+      "prediction": "230.26",
+      "ground_truth": "2297.17"
+    },
+    {
+      "index": 68,
+      "prediction": "14516.30",
+      "ground_truth": "14442.36"
+    },
+    {
+      "index": 100,
+      "prediction": "136842.11",
+      "ground_truth": "2600000.0"
+    },
+    {
+      "index": 106,
+      "prediction": "26.5",
+      "ground_truth": "0.27"
+    },
+    {
+      "index": 110,
+      "prediction": "0.15",
+      "ground_truth": "15.0"
+    },
+    {
+      "index": 76,
+      "prediction": "147666.90",
+      "ground_truth": "147651.39"
+    },
+    {
+      "index": 88,
+      "prediction": "133735.05",
+      "ground_truth": "133735.27"
+    },
+    {
+      "index": 112,
+      "prediction": "16.0",
+      "ground_truth": "0.16"
+    },
+    {
+      "index": 95,
+      "prediction": "1.68",
+      "ground_truth": "1.64"
+    },
+    {
+      "index": 116,
+      "prediction": "34.07",
+      "ground_truth": "0.34"
+    },
+    {
+      "index": 119,
+      "prediction": "0.20",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 118,
+      "prediction": "31.94",
+      "ground_truth": "0.32"
+    },
+    {
+      "index": 123,
+      "prediction": "0.08",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 117,
+      "prediction": "2.16",
+      "ground_truth": "0.02"
+    },
+    {
+      "index": 121,
+      "prediction": "300.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 120,
+      "prediction": "5.06",
+      "ground_truth": "0.05"
+    },
+    {
+      "index": 127,
+      "prediction": "17.45",
+      "ground_truth": "0.17"
+    },
+    {
+      "index": 122,
+      "prediction": "0.66",
+      "ground_truth": "0.65"
+    },
+    {
+      "index": 125,
+      "prediction": "90.0",
+      "ground_truth": "107.61"
+    },
+    {
+      "index": 105,
+      "prediction": "82193.02",
+      "ground_truth": "89606.94"
+    },
+    {
+      "index": 128,
+      "prediction": "10.45",
+      "ground_truth": "0.1"
+    },
+    {
+      "index": 113,
+      "prediction": "14.18",
+      "ground_truth": "14.14"
+    },
+    {
+      "index": 142,
+      "prediction": "0.07",
+      "ground_truth": "6.67"
+    },
+    {
+      "index": 146,
+      "prediction": "0.10",
+      "ground_truth": "9.6"
+    },
+    {
+      "index": 143,
+      "prediction": "0.38",
+      "ground_truth": "37.5"
+    },
+    {
+      "index": 147,
+      "prediction": "0.07",
+      "ground_truth": "6.63"
+    },
+    {
+      "index": 144,
+      "prediction": "300.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 153,
+      "prediction": "0.15",
+      "ground_truth": "15.0"
+    },
+    {
+      "index": 67,
+      "prediction": "69333.20",
+      "ground_truth": "9615.38"
+    },
+    {
+      "index": 159,
+      "prediction": "0.10",
+      "ground_truth": "10.0"
+    },
+    {
+      "index": 169,
+      "prediction": "0.33",
+      "ground_truth": "33.33"
+    },
+    {
+      "index": 134,
+      "prediction": "10.68",
+      "ground_truth": "10.61"
+    },
+    {
+      "index": 158,
+      "prediction": "2.2",
+      "ground_truth": "0.02"
+    },
+    {
+      "index": 162,
+      "prediction": "0.0302",
+      "ground_truth": "0.03"
+    },
+    {
+      "index": 65,
+      "prediction": "15445.78",
+      "ground_truth": "11717.85"
+    },
+    {
+      "index": 185,
+      "prediction": "0.15",
+      "ground_truth": "15.0"
+    },
+    {
+      "index": 184,
+      "prediction": "0.20",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 181,
+      "prediction": "7.49",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 191,
+      "prediction": "0.20",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 187,
+      "prediction": "974.50",
+      "ground_truth": "15092.44"
+    },
+    {
+      "index": 198,
+      "prediction": "0.40",
+      "ground_truth": "40.0"
+    },
+    {
+      "index": 190,
+      "prediction": "125480.60",
+      "ground_truth": "125482.47"
+    },
+    {
+      "index": 179,
+      "prediction": "5.64",
+      "ground_truth": "0.06"
+    },
+    {
+      "index": 177,
+      "prediction": "0.15",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 103,
+      "prediction": "6.91",
+      "ground_truth": "6.9"
+    }
+  ]
+}

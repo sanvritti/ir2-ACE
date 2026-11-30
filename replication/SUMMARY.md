@@ -409,3 +409,59 @@ The Formula/FiNER work was staged (`git add replication ACE_COMMIT.txt QWEN8B_SH
 Install AppWorld from source into a separate environment with versions recorded, download the data and record split sizes, write our own configs
 and a local-provider wrapper in `replication/appworld/` (upstream untouched), measure prompt lengths, run a small smoke test on train and dev tasks, then report
 GPU-hour and SBU estimates before any full run. No estimate is given here because the per-task cost is not measured yet.
+
+### 11.6 Progress since 11.5 (2026-11-28, evening)
+
+Update to 11.4: the Formula/FiNER work **was** committed locally afterwards (`3f24ea9`, no co-author line); it is still not pushed. The AppWorld code below is not committed yet.
+
+Done:
+- AppWorld installed from source in `.venv-appworld` (pins in DESIGN_CHOICES.md C1), data downloaded, evaluator verified (ground-truth solutions pass, wrong answers fail, 4 tasks).
+- Paper checked for the authors' setup (DeepSeek-V3.1 non-thinking, batch size 1, max 5 reflector rounds and **max 5 epochs**, baseline = the official AppWorld ReAct). Table 1 reference numbers are in DESIGN_CHOICES.md X8. The paper says 5 epochs while the shipped configs run 1: unresolved (X2).
+- Upstream checked for the items that matter for fidelity: training order is the file order with no shuffle; parallel evaluation uses contiguous chunks via `chunk_and_return` (we call the same function); `base_react` already trims history at 50,000 characters while the ACE agents only at 400,000.
+- Pipeline built in `replication/appworld/` and tested on a scripted stub (no real model): GT adaptation with 5 retries, no-GT adaptation, 2-process evaluation, baseline, rejected curator updates (reason logged, playbook unchanged), trimming logic on synthetic long prompts (prefix and last 5 messages kept, roles alternate, details logged), and that thinking-off, seed, 4096 cap, stop list and temperature reach the server request.
+- Bug found and fixed by testing: AppWorld freezes `time.time()` inside each task, which made every timestamp and latency wrong (DESIGN_CHOICES.md G5).
+- All changes relative to upstream are listed with file, original, change, reason and result impact in DESIGN_CHOICES.md section 9.
+
+Not done: the real-model smoke test (job 29799931 on A100; the H100 submission 29799741 was cancelled while pending to start sooner, so smoke-test timings come from an A100 and must be scaled, about 1.9x slower than H100 on the Formula runs, not yet checked for AppWorld); dev-set checkpoint selection code; the cost estimate; online adaptation; any full run. Nothing from the smoke test is known yet.
+
+### 11.7 Audit of context window, playbook budget and pruning in the Qwen3-8B runs (2026-11-29; read-only)
+
+Full tables and sources: DESIGN_CHOICES.md section 10. Measured from saved configs and per-call logs; nothing rerun or changed.
+
+| | Formula | FiNER |
+|---|---|---|
+| Model context window | 32,768 | 32,768 |
+| Playbook budget in config | 8,000 (upstream default 80,000) | 8,000 |
+| Budget enforced | E4 only (`--enforce_budget`); E2 has no budget; **E3 not enforced** (budget is Curator prompt text only, also upstream) | **no condition** |
+| Pruning / dedup | none (bulletpoint analyzer off, as upstream default); ADD-only ACE | same |
+| Max final playbook, E2 / E3 / E4 (tiktoken tokens) | 11.4k / 16.0k / 8.0k | 7.0k / 14.5k / 13.8k |
+| Max prompt, Generator / Reflector / Curator for E3 (Qwen tokens) | 20.7k / 4.8k / 20.9k (64% of window) | 19.1k / 6.5k / 16.1k (58%) |
+| Max prompt, E4 | 9.7k / 1.4k / 14.8k | 18.6k / 6.6k / 16.3k |
+
+Findings: ACE and append exceeded the 8,000 budget by up to 2.0x with no failures; the window was never the limit for E2/E3 (max 64%). For E4 the binding limit is prompt plus the 16,384-token output request, which caused the FiNER seed-0 crash. Playbook sizes use tiktoken and prompt sizes use the Qwen tokenizer, so they are not directly comparable. The effect of using 8,000 instead of 80,000 on Curator behaviour is unmeasured.
+
+Reproducibility limitation: the paper does not give model-specific context windows, output limits, temperature, GPT-OSS reasoning effort or provider for its appendix models, and the repository has no such configs (DESIGN_CHOICES.md 10.6). E4 limitations (mostly rejected rewrites, budget enforced on Formula only, FiNER seeds 1 and 2 run before the overflow fix and 300 to 700 tokens under the failing size): DESIGN_CHOICES.md 10.7. E4 is documented, not fixed or rerun.
+
+### 11.8 GPT-OSS-120B and Llama-3.3-70B preparation (2026-11-29; nothing expensive launched)
+
+Details and sources: DESIGN_CHOICES.md section 11.
+
+- **Code:** new `api_llm.py`, `api_probe.py`, `llama_bench.py`, `jobs/api.job`, `jobs/llama_bench.job`; new `run_ace.py` flags; `compare.job` hooks; crash handler that saves partial playbooks. Behaviour of existing runs verified identical on a stub (7 runs, 0 differences). `env.sh` and all AppWorld files untouched (older than the queued jobs).
+- **GPT-OSS final configuration** (`jobs/api.job`, not submitted): full datasets (Formula 500/300/200, FiNER 1000/500/441), 1 epoch, 5 reflector rounds, upstream 80,000 budget (hint only), upstream eval every 100 steps, train in file order, reasoning effort `medium` and `max_tokens` 8192 (both our choices), context 131,072 (so prompts up to about 122,880). Priority: E1 base and E3 ACE with ground truth; no-GT optional. 5-train/5-val check on both tasks: 0 failed calls, 0 truncated outputs, 7.8 s per call.
+- **GPT-OSS estimates (projections):** Formula about 7 h, 12 h limit; FiNER about 15 to 30 h, 48 h limit; CPU only. FiNER ACE growth at Qwen's rate would exceed the context near step 950: decision needed (11.2).
+- **Llama:** checkpoint verified (30 shards, 131.4 GiB, revision pinned). Benchmark job **29805805** (2 H100, TP2, BF16, at most 576 SBU) is queued, estimated start about 2026-12-01 03:27; no measurement yet. Theoretical: 128K does not fit 2 H100 at 0.90 utilisation (KV pool about 82 to 95k tokens); full 1000-step FiNER ACE needs about 122k tokens of playbook room, i.e. 128K on 4 H100 (or an unverified 2 H100 at 0.95). Estimated cost per seed about 1.7k SBU (32K, about 190 steps), 5.3k (64K, about 460 steps), 16.5k (128K, about 990 steps) on 2 H100; three seeds about 5k / 16k / 50k SBU. These are estimates to be replaced by the benchmark.
+- **Queued AppWorld jobs:** 29799931, 29802109, 29802111 are still pending and unaffected.
+
+### 11.9 Status update 2026-11-30 (details and sources: DESIGN_CHOICES.md 11.4 to 11.8)
+
+Supersedes the "queued / pending" statements in 11.8: the AppWorld jobs have since run, and the Llama benchmark has run.
+
+| Item | Status |
+|---|---|
+| AppWorld smoke (A100) | completed |
+| AppWorld full seed 0 and baseline (H100) | **both failed in the official-evaluation wrapper (our bug)** after adaptation (6.4 h) and the baseline test-normal run; fixed (one line), tested on the real outputs on CPU; resume commands prepared, adaptation is not repeated. Measured so far: **Qwen3-8B ReAct baseline test-normal TGC 19.6 / SGC 5.4** (168 tasks); seed playbook on dev 35.1 / 10.5 (57 tasks) |
+| GPT-OSS-120B Formula (full 500/300/200) | done: base test 64.5 (paper 71.5, **7 points lower, cause unknown**), ACE with ground truth test **88.0** (paper 88.5) |
+| GPT-OSS-120B FiNER (1000/500/441) | stopped by us at step 526 after a 17 h API error storm during the step-500 validation (36.3k HTTP 5xx errors, 90 s gateway limit); checkpoints 100 to 500 saved; base val 62.6; ACE val 71.1, 74.3, 77.5, 75.7, 77.6 (the last on 458 of 500 examples, errors silently dropped by upstream). Re-validation of step 500 and the base test were submitted (29868309, 29868312); best-playbook test follows |
+| Crash handler | did **not** fire under `scancel`; earlier claim withdrawn; `--save_steps` added |
+| Llama-3.3-70B, 2 H100, BF16, TP2 | measured: 128K does not start; max 103,392 tokens; decode 29 to 24 tok/s, prefill 6.6k to 4.3k tok/s; about 65 s per step (approximate); the 103k-prompt speed test and the concurrency test failed/not run. First configuration: 64K, 300 steps, 5 rounds, about 10 h and 3.8k SBU per seed (projection), not submitted |
+| Commit and backups | see DESIGN_CHOICES.md and the git log |

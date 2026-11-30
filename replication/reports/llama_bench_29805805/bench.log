@@ -1,0 +1,56 @@
+{"target_prompt_tokens": 1024, "prompt_tokens": 1028, "completion_tokens": 256, "ttft_s": 0.156, "total_s": 8.937, "decode_tok_s": 29.04, "prefill_tok_s": 6590}
+{"target_prompt_tokens": 4096, "prompt_tokens": 4092, "completion_tokens": 256, "ttft_s": 0.545, "total_s": 9.394, "decode_tok_s": 28.82, "prefill_tok_s": 7508}
+{"target_prompt_tokens": 8192, "prompt_tokens": 8224, "completion_tokens": 256, "ttft_s": 1.28, "total_s": 10.211, "decode_tok_s": 28.55, "prefill_tok_s": 6425}
+{"target_prompt_tokens": 16384, "prompt_tokens": 16385, "completion_tokens": 256, "ttft_s": 2.423, "total_s": 11.511, "decode_tok_s": 28.06, "prefill_tok_s": 6762}
+{"target_prompt_tokens": 32768, "prompt_tokens": 32718, "completion_tokens": 256, "ttft_s": 5.328, "total_s": 14.72, "decode_tok_s": 27.15, "prefill_tok_s": 6141}
+{"target_prompt_tokens": 65536, "prompt_tokens": 65510, "completion_tokens": 256, "ttft_s": 13.008, "total_s": 22.989, "decode_tok_s": 25.55, "prefill_tok_s": 5036}
+{"target_prompt_tokens": 98304, "prompt_tokens": 98177, "completion_tokens": 256, "ttft_s": 22.965, "total_s": 33.525, "decode_tok_s": 24.15, "prefill_tok_s": 4275}
+Traceback (most recent call last):
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/urllib3/response.py", line 903, in _error_catcher
+    yield
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1418, in read_chunked
+    self._update_chunk_length()
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1333, in _update_chunk_length
+    line = self._fp.fp.readline()  # type: ignore[union-attr]
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home5/scur0941/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/requests/models.py", line 820, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1250, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1397, in read_chunked
+    with self._error_catcher():
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home5/scur0941/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/urllib3/response.py", line 908, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=25805): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/gpfs/home5/scur0941/ir2-ACE/replication/llama_bench.py", line 117, in <module>
+    main()
+  File "/gpfs/home5/scur0941/ir2-ACE/replication/llama_bench.py", line 93, in main
+    row = {"target_prompt_tokens": n, **stream_request(a.url, a.model, make_prompt(a.url, a.model, texts, n, k + 1), a.out_tokens)}
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home5/scur0941/ir2-ACE/replication/llama_bench.py", line 55, in stream_request
+    for raw in r.iter_lines():
+               ^^^^^^^^^^^^^^
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/requests/models.py", line 869, in iter_lines
+    for chunk in self.iter_content(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/scur0941/ir2-ACE/.venv/lib/python3.12/site-packages/requests/models.py", line 826, in generate
+    raise ConnectionError(e)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', port=25805): Read timed out.

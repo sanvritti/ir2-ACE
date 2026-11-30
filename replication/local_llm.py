@@ -17,7 +17,7 @@ class LocalClient:
 
     def __init__(self, base_url, enable_thinking=False, seed=0):
         self._client = openai.OpenAI(base_url=base_url, api_key="local", timeout=900, max_retries=0)
-        self._extra_body = {"chat_template_kwargs": {"enable_thinking": enable_thinking}}
+        self._extra_body = {"chat_template_kwargs": {"enable_thinking": enable_thinking}} if enable_thinking is not None else {}
         self._seed = seed
         self.chat = types.SimpleNamespace(completions=self)
 

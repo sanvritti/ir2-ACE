@@ -29,6 +29,7 @@ one Snellius GPU and point the upstream Generator / Reflector / Curator at that 
 | 13 | Qwen3-32B, Llama-3.3-70B | to do | Needs HF access for Llama |
 | 14 | Transfer experiments, retrieval | to do | |
 | 15 | AppWorld, Qwen3-8B (ReAct baseline, ACE offline with and without GT, online) | **inspection only** | `ace-appworld` submodule pinned at `9f3e921`; code and configs read, nothing installed, no data, no jobs. Findings and open points: [SUMMARY.md](SUMMARY.md) section 11 |
+| 16 | AppWorld: install, pipeline, smoke test | **built and tested on a stub; smoke job submitted** | AppWorld installed in `.venv-appworld`, data downloaded, evaluator verified. Runner, configs, logging in `replication/appworld/`. Smoke job 29799741 (H100) was cancelled while pending and resubmitted as **29799931 on A100** (earlier estimated start; H100 queue about 17 h later). No real-model result yet. Every change vs upstream: [DESIGN_CHOICES.md](DESIGN_CHOICES.md) section 9 |
 
 ### Smoke test result (plumbing check, accuracies are meaningless at 6 examples)
 
@@ -172,6 +173,11 @@ TIKTOKEN_CACHE_DIR=~/.cache/ace-tiktoken .venv/bin/python -c "import tiktoken; t
 | `sbatch jobs/compare.job` | Pilot: 50 train / 50 val, test split untouched, about 40 minutes |
 | `sbatch --export=ALL,N_TRAIN=200,N_VAL=300,EVAL_STEPS=50,SEED=0,RUN_TEST=1,ENFORCE_BUDGET=1 --time=08:00:00 jobs/compare.job` | Full run for one seed (we submit seeds 0, 1, 2 as three jobs), evaluates on the test split once |
 | `sbatch --export=ALL,METHODS=rewrite,RUN_BASE=0,TAG=_e4fix jobs/compare.job` | Rerun a single condition into its own folder (`TAG`) |
+| `sbatch --time=12:00:00 --export=ALL,TASK=formula,RUN_TEST=1 jobs/api.job` | GPT-OSS-120B through the UvA API on a CPU node: full Formula (500/300/200), 1 epoch, base + ACE with ground truth. FiNER: `TASK=finer --time=48:00:00`. Add `RUN_NOGT=1` for ACE without ground truth. Key from `~/.config/ace/uva.env`; do not source it. Estimates and risks: DESIGN_CHOICES.md 11.2 |
+| `sbatch jobs/llama_bench.job` | Llama-3.3-70B benchmark on 2 H100 (vLLM memory profile, speed, 12-step FiNER ACE), max 1.5 h. Ran as 29805805 (results: DESIGN_CHOICES.md 11.6) |
+| `sbatch --export=ALL,TASK=finer,RUN_NAME=<run>,WHAT=base\|ace\|both jobs/api_eval.job` | Test evaluation of an existing GPT-OSS run on a CPU node (empty playbook and/or best-on-val checkpoint from `best_checkpoint.py`). `WHAT=valstep,STEP=500,WORKERS=8` re-validates one checkpoint on the whole val split |
+| `sbatch --time=08:00:00 --export=ALL,SEED=0 appworld/jobs/full_seed.job` and `sbatch --time=04:00:00 appworld/jobs/baseline.job` | Resume the AppWorld runs after the evaluation-wrapper fix; finished stages are skipped, adaptation is not repeated |
+| Llama FiNER 64K | full command in DESIGN_CHOICES.md 11.7 (`compare.job` with `SERVE_ARGS`, `RUN_ARGS`, `TRAIN_ARGS` set as environment variables) |
 | `sbatch jobs/serve.job` | Hosts Qwen3-8B for 1 hour so you can test it by hand with curl |
 
 `RUN_TEST=1` evaluates E1 and each condition's best-on-val playbook on the test split exactly once.
@@ -239,3 +245,30 @@ Use the test column for the fair comparison.
 | `reports/` | Small outputs kept in home (summaries, playbooks, tables) |
 
 Big outputs (per-call LLM logs) go to `/scratch-shared/$USER/ace/results/`, which is deleted after 14 days.
+
+## AppWorld (added 2026-11-28)
+
+How to run (all inside `.venv-appworld`, from the repository root; the model server must be up, see `appworld/jobs/smoke.job`):
+
+    python -m replication.appworld.run_appworld --config react_baseline --name <exp> --dataset dev --stride 19
+    python -m replication.appworld.run_appworld --config ace_adapt_gt   --name <exp>            # train split, ground-truth feedback
+    python -m replication.appworld.run_appworld --config ace_adapt_nogt --name <exp>
+    python -m replication.appworld.run_appworld --config ace_eval --name <exp> --dataset test_normal --playbook <frozen playbook> --num-processes 8
+    python -m replication.appworld.report <outputs>/<exp>/run                                    # summary from the event log
+    sbatch appworld/jobs/smoke.job                                                              # from replication/
+
+| File (`replication/appworld/`) | Purpose |
+|---|---|
+| `runtime.py` | Import workaround, context guard, per-call event logging |
+| `agents.py` | Logged subclasses of the upstream agents (snapshots, rejected updates, attempt archive) |
+| `run_appworld.py` | Runner replacing the broken upstream `appworld run` |
+| `configs/*.jsonnet` | `react_baseline`, `ace_adapt_gt`, `ace_adapt_nogt`, `ace_eval` (Qwen3-8B, temperature 0, thinking off, cache off) |
+| `report.py` | TGC/SGC from events, token and context usage, failure taxonomy |
+| `stub_server.py` | Scripted fake model, only for testing the plumbing on a CPU node |
+| `jobs/smoke.job` | H100 smoke test: 3 train and 3 dev tasks across baseline, GT adaptation, no-GT adaptation, frozen-playbook evaluation |
+
+Status: environment installed and verified (ground-truth solutions pass, wrong answers fail); pipeline tested end to end on a stub
+including rejected curator updates, parallel evaluation and the new trim logging; clock bug fixed (AppWorld freezes `time.time()`).
+Pending: the real-model smoke test (job 29799931, A100; the first submission 29799741 on H100 was cancelled while pending to start sooner). Splits: train 90 tasks / 30 scenarios, dev 57 / 19, test_normal 168 / 56,
+test_challenge 417 / 139. Paper reference (DeepSeek-V3.1): ReAct 63.7 TGC on test-normal, ReAct+ACE with GT 76.2.
+Open decision: adaptation epochs (paper text says up to 5, shipped configs use 1), see [DESIGN_CHOICES.md](DESIGN_CHOICES.md) 9.5 X2.

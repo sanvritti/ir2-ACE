@@ -1,0 +1,81 @@
+{
+  "args": {
+    "cmd": "train",
+    "task": "finer",
+    "model": "llama-3.3-70b",
+    "out": "/scratch-shared/scur0941/ace/results/llama_bench_29805805/mini_ace",
+    "seed": 0,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "no_thinking_flag": true,
+    "provider": "local",
+    "reasoning_effort": null,
+    "max_tokens_param": "max_tokens",
+    "method": "ace",
+    "n_train": 12,
+    "n_val": 30,
+    "eval_steps": 6,
+    "max_num_rounds": 3,
+    "num_epochs": 1,
+    "no_ground_truth": false,
+    "file_order": false,
+    "playbook_token_budget": 80000,
+    "init_playbook": null,
+    "enforce_budget": false,
+    "curator_max_tokens": 16384
+  },
+  "val_curve": [
+    {
+      "step": 6,
+      "val_acc": 0.7,
+      "playbook_tokens": 885,
+      "no_answer": 0
+    },
+    {
+      "step": 12,
+      "val_acc": 0.65,
+      "playbook_tokens": 1620,
+      "no_answer": 2
+    }
+  ],
+  "best_val_acc": 0.7,
+  "best_step": 6,
+  "train_pre_acc": 0.25,
+  "train_post_acc": 0.4166666666666667,
+  "best_playbook": {
+    "tokens": 885,
+    "bullets": 17
+  },
+  "final_playbook": {
+    "tokens": 1620,
+    "bullets": 31
+  },
+  "curator_failures": 0,
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 60,
+      "prompt_tokens": 202336,
+      "completion_tokens": 25817,
+      "failed_calls": 0
+    },
+    "adapt/curator": {
+      "calls": 12,
+      "prompt_tokens": 23276,
+      "completion_tokens": 3845,
+      "failed_calls": 0
+    },
+    "adapt/generator": {
+      "calls": 39,
+      "prompt_tokens": 121914,
+      "completion_tokens": 12209,
+      "failed_calls": 0
+    },
+    "adapt/reflector": {
+      "calls": 18,
+      "prompt_tokens": 51352,
+      "completion_tokens": 7135,
+      "failed_calls": 0
+    }
+  }
+}

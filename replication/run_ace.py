@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import random
+import signal
 import sys
 from pathlib import Path
 
@@ -28,12 +29,22 @@ from replication.summarize import llm_usage, playbook_summary, train_summary  # 
 SPLIT_KEYS = {"train": "train_data", "val": "val_data", "test": "test_data"}
 
 
-def load_split(task, split, n, seed):
-    """Seeded random subset of a split (n=None: whole split, shuffled)."""
+def load_split(task, split, n, seed, shuffle=True):
+    """Seeded random subset of a split (n=None: whole split, shuffled). shuffle=False keeps the file order, as upstream."""
     config = json.loads((REPO / "eval/finance/data/sample_config.json").read_text())
     raw = load_data(str(REPO / config[task][SPLIT_KEYS[split]]))
-    random.Random(seed).shuffle(raw)
+    if shuffle:
+        random.Random(seed).shuffle(raw)
     return DataProcessor(task).process_task_data(raw[:n] if n else raw)
+
+
+def install_client(args):
+    """Local vLLM server (default, as in all Qwen runs) or the UvA API (GPT-OSS-120B)."""
+    if args.provider == "uva":
+        from replication import api_llm
+        return api_llm.install(reasoning_effort=args.reasoning_effort, max_tokens_param=args.max_tokens_param,
+                               seed=args.seed, usage_file=os.path.join(args.out, "api_usage.jsonl"))
+    return local_llm.install(enable_thinking=None if args.no_thinking_flag else args.thinking, seed=args.seed)
 
 
 def build_ace(args, client, playbook_path=None):
@@ -48,27 +59,36 @@ def build_ace(args, client, playbook_path=None):
 
 
 def cmd_train(args):
-    client = local_llm.install(enable_thinking=args.thinking, seed=args.seed)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # Slurm time limit: let the except below save the playbooks
+    client = install_client(args)
     if args.n_train % args.eval_steps:
         print(f"WARNING: n_train={args.n_train} is not a multiple of eval_steps={args.eval_steps}; "
               "the last playbook is never validated")
     system = build_ace(args, client, args.init_playbook)
     config = {
-        "num_epochs": 1, "max_num_rounds": args.max_num_rounds, "curator_frequency": 1,
-        "eval_steps": args.eval_steps, "save_steps": args.eval_steps,
+        "num_epochs": args.num_epochs, "max_num_rounds": args.max_num_rounds, "curator_frequency": 1,
+        "eval_steps": args.eval_steps, "save_steps": args.save_steps or args.eval_steps,
         "playbook_token_budget": args.playbook_token_budget, "task_name": args.task,
-        "json_mode": False, "no_ground_truth": False, "save_dir": args.out,
+        "json_mode": False, "no_ground_truth": args.no_ground_truth, "save_dir": args.out,
         "test_workers": args.workers, "use_bulletpoint_analyzer": False, "api_provider": "local",
     }
-    system.run(mode="offline", train_samples=load_split(args.task, "train", args.n_train, args.seed),
-               val_samples=load_split(args.task, "val", args.n_val, args.seed), test_samples=[],
-               data_processor=DataProcessor(args.task), config=config)
+    try:
+        system.run(mode="offline", train_samples=load_split(args.task, "train", args.n_train, args.seed, not args.file_order),
+                   val_samples=load_split(args.task, "val", args.n_val, args.seed), test_samples=[],
+                   data_processor=DataProcessor(args.task), config=config)
+    except BaseException:
+        # Upstream writes best/final playbooks only after the last step. Keep them if a long run dies (e.g. an API
+        # context error); intermediate_playbooks/ and train_results.json are already written at every eval step.
+        os.makedirs(args.out, exist_ok=True)
+        Path(args.out, "partial_best_playbook.txt").write_text(system.best_playbook)
+        Path(args.out, "partial_final_playbook.txt").write_text(system.playbook)
+        raise
     summary = train_summary(args.out, vars(args))
     print(json.dumps({k: v for k, v in summary.items() if k not in ("args", "llm_usage")}, indent=2))
 
 
 def cmd_eval(args):
-    client = local_llm.install(enable_thinking=args.thinking, seed=args.seed)
+    client = install_client(args)
     samples = load_split(args.task, args.split, args.n, args.seed)
     system = build_ace(args, client, args.playbook)
     log_dir = os.path.join(args.out, "detailed_llm_logs")
@@ -94,6 +114,13 @@ def parse_args():
     common.add_argument("--max_tokens", type=int, default=4096)
     common.add_argument("--workers", type=int, default=16, help="parallel requests during evaluation")
     common.add_argument("--thinking", action="store_true", help="enable Qwen3 thinking mode (default off)")
+    common.add_argument("--no_thinking_flag", action="store_true",
+                        help="local only: do not send chat_template_kwargs (models without a thinking switch, e.g. Llama)")
+    common.add_argument("--provider", choices=["local", "uva"], default="local",
+                        help="local = vLLM server (default); uva = UvA API, credentials from ~/.config/ace/uva.env")
+    common.add_argument("--reasoning_effort", default=None, help="uva only: low|medium|high, sent as reasoning_effort")
+    common.add_argument("--max_tokens_param", default="max_tokens", choices=["max_tokens", "max_completion_tokens"],
+                        help="uva only: name of the output-limit parameter the server accepts")
 
     t = sub.add_parser("train", parents=[common])
     t.add_argument("--method", choices=["ace", "append", "rewrite"], default="ace")
@@ -101,6 +128,14 @@ def parse_args():
     t.add_argument("--n_val", type=int, required=True)
     t.add_argument("--eval_steps", type=int, default=10)
     t.add_argument("--max_num_rounds", type=int, default=3)
+    t.add_argument("--num_epochs", type=int, default=1, help="upstream default 1; the paper says up to 5")
+    t.add_argument("--no_ground_truth", action="store_true",
+                   help="the Reflector does not see the ground-truth answer (upstream option; default off = with ground truth)")
+    t.add_argument("--save_steps", type=int, default=None,
+                   help="write the playbook every N steps (default: same as --eval_steps, as before). A smaller value costs no API "
+                        "calls and limits what a killed run loses; the exit handler did not fire under scancel (see DESIGN_CHOICES.md 11.5)")
+    t.add_argument("--file_order", action="store_true",
+                   help="train split in file order, no seeded shuffle (upstream behaviour; needed for the full-dataset runs)")
     t.add_argument("--playbook_token_budget", type=int, default=8000)
     t.add_argument("--init_playbook", default=None)
     t.add_argument("--enforce_budget", action="store_true",

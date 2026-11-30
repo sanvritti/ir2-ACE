@@ -1,0 +1,48 @@
+#!/bin/bash
+#SBATCH --job-name=aw-full
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=48:00:00
+#SBATCH --signal=B:TERM@900
+#SBATCH --output=logs/%x_%j.out
+
+# One seed of AppWorld condition 2: ReAct + ACE offline adaptation WITH ground-truth feedback, Qwen3-8B, H100.
+#   canary -> adaptation (train split, 1 epoch, original task order for seed 0) -> dev evaluation of 4 checkpoints
+#   -> freeze the best-on-dev playbook -> test_normal and test_challenge evaluation.
+# Usage (from replication/):  sbatch --export=ALL,SEED=0 appworld/jobs/full_seed.job
+# After a timeout: resubmit the same command; finished steps are skipped and adaptation/evaluation resume.
+# Slurm sends TERM 15 minutes before the limit so results are saved first.
+
+SEED=${SEED:-0}
+source $HOME/ir2-ACE/replication/appworld/jobs/common.sh
+setup_run full_s$SEED
+KEEP_NAME=full_s$SEED
+GT=aw_gt_s$SEED
+TRAIN_RUN=$OUT/$GT/run
+
+[ -n "$REHEARSAL" ] || serve_vllm $ACE_SCRATCH/models/qwen3-8b qwen3-8b $ACE_SCRATCH/logs/vllm_aw_${LABEL}_$SLURM_JOB_ID.log   # REHEARSAL: stub server instead
+trap cleanup EXIT TERM
+
+step canary canary_check || { echo "canary failed: aborting before the long run"; exit 1; }
+
+step adapt $RUN --config ace_adapt_gt --name $GT --seed $SEED --resume || exit 1
+
+# dev-set checkpoint selection: initial seed playbook, after 30 and 60 tasks, and the final playbook (after 90)
+declare -A CKPT=( [seed]=$SEED_PLAYBOOK [p30]=$TRAIN_RUN/playbook30.txt [p60]=$TRAIN_RUN/playbook60.txt [p90]=$TRAIN_RUN/playbook.txt )
+for c in seed p30 p60 p90; do
+    [ -f ${CKPT[$c]} ] || { echo "[skip]  dev_$c (no checkpoint file ${CKPT[$c]})" | tee -a $ROOT/timeline.txt; continue; }
+    step dev_$c $RUN --config ace_eval --name ${GT}_dev_$c --dataset dev --playbook ${CKPT[$c]} \
+        --num-processes $NPROC --seed $SEED --resume || exit 1
+    step dev_${c}_official official ${GT}_dev_$c dev || exit 1
+done
+step select $PYAW -m replication.appworld.select_playbook --root $ROOT --prefix ${GT}_dev \
+    --checkpoints seed=${CKPT[seed]} p30=${CKPT[p30]} p60=${CKPT[p60]} p90=${CKPT[p90]} --out $ROOT/selected_playbook.txt || exit 1
+
+# the frozen playbook is evaluated once on each test split
+for d in test_normal test_challenge; do
+    step test_$d $RUN --config ace_eval --name ${GT}_$d --dataset $d --playbook $ROOT/selected_playbook.txt \
+        --num-processes $NPROC --seed $SEED --resume || exit 1
+    step test_${d}_official official ${GT}_$d $d || exit 1
+done
+echo "=== seed $SEED finished"

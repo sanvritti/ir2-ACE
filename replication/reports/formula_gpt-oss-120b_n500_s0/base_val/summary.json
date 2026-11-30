@@ -1,0 +1,40 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "formula",
+    "model": "gpt-oss-120b",
+    "out": "/scratch-shared/scur0941/ace/results/formula_gpt-oss-120b_n500_s0/base_val",
+    "seed": 0,
+    "max_tokens": 8192,
+    "workers": 16,
+    "thinking": false,
+    "no_thinking_flag": false,
+    "provider": "uva",
+    "reasoning_effort": "medium",
+    "max_tokens_param": "max_tokens",
+    "split": "val",
+    "n": 300,
+    "playbook": "none",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.6533333333333333,
+    "correct": 196,
+    "total": 300,
+    "no_answer": 0,
+    "requested": 300,
+    "format_failure_rate": 0.0
+  },
+  "playbook": {
+    "tokens": 61,
+    "bullets": 0
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 300,
+      "prompt_tokens": 148020,
+      "completion_tokens": 156611,
+      "failed_calls": 0
+    }
+  }
+}

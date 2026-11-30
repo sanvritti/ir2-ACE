@@ -1,0 +1,56 @@
+#!/bin/bash
+#SBATCH --job-name=ace-api-eval
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=4
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/%x_%j.out
+
+# Test-split evaluation of an existing GPT-OSS-120B run (UvA API, CPU node): the empty playbook and/or the best-on-val playbook.
+# Used when the training job (api.job) stopped before its own test stage, e.g. at the Slurm time limit. Nothing is retrained.
+# The best checkpoint is taken from the files upstream wrote at every eval step (replication/best_checkpoint.py).
+# Key: read from ~/.config/ace/uva.env by the Python code; do not `source` it before sbatch.
+#
+# Usage (from replication/):
+#   sbatch --export=ALL,TASK=finer,RUN_NAME=finer_gpt-oss-120b_n1000_s0,WHAT=base jobs/api_eval.job    # empty playbook only
+#   sbatch --export=ALL,TASK=finer,RUN_NAME=finer_gpt-oss-120b_n1000_s0,WHAT=ace  jobs/api_eval.job    # best-on-val playbook only
+#   sbatch --export=ALL,TASK=finer,RUN_NAME=...,WHAT=valstep,STEP=500,WORKERS=8 jobs/api_eval.job     # re-validate one checkpoint on the full val split
+# WHAT=both runs both. Same API settings as api.job (medium reasoning, 8192 output tokens, 16 workers).
+
+TASK=${TASK:?TASK=formula|finer}
+RUN_NAME=${RUN_NAME:?RUN_NAME=name of the folder in the results directory}
+WHAT=${WHAT:-both}
+MAX_TOKENS=${MAX_TOKENS:-8192}
+REASONING=${REASONING:-medium}
+WORKERS=${WORKERS:-16}
+SEED=${SEED:-0}
+
+source $HOME/ir2-ACE/replication/jobs/env.sh
+cd $REPO
+RUN=$ACE_SCRATCH/results/$RUN_NAME
+[ -d $RUN ] || { echo "no such run: $RUN"; exit 1; }
+COMMON="--provider uva --task $TASK --model gpt-oss-120b --seed $SEED --max_tokens $MAX_TOKENS --workers $WORKERS --reasoning_effort $REASONING"
+
+PIDS=()
+if [ "$WHAT" = valstep ]; then
+    # re-validate one saved checkpoint on the whole val split (STEP=100,200,...); output: $RUN/val_step$STEP
+    STEP=${STEP:?STEP=checkpoint step}
+    PBF=$(ls $RUN/ace/ace_run_*/intermediate_playbooks/epoch_1_step_${STEP}_playbook.txt | head -1)
+    $PY -m replication.run_ace eval --split val --n ${N_VAL:-500} --playbook $PBF --out $RUN/val_step$STEP $COMMON \
+        > $RUN/val_step$STEP.log 2>&1
+    echo "val_step$STEP done"; exit 0
+fi
+if [ "$WHAT" = base ] || [ "$WHAT" = both ]; then
+    [ -f $RUN/base_test/summary.json ] && echo "base_test already exists, skipping" || {
+        $PY -m replication.run_ace eval --split test --playbook none --out $RUN/base_test $COMMON > $RUN/base_test.log 2>&1 & PIDS+=($!); }
+fi
+if [ "$WHAT" = ace ] || [ "$WHAT" = both ]; then
+    [ -f $RUN/ace_test/summary.json ] && echo "ace_test already exists, skipping" || {
+        PB=$RUN/ace/best_playbook.txt
+        [ -f $PB ] || { PB=$RUN/best_playbook_from_checkpoints.txt; $PY -m replication.best_checkpoint $RUN/ace --copy_to $PB | tee $RUN/best_checkpoint.json || exit 1; }
+        $PY -m replication.run_ace eval --split test --playbook $PB --out $RUN/ace_test $COMMON > $RUN/ace_test.log 2>&1 & PIDS+=($!); }
+fi
+wait "${PIDS[@]}"
+
+keep_results $RUN $RUN_NAME
+cp -f $RUN/best_checkpoint.json $REPO/replication/reports/$RUN_NAME/ 2>/dev/null
+$PY -m replication.summarize $REPO/replication/reports/$RUN_NAME | tee $REPO/replication/reports/$RUN_NAME/table.md

@@ -1,0 +1,220 @@
+{
+  "best_accuracy": 0.9166666666666666,
+  "results": [
+    {
+      "epoch": 1,
+      "step": 100,
+      "train_result": {
+        "pre_train_accuracy": 0.77,
+        "post_train_accuracy": 0.86
+      },
+      "val_result": {
+        "accuracy": 0.88,
+        "correct": 264,
+        "total": 300,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 12520,
+      "playbook_length": 52826,
+      "playbook_stats": {
+        "total_bullets": 164,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 161,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 2,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "FORMULAS & CALCULATIONS": {
+            "count": 106,
+            "helpful": 7,
+            "harmful": 1
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 56,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "epoch": 1,
+      "step": 200,
+      "train_result": {
+        "pre_train_accuracy": 0.82,
+        "post_train_accuracy": 0.875
+      },
+      "val_result": {
+        "accuracy": 0.8933333333333333,
+        "correct": 268,
+        "total": 300,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 25776,
+      "playbook_length": 108688,
+      "playbook_stats": {
+        "total_bullets": 330,
+        "high_performing": 1,
+        "problematic": 1,
+        "unused": 322,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 86,
+            "helpful": 2,
+            "harmful": 0
+          },
+          "FORMULAS & CALCULATIONS": {
+            "count": 170,
+            "helpful": 15,
+            "harmful": 1
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 71,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "OTHERS": {
+            "count": 3,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "epoch": 1,
+      "step": 300,
+      "train_result": {
+        "pre_train_accuracy": 0.8333333333333334,
+        "post_train_accuracy": 0.8633333333333333
+      },
+      "val_result": {
+        "accuracy": 0.9166666666666666,
+        "correct": 275,
+        "total": 300,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 39831,
+      "playbook_length": 166173,
+      "playbook_stats": {
+        "total_bullets": 501,
+        "high_performing": 1,
+        "problematic": 3,
+        "unused": 493,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 218,
+            "helpful": 2,
+            "harmful": 1
+          },
+          "FORMULAS & CALCULATIONS": {
+            "count": 207,
+            "helpful": 15,
+            "harmful": 2
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 71,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "OTHERS": {
+            "count": 5,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "epoch": 1,
+      "step": 400,
+      "train_result": {
+        "pre_train_accuracy": 0.8475,
+        "post_train_accuracy": 0.865
+      },
+      "val_result": {
+        "accuracy": 0.8966666666666666,
+        "correct": 269,
+        "total": 300,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 53857,
+      "playbook_length": 223122,
+      "playbook_stats": {
+        "total_bullets": 664,
+        "high_performing": 1,
+        "problematic": 4,
+        "unused": 654,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 344,
+            "helpful": 4,
+            "harmful": 2
+          },
+          "FORMULAS & CALCULATIONS": {
+            "count": 239,
+            "helpful": 18,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 76,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "OTHERS": {
+            "count": 5,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "epoch": 1,
+      "step": 500,
+      "train_result": {
+        "pre_train_accuracy": 0.856,
+        "post_train_accuracy": 0.866
+      },
+      "val_result": {
+        "accuracy": 0.8866666666666667,
+        "correct": 266,
+        "total": 300,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 65387,
+      "playbook_length": 271669,
+      "playbook_stats": {
+        "total_bullets": 799,
+        "high_performing": 1,
+        "problematic": 3,
+        "unused": 788,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 444,
+            "helpful": 5,
+            "harmful": 2
+          },
+          "FORMULAS & CALCULATIONS": {
+            "count": 272,
+            "helpful": 21,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 76,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "OTHERS": {
+            "count": 7,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    }
+  ]
+}

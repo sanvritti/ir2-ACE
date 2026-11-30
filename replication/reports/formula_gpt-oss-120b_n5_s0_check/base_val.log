@@ -1,0 +1,30 @@
+Loaded 300 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/formula_val_subset_300.jsonl
+
+========================================
+EVALUATING TEST SET - 5 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...
+[GENERATOR] Starting call test_eval_3...
+[GENERATOR] Starting call test_eval_4...
+[GENERATOR] Call test_eval_2 completed in 6.52s
+[LOG] generator call logged to generator_test_eval_2_20261129_015823_733.json
+[GENERATOR] Call test_eval_0 completed in 6.61s
+[LOG] generator call logged to generator_test_eval_0_20261129_015823_825.json
+[GENERATOR] Call test_eval_3 completed in 9.28s
+[LOG] generator call logged to generator_test_eval_3_20261129_015826_500.json
+[GENERATOR] Call test_eval_1 completed in 9.40s
+[LOG] generator call logged to generator_test_eval_1_20261129_015826_615.json
+[GENERATOR] Call test_eval_4 completed in 14.77s
+[LOG] generator call logged to generator_test_eval_4_20261129_015831_992.json
+
+📊 Final Accuracy: 0.800 (4/5)
+{
+  "accuracy": 0.8,
+  "correct": 4,
+  "total": 5,
+  "no_answer": 0,
+  "requested": 5,
+  "format_failure_rate": 0.0
+}

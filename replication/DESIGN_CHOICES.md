@@ -110,3 +110,314 @@ Details of what the authors did: [SUMMARY.md](SUMMARY.md) section 11.
 | 46 | Number of tasks and epochs | train split, 1 epoch (no-GT config sets `num_epochs` 1; with-GT config leaves the default 1); with-GT retries up to 5 per task | keep, unless the smoke test shows it is infeasible; any reduction to be justified with measured cost | planned |
 | 47 | Seeds | config `seed` is not forwarded to the API; AppWorld `random_seed` 123 | define what a seed changes before running three | open |
 | 48 | Hard-coded credential string in upstream `lite_llm_generator.py` | present | never used or copied | S |
+
+## 9. AppWorld: every change relative to the authors' code (added 2026-11-28)
+
+Principle: reproduce the authors' pipeline; change only what is needed for compatibility, the local model, logging, or to
+stop runs from crashing. **No upstream file is edited** (`ace-appworld` stays at `9f3e921`, clean). All our code lives in
+`replication/appworld/`. Reproduction fixes are kept strictly separate from future research extensions, which are not started.
+This section supersedes the planned rows 39-47 above where they differ (for example 45: the baseline is now decided).
+
+"Result impact": **none** = cannot change what the agent sees or does; **possible** = may change task outcomes, measured in the smoke test.
+
+### 9.1 Compatibility (environment and import)
+
+| # | File / function | Original | Our change | Why | Result impact |
+|---|---|---|---|---|---|
+| C1 | `.venv-appworld` (own venv); pins | No lock file; floating dependencies | pydantic 2.10.6, litellm 1.74.9, openai 1.97.1, click 8.1.8, joblib (undeclared upstream) | Newest versions fail: pydantic 2.14 breaks `appworld` import, litellm 1.111 needs newer pydantic, click >= 8.2 breaks the CLI | none |
+| C2 | `appworld install --repo`, `git-lfs` binary in `~/.local/bin` | Assumes `git lfs install` works | User-level git-lfs, `git lfs install --local` in the submodule | The bundles were LFS pointer files; no root | none |
+| C3 | `APPWORLD_ROOT` | Repo directory holds `data/` and `experiments/outputs/` | Root on scratch, `data` symlink to `~/appworld_root/data` (74 MB, home) | Keep the submodule clean; outputs are big | none |
+| C4 | `runtime.install_package_stub` | `experiments/code/ace/__init__.py` imports `full_code_reflexion` and `base_full_code_reflexion`, which do not exist at this commit, so `appworld run` fails with ModuleNotFoundError (confirmed) | Register `appworld_experiments.code.ace` as a bare package before importing its submodules | The documented command does not work | none |
+| C5 | `run_appworld.py` | `appworld run` (cli.py) loads the jsonnet, calls `run_experiment` | Same steps re-implemented: jsonnet load, `load_task_ids`, epochs, `from_dict`, `solve_tasks`, same `num_processes`/`process_index` chunking via upstream `chunk_and_return` | The CLI cannot be used (C4) and we register logged agents | none |
+
+### 9.2 Model integration (configs in `replication/appworld/configs/`)
+
+| # | File / setting | Original | Our change | Why | Result impact |
+|---|---|---|---|---|---|
+| M1 | `provider` | `sambanova` (client reads SambaNova key) | `openai` provider with `OPENAI_BASE_URL` = local vLLM, dummy key `local` | Reuse our Qwen3-8B server; no API key | model change (intended) |
+| M2 | model | DeepSeek-V3.1, temperature 0 | Qwen3-8B (same revision), temperature 0 | The assignment | model change (intended) |
+| M3 | thinking | DeepSeek-V3.1 non-thinking mode (paper) | `extra_body.chat_template_kwargs.enable_thinking=false` (verified to reach the request body) | Same as Formula/FiNER | none beyond M2 |
+| M4 | `seed` | 100 in the config, but upstream never forwards it | Run seed, forwarded in `extra_body` | Consistency with our other runs | none at temperature 0 |
+| M5 | `max_tokens` | Not set (upstream's lookup uses the literal key `"name"`, so it is always None); provider default applies | **4096 for Generator, Reflector and Curator** | A local model without a cap can run to the end of the window on one runaway answer, costing minutes of GPU time; 4096 matches our other experiments | **possible**: a longer answer is cut off. Every cut-off is logged (`output_cut_off`, `cut_off_by`) and counted in the report |
+| M6 | `use_cache` | true (joblib cache on disk) | false | A cache returns old answers (hides real compute and runtime, makes seeds identical) | none on content at temperature 0 |
+| M7 | `max_retries`, `retry_after_n_seconds` | 50, 10 | 3, 5 | A context overflow was retried 50 times before crashing; overflow is now prevented (G1) | only affects transient errors |
+| M8 | `logger_config` | verbose and colour on | both off | Slurm log size | none |
+| M9 | `trained_playbook_file_path` | `experiments/playbooks/...` inside the repo | `<run dir>/playbook.txt` (snapshots every 30 tasks land next to it, as upstream does) | Do not write into upstream | none |
+| M10 | `stop`, `max_steps` 40, `max_cost_*`, `ignore_multiple_calls`, `random_seed` 123, `use_gt_code`, prompts, initial playbook | as given | unchanged | Fidelity | none |
+
+### 9.3 Context window and failures (`replication/appworld/runtime.py`)
+
+| # | Function | Original | Our change | Why | Result impact |
+|---|---|---|---|---|---|
+| G1 | `fit_messages`, wrapper of `LiteLLMGenerator.generate` | No token-aware check (its context test is dead code, see M5). History is trimmed only by characters, inside the agent: `max_output_length` is 400,000 characters for the ACE agents (effectively never) and 50,000 (history) / 100,000 (prompt) for `base_react` | Upstream's own trimming is left running. On top of it, when the estimated prompt exceeds window minus 384 tokens we (1) replace old observations by `Output: [NOT SHOWN FOR BREVITY]` oldest first, never the demo prefix or the last 5 messages, as upstream's trimmer does; (2) drop the oldest assistant/user pairs; (3) cut the middle of the longest message (this is what happens to the single-message Reflector and Curator prompts). Token counts use Qwen's tokenizer plus 6 per message | Our window is 32,768 tokens; the authors used a larger model window (not verified) so their history was effectively never trimmed. Without this the run would crash | **possible**, and the most important deviation. Every trim is written as a `context_trim` event (observations elided and tokens removed, turns dropped, middle tokens removed, tokens before/after). Nothing is lost: the full conversation is in `logs/environment_io.md` of the attempt archive and in `lm_calls.jsonl` we store the trimmed prompt actually sent |
+| G2 | same wrapper | Output budget = whatever the server allows | `max_tokens = min(4096, window - prompt - 128)`; logged as `output_capped_by_context` and, if the answer is cut off, `cut_off_by` = `context_room` or `max_tokens` | Prevent a 400 error when the prompt is close to the window | possible, logged |
+| G3 | same wrapper | An over-long prompt gets a 400 error, retried 50 times, then the run crashes | If fewer than 256 tokens remain, the call is not made, an empty answer is returned and `outcome=context_overflow` is logged | Do not lose a whole run to one task | possible (that step is lost), logged and counted as an infrastructure failure |
+| G4 | same wrapper | After the retries the run raises and crashes | The failure is logged (`outcome=failed`), an empty answer is returned, and the run aborts only after 20 consecutive failures | Same | possible, logged. An unreachable server cannot go unnoticed (abort) |
+| G5 | `runtime.now` | n/a (upstream does not time calls) | Our timestamps use `freezegun.api.real_time()` | AppWorld freezes `time.time()` and `time.monotonic()` inside each task, so every timestamp and latency we first recorded was wrong. Found by testing; fixed before any real run | none (logging only) |
+
+### 9.4 Logging and bookkeeping (`replication/appworld/agents.py`, `report.py`); behaviour-neutral by construction
+
+| # | What | Original | Our change | Result impact |
+|---|---|---|---|---|
+| L1 | Agents registered as `base_react_logged`, `ace_evaluation_react_logged`, `ace_adaptation_react_logged` | the upstream classes | Subclasses whose overrides call the upstream method and only record | none (tested on a stub: same calls, same playbook updates) |
+| L2 | Per-attempt archive | AppWorld overwrites a task's output folder on each retry, so only the last attempt survives | Copy `logs/` (code, printed outputs, API requests, LM calls) after every attempt to `attempts/<task>/a<N>` | none |
+| L3 | Curator spy | upstream skips invalid curator output silently (prints only) | Wrap the curator's `generate` and `apply_curator_operations` with pass-throughs; log raw response, proposed operations, dropped operations (disallowed section) and a rejection reason | none |
+| L4 | Playbook snapshots | one file overwritten after each curator call, extra snapshot every 30 tasks | Additionally `playbooks/vNNNN.txt` after every change, with added bullet ids, section, text and source (task, attempt) | none |
+| L5 | Reflector output | printed only | Stored with the parsed `bullet_tags`. Note: the AppWorld pipeline never applies these tags (no helpful/harmful counters), so counts stay at their initial values | none |
+| L6 | One extra `evaluate_task` call at the end of each task for the eval and baseline agents | evaluation is done later by `appworld evaluate` | Same function, same data; costs about a second per task and gives a per-task result in the event log | none |
+| L7 | Failure classes in `report.py` | n/a | success / infrastructure / out_of_steps / wrong_result, plus format (no code block, cut-off) counted separately | none |
+
+### 9.5 Experiment definition choices (reproduction-related)
+
+| # | Item | Original (repo and paper) | Our choice | Status |
+|---|---|---|---|---|
+| X1 | Baseline "ReAct without playbook" | Paper: "the official ReAct implementation released by the benchmark authors". The repo has `base_react` + `react.txt` (standard AppWorld ReAct, no playbook slot) but no config using them | New config `react_baseline` using exactly those, same 40 steps and model | Decided. Matches the paper's description; `react.txt` being the authors' exact baseline prompt is not verifiable from the repo |
+| X2 | Adaptation epochs | **Paper: maximum 5 epochs** and 5 reflector refinement rounds. **Shipped configs: 1 epoch** (`num_epochs` 1 in the no-GT config, default 1 in the with-GT config), 5 attempts per task (`num_retries` 5) | Start with 1 (the shipped config); `--epochs` allows 5 | **Open**: the two sources disagree; 5 epochs would cost about 5x. Decision needed |
+| X3 | Training order | File order of `datasets/train.txt`, no shuffle, batch size 1 | Seed 0 = file order. Seeds above 0 = seeded shuffle of the train order (our addition, since temperature 0 gives no other variation) | Seed 1 and 2 are not part of the original |
+| X4 | Validation use | Paper: "all datasets follow the original train/validation/test splits"; the shipped AppWorld configs use no dev split and no checkpoint selection | Planned: evaluate checkpoints (initial seed playbook, after 30, 60 and 90 tasks) on dev, freeze the best before testing, as the task description asks | Deviation, not built yet |
+| X5 | Parallel evaluation | `--num-processes N` runs N subprocesses, each takes a contiguous chunk via `chunk_and_return` | Identical function and chunking (checked: 10 items over 3 processes gives [0..2], [3..5], [6..9]); one event file per process | Same |
+| X6 | Online adaptation | Paper: evaluated sequentially on a shuffled test split, same shuffle for all methods | Not built (conditions 1 and 2 first) | Not started |
+| X7 | Initial playbook | `appworld_initial_playbook.txt` (8 hand-written bullets, 385 Qwen tokens) | Same | Same |
+| X8 | Reference numbers (paper, DeepSeek-V3.1, not our model) | ReAct 63.7/42.9 (test-normal TGC/SGC), 41.5/21.6 (test-challenge); ReAct+ACE with GT 76.2/64.3, 57.3/39.6; without GT 75.0/64.3, 54.4/35.2; online 69.6/53.6, 66.0/48.9 | For orientation only. Our absolute numbers with an 8B model are expected to be far lower | Reference |
+| X9 | GPU for the smoke test | n/a | The task asks for H100 to avoid mixing hardware across seeds. The smoke test runs on an **A100** (job 29799931) because the H100 queue was about 17 h longer. Smoke results are pipeline checks only and are not pooled with any result; timings are scaled for the estimate. All real experiments stay on H100 | Deviation for the smoke test only |
+
+## 10. Context window, playbook budget and pruning in the Qwen3-8B Formula/FiNER runs (audit added 2026-11-29; read-only, nothing modified or rerun)
+
+Sources: `run_config.json` and `summary.json` (`args`, `val_curve`, `final_playbook`) of every run in `/scratch-shared/scur0941/ace/results/{formula,finer}_qwen3-8b_*`, `vllm.log` (`non-default args`), and `prompt_num_tokens` in every per-call log (server-reported, Qwen tokenizer). Playbook sizes come from `utils.count_tokens` (tiktoken `cl100k_base`), a **different tokenizer**: the two token counts are not interchangeable (for the largest runs, prompt minus empty-playbook prompt is about 1.04x the tiktoken playbook size on FiNER and about 1.28x on Formula; derived by subtraction, not measured directly).
+
+### 10.1 Settings (measured from the saved configs)
+
+| Setting | Our runs (all conditions, both tasks) | Pinned upstream (`ACE_COMMIT.txt` 82709de) |
+|---|---|---|
+| Model context window | 32,768 (`--max-model-len`, every `vllm.log`) | none; the authors use a hosted API (DeepSeek-V3.1) |
+| `playbook_token_budget` | 8,000 | `eval/finance/run.py` default 80,000 |
+| `max_num_rounds` / `num_epochs` | 3 / 1 | 3 / 1 |
+| `use_bulletpoint_analyzer` (dedup/merge) | off | off (default); when on it runs after every curator step |
+| Generator/Reflector `max_tokens` | 4,096 | 4,096 |
+| Rewrite (E4) curator output | 16,384 (ours; capped at context minus prompt after the FiNER seed-0 crash) | n/a (E4 is ours) |
+| Train / val | Formula 200 / 300 (eval every 50); FiNER 100 / 200 (every 25) | Formula 500 / 300, FiNER 1000 / 500 per the authors |
+
+### 10.2 Is the budget enforced, and is anything pruned?
+
+| Condition | Budget enforced? | Pruning or dedup |
+|---|---|---|
+| E1 base | n/a, empty playbook | n/a |
+| E2 append | No, budget unused (no Curator call) | none, verbatim append |
+| E3 ACE (pinned code, unchanged) | **No.** `token_budget` is only formatted into the Curator prompt (`ace/core/curator.py`, `ace/prompts/curator.py`); no other use in `ace/`. | none: only `ADD` is implemented in `playbook_utils.apply_curator_operations` (UPDATE/MERGE/DELETE are TODOs); analyzer off |
+| E4 rewrite, Formula | **Yes** (`--enforce_budget`: one compression retry, then reject; our code) | the model rewrites the whole playbook |
+| E4 rewrite, FiNER | **No** (`enforce_budget` false); budget was a prompt hint only | same |
+
+Consequence: the budget of 8,000 is **exceeded by ACE and append on Formula and by ACE and rewrite on FiNER**. It is below the upstream default of 80,000, so it never acted as a limit in the pinned algorithm. Only Formula E4 was capped, which makes E4 on Formula and E4 on FiNER differ in this respect (E4 is our own condition, not an upstream one).
+
+### 10.3 Maximum playbook size at the end of training (tiktoken tokens; seeds 0 / 1 / 2)
+
+| Task | Condition | Final playbook | Max over seeds | vs 8,000 |
+|---|---|---|---|---|
+| Formula (H100) | E2 append | 11,014 / 11,418 / 11,281 | 11,418 | 1.4x |
+| Formula (H100) | E3 ACE | 12,706 / 14,800 / 13,628 | 14,800 | 1.9x |
+| Formula (H100) | E4 rewrite (enforced) | 7,928 / 6,666 / 7,984 | 7,984 | within |
+| Formula (A100 rerun) | E2 append | 11,200 / 11,283 / 11,417 | 11,417 | 1.4x |
+| Formula (A100 rerun) | E3 ACE | 14,072 / 15,752 / 15,998 | 15,998 | 2.0x |
+| Formula (A100 rerun) | E4 rewrite (enforced) | 7,588 / 7,983 / no summary | 7,983 | within |
+| FiNER | E2 append | 6,624 / 6,686 / 6,983 | 6,983 | within |
+| FiNER | E3 ACE | 10,256 / 14,494 / 12,264 | 14,494 | 1.8x |
+| FiNER | E4 rewrite (not enforced) | 5,616 (rerun) / 11,079 / 13,760 | 13,760 | 1.7x |
+
+The Formula A100 seed-2 rewrite run has no `summary.json`. Best-on-val playbooks are sometimes smaller than the final one (for example A100 ACE seed 0 selected 3,228 tokens at step 50).
+
+### 10.4 Maximum complete prompt (Qwen tokens, server-reported, max over seeds and all calls of the role, train + validation)
+
+| Task | Condition | Generator | Reflector | Curator | Largest / 32,768 |
+|---|---|---|---|---|---|
+| Formula | E1 base | 500 | n/a | n/a | 2% |
+| Formula | E2 append | 12,798 | 1,221 | n/a | 39% |
+| Formula | E3 ACE | 20,679 | 4,782 | 20,936 | **64%** |
+| Formula | E4 rewrite | 9,674 (pilot rerun 11,750) | 1,371 (pilot rerun 4,780) | 14,768 | 45% |
+| FiNER | E1 base | 4,024 | n/a | n/a | 12% |
+| FiNER | E2 append | 11,249 | 3,555 | n/a | 34% |
+| FiNER | E3 ACE | 19,085 | 6,477 | 16,134 | 58% |
+| FiNER | E4 rewrite | 18,624 | 6,603 | 16,250 | 57% |
+
+Frozen test-time prompts (best-on-val playbook, test split): Formula append 12,511, ACE 16,085, rewrite 8,927, base 494; FiNER append 10,135, ACE 17,971, rewrite 17,510, base 2,910.
+
+Reading: no successful call used more than 64% of the window and ACE/append never had to be truncated. The prompt maximum is not the binding quantity for E4: the rewrite curator asks for up to 16,384 output tokens, so a prompt above about 16.4k tokens cannot be served. That is what crashed FiNER E4 seed 0 at step 67 (SUMMARY.md 5.7.1, fixed). The failed call is not in the per-call logs, so the table understates the real maximum for that run. Counts exclude failed calls.
+
+### 10.5 Comparison with the original implementation
+
+1. We lowered `playbook_token_budget` from 80,000 to 8,000 so that the Curator prompt matches the 32k window. In upstream this value is only prompt text, so it changes Curator wording, not algorithm behaviour. It was **not** enforced in E3 in either implementation.
+2. The ACE playbook is ADD-only and un-deduplicated, in the pinned code and in ours. Growth is therefore linear in steps (measured 71 tokens/step on Formula, 123 on FiNER).
+3. Because 8,000 was exceeded 1.4 to 2.0x in E2/E3 with no failures, the effect of the lower budget on the Curator's behaviour (it may add fewer or shorter bullets knowing it is "over budget") is **unmeasured**; no run used 80,000.
+4. Different from upstream and relevant to fairness between conditions: Formula E4 is capped and FiNER E4 is not (10.2).
+5. Training length is 4 to 10 times shorter than upstream's data sizes (10.1); the 32k window was not what forced this: the observed maximum is 64% of the window.
+6. Not measured: projections beyond 200 Formula / 100 FiNER steps. A growth extrapolation exceeds 32k at about 500 Formula ACE steps, but that is extrapolation.
+
+### 10.6 Reproducibility limitation: the paper gives no model-specific context configuration
+
+For the appendix models (GPT-OSS-120B, Llama-3.3-70B) the paper says the algorithm is unchanged and the other settings follow the main-text configuration (batch size 1, up to 5 reflector rounds, up to 5 offline epochs). In the parts of the paper we read it does not state, for any model: the context window used, the playbook token budget, the output-token limit, temperature, GPT-OSS reasoning effort, or the serving provider/stack. The pinned repository has no GPT-OSS or Llama configuration either; its defaults are playbook budget 80,000, 3 rounds, 1 epoch, `max_tokens` 4096 and temperature 0.0 hard-coded in `llm.py`. Consequence: our GPT-OSS and Llama runs can match the **algorithm and the upstream defaults**, but not a documented authors' configuration. Every value we had to choose is listed in 11.2 and 11.3 and none is claimed to equal the authors'. Differences from the paper's numbers cannot be attributed to the model alone.
+
+### 10.7 Limitations of E4 (rewrite curator); documented only, not fixed or rerun
+
+E4 is our own condition (the Curator re-emits the whole playbook each step); neither the paper nor the pinned code has it.
+
+| Limitation | Evidence |
+|---|---|
+| Most rewrites were rejected, so E4 rarely updated its playbook | `curator_failures` of the training steps: Formula 165 / 158 / 57 of 200 (H100) and 131 / 152 (A100); FiNER 94 (seed-0 rerun) / 80 / 75 of 100. FiNER seed-0 rerun validated the same 5,616-token playbook at all four checkpoints |
+| Budget handled differently on the two tasks | Formula: enforced (compression retry, then reject). FiNER: not enforced (10.2). The two E4 rows are not the same procedure |
+| Prompt plus the 16,384-token output request must fit the window, so prompts above about 16.4k tokens fail | FiNER seed 0 crashed at step 67 (SUMMARY.md 5.7.1). Seeds 1 and 2 ran **before** that fix and their largest Curator prompts were 16,077 and 15,652 tokens, i.e. 300 to 700 tokens below the same failure; they were unaffected by margin, not by design. Seed 0 was rerun with the fix (`..._s0_e4fix`) |
+| Seed 0 FiNER E4 therefore comes from different code than seeds 1 and 2 | same as above; the difference only affects calls that would have overflowed |
+| Rewrites are lossy by construction and depend on a small model re-emitting up to 16k tokens | observed rejections for missing playbook tags or over-budget output (SUMMARY.md 5.3, 5.5) |
+| The A100 Formula seed-2 rewrite run has no summary | missing `summary.json` in `formula_qwen3-8b_n200_s2_a100/rewrite` |
+
+Conclusions about E4 should be stated as "E4 as implemented by us, mostly rejected rewrites", not as evidence about rewriting in general.
+
+## 11. GPT-OSS-120B (UvA API) and Llama-3.3-70B preparation (added 2026-11-29; nothing expensive launched)
+
+### 11.1 Code and job changes since commit 3f24ea9 (all outside upstream files; `ace/`, `llm.py`, `utils.py` untouched)
+
+| File | Change | Why | Effect on existing runs |
+|---|---|---|---|
+| `replication/api_llm.py` (new) | Client for `https://llmproxy.uva.nl/v1`, model `gpt-oss-120b`. Key read from `~/.config/ace/uva.env` (refused if readable by others); never printed or logged. Maps `max_tokens` to `max_completion_tokens`, sends `reasoning_effort`, logs per-call usage incl. reasoning tokens to `api_usage.jsonl` | the paper's GPT-OSS experiments need an API | none, only used with `--provider uva` |
+| `replication/api_probe.py`, `reports/api_probe.json` (new) | Probes context limit, reasoning effort, token accounting, rate limits | verify API properties before use | none |
+| `replication/run_ace.py` | new flags: `--provider {local,uva}`, `--reasoning_effort`, `--max_tokens_param`, `--no_thinking_flag` (Llama has no thinking switch), train-only `--num_epochs` (default 1), `--no_ground_truth` (upstream option), `--file_order` (train split in file order as upstream; our default is a seeded shuffle). New: if a train run dies or gets SIGTERM (Slurm time limit), `partial_best_playbook.txt` and `partial_final_playbook.txt` are written before exiting | long runs should not lose their playbooks; upstream writes best/final only after the last step | all defaults unchanged |
+| `replication/local_llm.py` | `enable_thinking=None` omits `chat_template_kwargs` | Llama chat template | default unchanged |
+| `replication/summarize.py` | condition `ace_nogt` (E3b) | no-ground-truth runs | none |
+| `replication/jobs/compare.job` | optional env hooks `SERVE_ARGS`, `RUN_ARGS`, `TRAIN_ARGS`, default empty | `--tensor-parallel-size 2` for Llama | unchanged when unset |
+| `replication/jobs/api.job` (new) | CPU `genoa` job for GPT-OSS (11.2) | | none |
+| `replication/llama_bench.py`, `jobs/llama_bench.job` (new) | vLLM memory profile and speed benchmark for Llama on 2 H100 (11.3) | | none |
+| `LLAMA33_SHA.txt` (new) | pinned Llama revision | reproducibility | none |
+
+Not touched: `replication/jobs/env.sh` (unchanged since 2026-11-17, sourced by the queued AppWorld jobs), `replication/appworld/*` and `ace-appworld/` (newest file 00:15, before the 00:23 job submissions).
+
+Verification (2026-11-29, after the last edit): the committed `run_ace.py` (git HEAD) and the current one gave **identical** `summary.json`, `best_playbook.txt` and `final_playbook.txt` on a deterministic stub server for Formula and FiNER, methods ace / append / rewrite, plus a frozen `eval` (7 runs, 0 differences). SIGTERM during a train run wrote both partial playbooks and the intermediate ones; `--file_order` equals the raw file order and the default differs from it. This shows the new options do not change existing behaviour; it is a stub, not a real-model rerun.
+
+### 11.2 GPT-OSS-120B: final configuration (`jobs/api.job`, not submitted)
+
+| Setting | Value | Source |
+|---|---|---|
+| Endpoint / model | `https://llmproxy.uva.nl/v1`, `gpt-oss-120b`; Generator = Reflector = Curator | paper says the same model for all roles |
+| Context window | 131,072 tokens in total (measured: 130,072-token prompt works, 131,072 gives HTTP 422). With `max_tokens` 8192 the largest usable prompt is about 122,880 tokens | measured |
+| Playbook budget | 80,000 (Curator prompt text only; not enforced, as upstream) | upstream default |
+| Data | Formula 500 train / 300 val / 200 test; FiNER 1000 / 500 / 441, train in file order | upstream files, upstream order |
+| Epochs / reflector rounds | 1 / 5 | 1 = upstream default (paper: up to 5); 5 = paper (upstream default 3). Qwen runs used 3 |
+| Eval interval and checkpoints | every 100 steps (upstream default); `intermediate_playbooks/` and `train_results.json` written at each | upstream |
+| Reasoning effort | `medium`, sent explicitly | **our choice**, paper does not say |
+| Output limit | `max_tokens` 8192 for every call | **our choice**; upstream 4096. Reasoning tokens count toward it (measured about 70% of completion tokens; 16 tokens gave an empty reply) |
+| Temperature | 0.0 (hard-coded upstream) | upstream |
+| Priority | E1 base val/test and E3 ACE with ground truth. E3b (no ground truth) only with `RUN_NOGT=1` | requested |
+| Check of the final job (5 train / 5 val, both tasks) | 0 failed calls, 0 curator failures, 0 length-truncated outputs, 73% reasoning tokens, 7.8 s per call, saved args confirm the table above | measured |
+
+Estimates (projections from the check above and Qwen growth rates, not measurements at full size):
+
+| | Formula | FiNER |
+|---|---|---|
+| Sequential calls per training step | about 6 (from the check; fewer when the answer is right) | about 6 |
+| Training wall time | about 6.5 h at 7.8 s per call, more as the prompt grows | 13 h at small context, 25 to 30 h if latency grows with a 100k prompt |
+| Validation | 5 evals of 300 | 10 evals of 500 |
+| Suggested `--time` | 12 h | 48 h (partition limit 5 days) |
+| API input tokens | about 70M | about 500M |
+| Cost | CPU only (4 cores), negligible SBU | same |
+
+Risks to decide before submitting: (a) **FiNER context**: Qwen's measured ACE growth (123 tokens per step) would reach about 123k tokens at step 1000, above the 122,880 prompt limit, so the run would end with an HTTP 422 near step 950. The crash handler keeps the last playbook and the last validated checkpoint, but the run would be incomplete. GPT-OSS growth is unknown; it may be lower. Options that need your decision: accept, lower `ROUNDS`/reasoning, shorter FiNER train subset, or a pruning step (not added; see 10). (b) **Token quota**: the UvA API's usage limits are unknown; about 500M input tokens for FiNER is large. (c) A run that dies cannot be resumed; it can only be evaluated from the saved playbooks.
+
+### 11.3 Llama-3.3-70B-Instruct on FiNER
+
+| Item | Value | Status |
+|---|---|---|
+| Checkpoint | `/scratch-shared/scur0941/ace/models/llama-3.3-70b`, revision `6f6073b423013f6a7d4d9f39144961bfbfbc386b`, 30 safetensors shards, 131.4 GiB, sizes match the Hub; bf16 | verified |
+| Scratch lifetime | `/scratch-shared` deletes files after 14 days; the download is from 2026-11-29 | note |
+| Native context | 131,072 positions | config |
+| KV cache per token | 0.3125 MiB (80 layers, 8 KV heads, head dim 128, bf16) | from config |
+| Benchmark job | `jobs/llama_bench.job`, **submitted as 29805805**, 2 H100, BF16, tensor parallel 2, 1.5 h limit (at most 576 SBU). Starts vLLM at 131,072 and on failure retries with the length vLLM reports as possible; records memory profile; prompt-length speed test up to the maximum; 16 concurrent requests; 12-step FiNER ACE run. Estimated start about 2026-12-01 03:27 | **pending, no result yet** |
+
+Why 32K was used for the first plan: it was the window of the Qwen runs and was assumed to fit two H100s with margin; it was not measured for Llama. Theoretical comparison (all numbers below are **estimates from assumptions, not measurements**; assumptions: usable memory 93.6 GiB per H100 times 0.90, 4 to 6 GiB per GPU overhead, prefill 6,000 tokens/s, single-stream decode 30 tokens/s, 4.5 calls per step, ACE playbook growth 123 tokens per step taken from Qwen FiNER, prompt overhead about 5k tokens plus a 4,096 output reserve):
+
+| | 32K | 64K | 128K |
+|---|---|---|---|
+| KV pool, 2 H100 at 0.90 | about 82 to 95k tokens (25 to 29 GiB) | same | same |
+| One full-length sequence fits (2 H100, 0.90) | yes | yes | **no** (needs about 41 GiB) |
+| 2 H100 at 0.95 | | | 113 to 126k tokens: borderline, unverified |
+| H100s needed | 2 | 2, but few concurrent 64k requests | 4 (KV pool about 600k tokens) |
+| Max playbook before the prompt no longer fits | about 23.7k tokens | about 56k | about 122k |
+| FiNER ACE steps accommodated (123 tokens/step) | about 190 | about 460 | about 990 (basically the full 1000) |
+| Estimated hours per seed (2 H100; train + val evals + final evals) | about 4 | about 14 | about 43 |
+| SBU per seed / 3 seeds at 384 SBU/h | about 1.7k / 5.1k | about 5.3k / 16k | about 16.5k / 50k, and on 4 H100 (768 SBU/h) twice the rate for a shorter time |
+
+The reproduction of the authors' full FiNER adaptation (1000 steps) therefore requires the 128K window, which in turn needs either 4 H100 or an unverified 2 H100 at 0.95 utilisation. 32K cannot do it without a pruning or deduplication step, which we have not added. The figures will be replaced by the measured KV pool, speed and step time once job 29805805 has run; the configuration is not final until then. Roughly 55k SBU of the shared account is the scale of a 128K three-seed run (account had about 655k on 28 Nov).
+
+Llama settings carried over from the Qwen setup unless the benchmark shows a reason: `--no_thinking_flag`, temperature 0.0, `max_tokens` 4096, 1 epoch, rounds 3 (upstream default; the paper says up to 5), budget 80,000 for the Curator prompt text (upstream default; not enforced), no pruning. Submit command (after the benchmark; variables with spaces are set in the shell and inherited, because `sbatch --export=` mishandles values containing spaces or commas; no secrets are involved): `SERVE_ARGS="--tensor-parallel-size 2" RUN_ARGS="--no_thinking_flag" TRAIN_ARGS="--file_order --playbook_token_budget 80000" MAX_MODEL_LEN=<measured> TASK=finer MODEL_NAME=llama-3.3-70b MODEL_DIR=/scratch-shared/$USER/ace/models/llama-3.3-70b N_TRAIN=1000 N_VAL=500 EVAL_STEPS=100 METHODS=ace RUN_TEST=1 SEED=0 sbatch --export=ALL --gpus=2 --cpus-per-task=32 --time=HH:MM:SS jobs/compare.job` (use `--gpus=4 --cpus-per-task=64` and `--tensor-parallel-size 4` if 4 H100 are chosen). `compare.job` passes neither `--file_order` nor the 80,000 budget by itself, hence `TRAIN_ARGS`.
+
+### 11.4 AppWorld: first full-run attempt (2026-11-29), failure and fix
+
+| Job | Outcome |
+|---|---|
+| Smoke 29799931 (A100) | completed, exit 0, 13.6 min (its `report.md` was not re-read in this session) |
+| Full seed 0, 29802109 (H100) | canary 1.8 min, **adaptation 6 h 24 min** (03:35 to 09:59), `dev_seed` evaluation 10.5 min, then **failed in `dev_seed_official`** after 6 h 38 min (about 1.3k SBU) |
+| Baseline 29802111 (H100) | canary, `base_test_normal` (168 tasks, 25 min), then **failed in `base_test_normal_official`** |
+
+**Cause (our bug, not the agents').** `replication/appworld/official_eval.py` called `evaluate_dataset(..., aggregate_only=True)`. In this AppWorld version that returns the bare aggregate dict, which the evaluator then passes to `Metric.build_report`, raising `KeyError: 'aggregate'`. The JSON report had already been written before the crash. The path was not exercised by the stub rehearsals (they used `--partial`, which takes the other branch).
+**Fix.** Call `evaluate_dataset(name, dataset, print_report=False)["aggregate"]` (what `appworld evaluate` does). One line, in `official_eval.py` only.
+**Test, CPU only, no smoke job:** the fixed wrapper on the real outputs gave baseline test-normal **TGC 19.6 / SGC 5.4** (168 tasks, equal to the JSON the evaluator wrote during the failed job) and the seed playbook on dev (`aw_gt_s0_dev_seed`) **TGC 35.1 / SGC 10.5** (57 tasks). `select_playbook` was rehearsed on the real p30/p60/p90 playbooks with synthetic dev scores (tie keeps the earlier checkpoint, higher score wins): selected the intended checkpoint. Dataset sizes resolve: dev 57, test-normal 168, test-challenge 417. The job scripts were not changed; finished stages are skipped through `.done` markers (canary, adapt, dev_seed; baseline: canary, base_test_normal), so **adaptation is not repeated**. Resume commands (time limits are our estimate: remaining work is 3 dev evaluations, test-normal and test-challenge for the full job, about 3 to 5 h; test-challenge and dev for the baseline, about 1.5 to 2 h): `sbatch --time=08:00:00 --export=ALL,SEED=0 appworld/jobs/full_seed.job` and `sbatch --time=04:00:00 appworld/jobs/baseline.job` (from `replication/`). Not verified by a run: the later stages (checkpoint evals, select, test splits) have only been rehearsed on stubs plus the pieces above.
+The two measurements above are Qwen3-8B with our runner; the paper's AppWorld numbers use DeepSeek-V3.1 and are not comparable. Adapted playbook sizes after 30/60/90 training tasks: 26 KB, 43 KB, 56 KB (bytes, not tokens).
+
+### 11.5 GPT-OSS-120B results and the FiNER stall (measured 2026-11-29 and 2026-11-30)
+
+**Formula, 500 train / 300 val / 200 test, 1 epoch, 5 rounds, reasoning `medium`, 8192 output tokens (job 29806223, 9 h 13 min, completed).** Results are preserved in `replication/reports/formula_gpt-oss-120b_n500_s0/` (including `ace_run_files/` with every checkpoint).
+
+| | Ours | Paper (GPT-OSS-120B, Formula) | Difference |
+|---|---|---|---|
+| Base (empty playbook), test, 200 examples | 64.5 (val 65.3) | 71.5 | **-7.0 points** |
+| ACE offline with ground truth, test | 88.0 (best val 91.7 at step 300) | 88.5 | -0.5 |
+Final playbook 39,831 tokens / 501 bullets, 56.6M adaptation tokens, 0 curator failures, 8 failed calls. The standard error of a 200-example accuracy is about 3.4 points, so the baseline gap is about two standard errors and the ACE gap is within noise. **Why our baseline is lower is unknown.** Untested candidates: the paper does not state GPT-OSS reasoning effort (we used `medium`), output limit (ours 8192), temperature (0.0 hard-coded), serving stack, or the exact prompt/answer extraction used for the baseline. The ACE gain over the baseline in our run (+23.5) is therefore larger than the paper's (+17.0) because of the lower baseline. No claim is made that either baseline is "wrong".
+
+**FiNER, 1000 train / 500 val / 441 test (job 29806224, cancelled by us at step 526 of 1000 after 34 h 11 min, about 820 SBU of CPU time).**
+Base (empty playbook), val: 62.6 (500 examples; paper base 66.6 on test). ACE validation by checkpoint: step 100: 71.1, 200: 74.3, 300: 77.5, 400: 75.7, 500: 77.6 with playbook sizes 17.9k, 34.8k, 50.2k, 64.3k, 78.6k tokens (about 157 tokens/step). **The step-500 validation scored only 458 of 500 examples**, because upstream `evaluate_test_set` silently skips an example whose evaluation raised an error (`if error: print(error); continue`), so its 77.6 is not comparable to the others.
+**API retry storm.** 36,314 of the 36,844 server errors (HTTP 500: 33,790; 502: 2,420; 504: 678) occurred during that one validation: about 1,950 errors per hour for 17 hours (17:01 on 29 Nov to 10:36 on 30 Nov, starting 17 minutes after the step-500 playbook was written), with single calls retrying for up to 8,595 s. Earlier validations had 34 to 144 errors and training steps 11 to 28 per 100 steps. Findings: (a) the HTTP 500 body is the proxy's "litellm.InternalServerError ... model group 'gpt-oss-120b' failed" and returns after a median of 5.7 s; (b) HTTP 504 always arrives at 90 s, and no successful call took longer than about 90 s, so the gateway has a hard 90 s limit and a generation that needs longer can never succeed; (c) upstream retries up to 1000 times with 15 to 30 s sleeps and no backoff cap or alert; (d) a direct probe afterwards (20k, 60k, 85k-token prompts, one request each) all succeeded, so it was not a permanent limit. **Cause not established**: it began with the largest prompts so far (about 82k tokens, 16 parallel requests) but a backend outage cannot be ruled out. No behavioural fix was applied.
+**Why we stopped.** Full 1000 steps was unreachable (the prompt limit of 122,880 tokens is hit near step 740 at this growth and the time limit was 14 h away); validation had plateaued near 77% since step 300; the next validation would use about 95k-token prompts with the same risk of a stall; and a time-limit kill skips the job's own test stage. Everything validated (checkpoints 100 to 500, `train_results.json`, `val_results.json`, base validation) is backed up in `reports/finer_gpt-oss-120b_n1000_s0/`. Lost: the in-memory playbook after step 500 (steps 501 to 526), none of it validated.
+**Failure of our crash handler.** `scancel` did not produce `partial_best_playbook.txt` / `partial_final_playbook.txt` (no traceback in the log). The handler had only been tested with a manual `timeout -s TERM` on a stub; under Slurm cancellation it did not run. Earlier statements that it covers Slurm cancellation and time limits were not verified and should not be relied on. Mitigation (added, see below): `--save_steps`.
+**Decision taken (by the user, 2026-11-30): re-validate step 500 on all 500 examples, then choose the best checkpoint by upstream's rule (strictly higher val accuracy wins), then run the test evaluations separately.** This differs from upstream, which would keep the step-500 score as computed. Jobs submitted: 29868309 (full validation of the step-500 playbook, 8 workers) and 29868312 (base test, 441 examples). Best-playbook test is run after the validation result is read, so the checkpoint choice does not depend on the test score.
+
+### 11.6 Llama-3.3-70B on 2 H100: benchmark measurements (job 29805805, 2026-11-29)
+
+Setup: BF16, tensor parallel 2, `--gpu-memory-utilization 0.90`, vLLM 0.19.0 container. Job used its whole 1.5 h limit (about 576 SBU).
+
+| Measured | Value |
+|---|---|
+| `--max-model-len 131072` | **vLLM refused to start** (not enough KV cache); it reported 103,392 tokens as the maximum |
+| Weights | 65.74 GiB per GPU, load 28 s |
+| KV cache | 15.78 GiB per GPU, **103,392 tokens**, concurrency 1.00x for one 103k-token request |
+| Server start | 140 s |
+| Decode, single request | 29.0 tok/s (1k prompt), 27.2 (33k), 25.6 (66k), 24.2 (98k) |
+| Prefill | 6.6k tok/s (1k prompt), 6.4k (8k), 6.1k (33k), 5.0k (66k), 4.3k (98k) |
+| Largest prompt test (about 103k tokens) | **failed**: read timeout, so the concurrent-request test never ran; cause not investigated (the benchmark client's request timeout is 3600 s, so about an hour of the job was probably spent waiting on that request; unverified) |
+| Mini FiNER ACE run (12 steps, 30 val, 1 job sharing the server with a base val run) | 1,012 s wall for both; 0 failed calls; playbook 1,620 tokens after 12 steps (about 135 tokens/step, from 12 steps only); 39 generator, 18 reflector, 12 curator calls with about 310 to 400 output tokens each |
+| Accuracy of the mini run | base 72.5 and ACE 70.0 / 65.0 at steps 6 and 12 on 30 val examples; meaningless at this size |
+
+These replace the theoretical estimates in 11.3 (KV pool was estimated at 82 to 95k tokens; measured 103k). **The theoretical hours in 11.3 are too low**: they assumed 120 output tokens per call and a 4.5 call step; the measured calls produce 310 to 400 tokens at about 28 tok/s, giving about 65 s per training step at small context (derived from the mini run's wall time, approximate).
+
+### 11.7 Llama FiNER at 64K: configuration chosen (not submitted)
+
+User choices (2026-11-30): **N_TRAIN 300, reflector rounds 5, validation every 100 steps, full 441-example test set.**
+
+| Setting | Value | Source |
+|---|---|---|
+| Resources | 2 H100, BF16, `--tensor-parallel-size 2`, `--max-model-len 65536`, utilisation 0.90 | KV pool 103k tokens measured, so one 64k request always fits |
+| Prompt limit | about 61k tokens (65,536 minus the 4,096 output limit); the playbook plus about 5k of other text must fit, so the playbook may reach about 55k tokens (about 400 steps at 135/step, about 340 at 160/step) | arithmetic; growth rate uncertain |
+| Data | FiNER 300 train steps (file order, first 300 of 1000), 500 val, 441 test; base validation and base test run too | N_TRAIN chosen to leave a margin; the authors use 1000 |
+| ACE settings | 1 epoch, 5 rounds (paper; Qwen runs used 3), playbook budget 80,000 as Curator-prompt text only (upstream default; not enforced), temperature 0, `max_tokens` 4096, no pruning, no deduplication | as GPT-OSS |
+| Intermediate progress | `--save_steps 10` (playbook saved every 10 steps) | see below |
+| Estimated cost (projection, not measured, about ±50%) | about 10 h per seed, about 3.8k SBU at 384 SBU/h | step time 65 s plus prefill growth, plus 4 validations and the test evaluations |
+| Queue | `sbatch --test-only` estimated start 2026-12-02 19:23 | dry run |
+Submit (from `replication/`; do not use `--export=` for values with spaces):
+`SERVE_ARGS="--tensor-parallel-size 2" RUN_ARGS="--no_thinking_flag" TRAIN_ARGS="--file_order --playbook_token_budget 80000 --max_num_rounds 5 --save_steps 10" MAX_MODEL_LEN=65536 TASK=finer MODEL_NAME=llama-3.3-70b MODEL_DIR=/scratch-shared/$USER/ace/models/llama-3.3-70b N_TRAIN=300 N_VAL=500 EVAL_STEPS=100 METHODS=ace RUN_TEST=1 SEED=0 sbatch --export=ALL --gpus=2 --cpus-per-task=32 --time=18:00:00 jobs/compare.job`
+The playbook-size risk is real: if growth is above about 160 tokens per step the run could reach the prompt limit before step 300 and stop with an error. The 12-step growth estimate is weak.
+
+### 11.8 Further code and tooling changes (2026-11-30)
+
+| File | Change | Why / effect |
+|---|---|---|
+| `replication/appworld/official_eval.py` | the one-line fix in 11.4 | queued-job logic otherwise unchanged; no effect on any result already written |
+| `replication/run_ace.py` | new `--save_steps` (default: same as `--eval_steps`, i.e. unchanged); the playbook is written every N steps, costing no API calls | the exit handler failed under `scancel` (11.5); a killed run loses at most N steps. **Using 10 in the Llama command is a choice proposed to the user** |
+| `replication/best_checkpoint.py` (new) | best-on-val playbook from `train_results.json` and `intermediate_playbooks/`, with upstream's strict-improvement rule | upstream writes `best_playbook.txt` only after the last step |
+| `replication/jobs/api_eval.job` (new) | CPU job: test evaluation of the empty playbook and/or the best checkpoint of an existing run; `WHAT=valstep STEP=N` re-validates one checkpoint on the full val split | used for the stopped FiNER run |
+| `replication/jobs/compare.job` | after `keep_results`, the small checkpoint files of each method (`ace_run_*` without per-call logs) are copied to `reports/<run>/<method>_ace_run_files/` | `keep_results` excludes `ace_run_*`, so checkpoints lived only on scratch (deleted after 14 days) |
+| `replication/jobs/env.sh` | not touched | |

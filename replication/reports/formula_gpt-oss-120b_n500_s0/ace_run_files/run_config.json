@@ -1,0 +1,22 @@
+{
+  "task_name": "formula",
+  "mode": "offline",
+  "generator_model": "gpt-oss-120b",
+  "reflector_model": "gpt-oss-120b",
+  "curator_model": "gpt-oss-120b",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 5,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "save_steps": 100,
+    "playbook_token_budget": 80000,
+    "task_name": "formula",
+    "json_mode": false,
+    "no_ground_truth": false,
+    "save_dir": "/scratch-shared/scur0941/ace/results/formula_gpt-oss-120b_n500_s0/ace",
+    "test_workers": 16,
+    "use_bulletpoint_analyzer": false,
+    "api_provider": "local"
+  }
+}

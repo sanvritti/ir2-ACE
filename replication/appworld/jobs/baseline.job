@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --job-name=aw-base
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=12:00:00
+#SBATCH --signal=B:TERM@900
+#SBATCH --output=logs/%x_%j.out
+
+# AppWorld condition 1: ReAct without a playbook (the official AppWorld ReAct prompt), Qwen3-8B, H100.
+# No adaptation, so it is independent of the ACE runs and can run on its own GPU at the same time.
+# Usage (from replication/):  sbatch appworld/jobs/baseline.job      (resubmit the same way to resume)
+
+source $HOME/ir2-ACE/replication/appworld/jobs/common.sh
+setup_run baseline
+KEEP_NAME=baseline
+
+[ -n "$REHEARSAL" ] || serve_vllm $ACE_SCRATCH/models/qwen3-8b qwen3-8b $ACE_SCRATCH/logs/vllm_aw_${LABEL}_$SLURM_JOB_ID.log   # REHEARSAL: stub server instead
+trap cleanup EXIT TERM
+
+step canary canary_check || { echo "canary failed: aborting before the long run"; exit 1; }
+for d in test_normal test_challenge dev; do
+    step base_$d $RUN --config react_baseline --name aw_base_$d --dataset $d --num-processes $NPROC --seed 0 --resume || exit 1
+    step base_${d}_official official aw_base_$d $d || exit 1
+done
+echo "=== baseline finished"

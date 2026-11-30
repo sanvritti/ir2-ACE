@@ -1,0 +1,30 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00011] helpful=0 harmful=0 :: Prioritize specificity: always select the most granular tag that accurately reflects the concept (e.g., basis spread vs. effective interest rate) to improve alignment with the ground‑truth taxonomy.
+[sai-00015] helpful=0 harmful=0 :: When a percentage is presented as a plain interest rate tied to a debt instrument (e.g., "8% interest rate"), map it to the most specific tag DebtInstrumentInterestRateStatedPercentage rather than a generic rate tag.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Do not default to CommonStockSharesOutstanding for any share count; always verify whether the shares are being issued as part of a business acquisition and, if so, use BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued.
+[err-00002] helpful=0 harmful=0 :: Do not map any cash amount mentioned in an acquisition to BusinessCombinationConsiderationTransferred1; distinguish cash components (use PaymentsToAcquireBusinessesGross) from the overall aggregate consideration (use BusinessCombinationConsiderationTransferred1).
+[err-00005] helpful=0 harmful=0 :: Do not apply SaleOfStockNumberOfSharesIssuedInTransaction to numbers describing newly issued shares in a primary offering; such figures should be tagged with StockIssuedDuringPeriodSharesNewIssues.
+[err-00008] helpful=0 harmful=0 :: Do not assign loan‑margin percentages to the generic tag DebtInstrumentInterestRateEffectivePercentage; instead, use the specific tag DebtInstrumentBasisSpreadOnVariableRate1, which captures spreads over benchmark rates.
+[err-00012] helpful=0 harmful=0 :: Do not assign LineOfCreditFacilityRemainingBorrowingCapacity when the text describes the total size or limit of a credit facility, even if it notes that actual availability may be lower; use LineOfCreditFacilityMaximumBorrowingCapacity for any statement about the facility’s overall limit.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00003] helpful=0 harmful=0 :: For each numeric entity, first determine its functional role: (a) shares issued/available in a business acquisition → tag with BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued; (b) cash paid as part of the purchase price → tag with PaymentsToAcquireBusinessesGross; (c) overall aggregate consideration for the acquisition → tag with BusinessCombinationConsiderationTransferred1.
+[ph-00006] helpful=0 harmful=0 :: When a numeric entity relates to shares, first determine the transaction type: if the text describes a primary issuance (e.g., "issued", "offering", "newly issued", "mandatory convertible preferred stock"), map to StockIssuedDuringPeriodSharesNewIssues; if it describes a secondary‑market sale by existing shareholders, map to SaleOfStockNumberOfSharesIssuedInTransaction.
+[ph-00009] helpful=0 harmful=0 :: When a numeric percentage appears alongside terms like "margin", "spread", or references to benchmark rates (e.g., LIBOR, ABR), treat it as a basis spread on a variable‑rate debt instrument and map it to DebtInstrumentBasisSpreadOnVariableRate1, prioritizing the most specific applicable tag.
+[ph-00014] helpful=0 harmful=0 :: When evaluating a numeric amount related to a line of credit, first determine whether the sentence refers to the facility’s total limit (maximum) or the unused portion (remaining). If the wording includes terms like "facility size", "maximum", or simply states the amount without referencing prior draws, tag as LineOfCreditFacilityMaximumBorrowingCapacity. Only use LineOfCreditFacilityRemainingBorrowingCapacity when the text explicitly states the amount still available after existing commitments (e.g., "remaining availability", "unused portion", "still available to borrow").
+[ph-00016] helpful=0 harmful=0 :: For monetary amounts that are described as interest expense on debt (e.g., "interest expense of $179,507"), assign the InterestExpenseDebt tag; first verify the amount is linked to debt interest rather than other expense categories.
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00004] helpful=0 harmful=0 :: Key phrases indicating share issuance in an acquisition: "issued in exchange for", "shares issued", "equity interests issued". Phrases indicating a cash component: "cash component", "cash paid", "cash portion of purchase price". Phrases indicating total consideration: "aggregate consideration", "total consideration transferred", "overall purchase price".
+[ctx-00007] helpful=0 harmful=0 :: Key phrases indicating a primary share issuance: "mandatory convertible preferred stock", "primary offering", "newly issued", "issued in a primary offering", "offering of newly issued shares". These cues signal the use of StockIssuedDuringPeriodSharesNewIssues rather than a sale‑oriented element.
+[ctx-00010] helpful=0 harmful=0 :: Key phrases indicating a loan margin or spread: "margin", "spread", "basis spread", "over LIBOR", "over ABR", "benchmark rate", "variable‑rate loan", "margin ranges from", "margin of". These cues signal the use of the DebtInstrumentBasisSpreadOnVariableRate1 tag.
+[ctx-00013] helpful=0 harmful=0 :: Key phrases indicating the overall credit limit (maximum borrowing capacity): "revolving credit facility of $X million", "availability under this credit facility may be less than $X million", "total facility size", "maximum amount that may be drawn", "facility limit of $X million". These cues signal the LineOfCreditFacilityMaximumBorrowingCapacity tag.
+[ctx-00017] helpful=0 harmful=0 :: Key phrases indicating concentration risk percentages include "concentration risk", "percentage of revenue from top customers", "revenue concentration", and "% of revenue attributable to a single customer". Use these cues to select the ConcentrationRiskPercentage1 tag.
+## OTHERS

@@ -1,0 +1,263 @@
+Loaded 500 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/formula_train_subset_500.jsonl
+Loaded 300 samples from /gpfs/home5/scur0941/ir2-ACE/eval/finance/data/formula_val_subset_300.jsonl
+
+============================================================
+ACE SYSTEM - OFFLINE MODE
+============================================================
+Task: formula
+Train samples: 5
+Validation samples: 5
+============================================================
+
+
+============================================================
+STARTING OFFLINE TRAINING
+============================================================
+
+Total epochs: 1
+Train samples per epoch: 5
+Val samples: 5
+Curator frequency: every 1 steps
+Evaluation frequency: every 5 steps
+
+
+============================================================
+EPOCH 1/1
+============================================================
+
+--- Step 1/5 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_1_gen_initial...
+[GENERATOR] Call train_e_1_s_1_gen_initial completed in 5.71s
+[LOG] generator call logged to generator_train_e_1_s_1_gen_initial_20261129_015822_546.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_1_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_1_reflect_on_correct completed in 6.22s
+[LOG] reflector call logged to reflector_train_e_1_s_1_reflect_on_correct_20261129_015828_768.json
+
+--- Running Curator at step 1 ---
+[CURATOR] Starting call train_e_1_s_1...
+[CURATOR] Call train_e_1_s_1 completed in 6.34s
+[LOG] curator call logged to curator_train_e_1_s_1_20261129_015835_107.json
+✅ Curator JSON schema validated successfully: 3 operations
+  Added bullet calc-00001 to section formulas_and_calculations
+  Added bullet sai-00002 to section strategies_and_insights
+  Added bullet err-00003 to section common_mistakes_to_avoid
+  - ADD: No reason given
+  - ADD: No reason given
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_1_post_curate...
+[GENERATOR] Call train_e_1_s_1_post_curate completed in 3.64s
+[LOG] generator call logged to generator_train_e_1_s_1_post_curate_20261129_015838_750.json
+
+--- Step 2/5 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_2_gen_initial...
+[GENERATOR] Call train_e_1_s_2_gen_initial completed in 3.45s
+[LOG] generator call logged to generator_train_e_1_s_2_gen_initial_20261129_015842_206.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_2_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_2_reflect_on_correct completed in 4.68s
+[LOG] reflector call logged to reflector_train_e_1_s_2_reflect_on_correct_20261129_015846_886.json
+
+--- Running Curator at step 2 ---
+[CURATOR] Starting call train_e_1_s_2...
+[CURATOR] Call train_e_1_s_2 completed in 5.00s
+[LOG] curator call logged to curator_train_e_1_s_2_20261129_015851_886.json
+✅ Curator JSON schema validated successfully: 2 operations
+  Added bullet calc-00004 to section formulas_and_calculations
+  Added bullet sai-00005 to section strategies_and_insights
+  - ADD: No reason given
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_2_post_curate...
+[GENERATOR] Call train_e_1_s_2_post_curate completed in 4.04s
+[LOG] generator call logged to generator_train_e_1_s_2_post_curate_20261129_015855_932.json
+
+--- Step 3/5 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_3_gen_initial...
+[GENERATOR] Call train_e_1_s_3_gen_initial completed in 11.14s
+[LOG] generator call logged to generator_train_e_1_s_3_gen_initial_20261129_015907_076.json
+Correct: False
+Reflection round 1/5
+[REFLECTOR] Starting call train_e_1_s_3_round_0...
+[REFLECTOR] Call train_e_1_s_3_round_0 completed in 11.49s
+[LOG] reflector call logged to reflector_train_e_1_s_3_round_0_20261129_015918_563.json
+[GENERATOR] Starting call train_e_1_s_3_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_3_post_reflect_round_0 completed in 18.66s
+[LOG] generator call logged to generator_train_e_1_s_3_post_reflect_round_0_20261129_015937_220.json
+Reflection round 2/5
+[REFLECTOR] Starting call train_e_1_s_3_round_1...
+[REFLECTOR] Server error detected: HTTP 502
+[REFLECTOR] Server error detected in message: <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></cente...
+[REFLECTOR] OpenAI InternalServerError detected
+[REFLECTOR] Call train_e_1_s_3_round_1 server error (500+), sleeping 20.5s then retrying (2/1000)...
+[REFLECTOR] Server error detected: HTTP 502
+[REFLECTOR] Server error detected in message: <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></cente...
+[REFLECTOR] OpenAI InternalServerError detected
+[REFLECTOR] Call train_e_1_s_3_round_1 server error (500+), sleeping 32.9s then retrying (3/1000)...
+[REFLECTOR] Call train_e_1_s_3_round_1 completed in 71.42s
+[LOG] reflector call logged to reflector_train_e_1_s_3_round_1_20261129_020048_640.json
+[GENERATOR] Starting call train_e_1_s_3_post_reflect_round_1...
+[GENERATOR] Call train_e_1_s_3_post_reflect_round_1 completed in 11.12s
+[LOG] generator call logged to generator_train_e_1_s_3_post_reflect_round_1_20261129_020059_761.json
+Reflection round 3/5
+[REFLECTOR] Starting call train_e_1_s_3_round_2...
+[REFLECTOR] Call train_e_1_s_3_round_2 completed in 13.94s
+[LOG] reflector call logged to reflector_train_e_1_s_3_round_2_20261129_020113_706.json
+[GENERATOR] Starting call train_e_1_s_3_post_reflect_round_2...
+[GENERATOR] Call train_e_1_s_3_post_reflect_round_2 completed in 12.74s
+[LOG] generator call logged to generator_train_e_1_s_3_post_reflect_round_2_20261129_020126_452.json
+Reflection round 4/5
+[REFLECTOR] Starting call train_e_1_s_3_round_3...
+[REFLECTOR] Call train_e_1_s_3_round_3 completed in 10.59s
+[LOG] reflector call logged to reflector_train_e_1_s_3_round_3_20261129_020137_046.json
+[GENERATOR] Starting call train_e_1_s_3_post_reflect_round_3...
+[GENERATOR] Call train_e_1_s_3_post_reflect_round_3 completed in 18.57s
+[LOG] generator call logged to generator_train_e_1_s_3_post_reflect_round_3_20261129_020155_617.json
+Reflection round 5/5
+[REFLECTOR] Starting call train_e_1_s_3_round_4...
+[REFLECTOR] Call train_e_1_s_3_round_4 completed in 7.97s
+[LOG] reflector call logged to reflector_train_e_1_s_3_round_4_20261129_020203_584.json
+[GENERATOR] Starting call train_e_1_s_3_post_reflect_round_4...
+[GENERATOR] Call train_e_1_s_3_post_reflect_round_4 completed in 9.71s
+[LOG] generator call logged to generator_train_e_1_s_3_post_reflect_round_4_20261129_020213_295.json
+
+--- Running Curator at step 3 ---
+[CURATOR] Starting call train_e_1_s_3...
+[CURATOR] Call train_e_1_s_3 completed in 7.20s
+[LOG] curator call logged to curator_train_e_1_s_3_20261129_020220_495.json
+✅ Curator JSON schema validated successfully: 3 operations
+  Added bullet sai-00006 to section strategies_and_insights
+  Added bullet calc-00007 to section formulas_and_calculations
+  Added bullet err-00008 to section common_mistakes_to_avoid
+  - ADD: No reason given
+  - ADD: No reason given
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_3_post_curate...
+[GENERATOR] Call train_e_1_s_3_post_curate completed in 20.12s
+[LOG] generator call logged to generator_train_e_1_s_3_post_curate_20261129_020240_616.json
+
+--- Step 4/5 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_4_gen_initial...
+[GENERATOR] Call train_e_1_s_4_gen_initial completed in 4.26s
+[LOG] generator call logged to generator_train_e_1_s_4_gen_initial_20261129_020244_920.json
+Correct: True
+[REFLECTOR] Starting call train_e_1_s_4_reflect_on_correct...
+[REFLECTOR] Call train_e_1_s_4_reflect_on_correct completed in 3.05s
+[LOG] reflector call logged to reflector_train_e_1_s_4_reflect_on_correct_20261129_020247_978.json
+
+--- Running Curator at step 4 ---
+[CURATOR] Starting call train_e_1_s_4...
+[CURATOR] Call train_e_1_s_4 completed in 5.78s
+[LOG] curator call logged to curator_train_e_1_s_4_20261129_020253_759.json
+✅ Curator JSON schema validated successfully: 2 operations
+  Added bullet sai-00009 to section strategies_and_insights
+  Added bullet calc-00010 to section formulas_and_calculations
+  - ADD: No reason given
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_4_post_curate...
+[GENERATOR] Call train_e_1_s_4_post_curate completed in 2.44s
+[LOG] generator call logged to generator_train_e_1_s_4_post_curate_20261129_020256_206.json
+
+--- Step 5/5 ---
+Generating initial answer...
+[GENERATOR] Starting call train_e_1_s_5_gen_initial...
+[GENERATOR] Call train_e_1_s_5_gen_initial completed in 3.37s
+[LOG] generator call logged to generator_train_e_1_s_5_gen_initial_20261129_020259_579.json
+Correct: False
+Reflection round 1/5
+[REFLECTOR] Starting call train_e_1_s_5_round_0...
+[REFLECTOR] Call train_e_1_s_5_round_0 completed in 5.45s
+[LOG] reflector call logged to reflector_train_e_1_s_5_round_0_20261129_020305_036.json
+[GENERATOR] Starting call train_e_1_s_5_post_reflect_round_0...
+[GENERATOR] Call train_e_1_s_5_post_reflect_round_0 completed in 3.09s
+[LOG] generator call logged to generator_train_e_1_s_5_post_reflect_round_0_20261129_020308_129.json
+Corrected after reflection round 1!
+
+--- Running Curator at step 5 ---
+[CURATOR] Starting call train_e_1_s_5...
+[CURATOR] Call train_e_1_s_5 completed in 5.09s
+[LOG] curator call logged to curator_train_e_1_s_5_20261129_020313_216.json
+✅ Curator JSON schema validated successfully: 3 operations
+  Added bullet calc-00011 to section formulas_and_calculations
+  Added bullet sai-00012 to section strategies_and_insights
+  Added bullet err-00013 to section common_mistakes_to_avoid
+  - ADD: No reason given
+  - ADD: No reason given
+  - ADD: No reason given
+[GENERATOR] Starting call train_e_1_s_5_post_curate...
+[GENERATOR] Call train_e_1_s_5_post_curate completed in 3.89s
+[LOG] generator call logged to generator_train_e_1_s_5_post_curate_20261129_020317_111.json
+
+========================================
+EVALUATION AT EPOCH 1, STEP 5
+========================================
+
+========================================
+EVALUATING TEST SET - 5 samples, 16 workers
+========================================
+[GENERATOR] Starting call test_eval_0...
+[GENERATOR] Starting call test_eval_1...
+[GENERATOR] Starting call test_eval_2...
+[GENERATOR] Starting call test_eval_3...
+[GENERATOR] Starting call test_eval_4...
+[GENERATOR] Call test_eval_0 completed in 4.85s
+[LOG] generator call logged to generator_test_eval_0_20261129_020321_978.json
+[GENERATOR] Call test_eval_2 completed in 5.32s
+[LOG] generator call logged to generator_test_eval_2_20261129_020322_445.json
+[GENERATOR] Call test_eval_3 completed in 5.86s
+[LOG] generator call logged to generator_test_eval_3_20261129_020322_992.json
+[GENERATOR] Call test_eval_1 completed in 6.55s
+[LOG] generator call logged to generator_test_eval_1_20261129_020323_683.json
+[GENERATOR] Call test_eval_4 completed in 14.95s
+[LOG] generator call logged to generator_test_eval_4_20261129_020332_088.json
+
+📊 Final Accuracy: 0.600 (3/5)
+🎉 New best accuracy: 0.600
+
+============================================================
+OFFLINE TRAINING COMPLETE
+============================================================
+Best Validation Accuracy: 0.600
+============================================================
+
+
+============================================================
+RUN COMPLETE
+============================================================
+Mode: OFFLINE
+Best Validation Accuracy: 0.600
+Results saved to: /scratch-shared/scur0941/ace/results/formula_gpt-oss-120b_n5_s0_check/ace/ace_run_20261129_015816_formula_offline
+============================================================
+
+{
+  "val_curve": [
+    {
+      "step": 5,
+      "val_acc": 0.6,
+      "playbook_tokens": 795,
+      "no_answer": 0
+    }
+  ],
+  "best_val_acc": 0.6,
+  "best_step": 5,
+  "train_pre_acc": 0.6,
+  "train_post_acc": 0.8,
+  "best_playbook": {
+    "tokens": 795,
+    "bullets": 13
+  },
+  "final_playbook": {
+    "tokens": 795,
+    "bullets": 13
+  },
+  "curator_failures": 0
+}

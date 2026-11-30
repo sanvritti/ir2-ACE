@@ -28,6 +28,9 @@ RUN_BASE=${RUN_BASE:-1}          # 0: skip the no-playbook baseline runs
 RUN_TEST=${RUN_TEST:-0}          # 1: evaluate E1 and the best-on-val playbooks once on the test split
 MODEL_NAME=${MODEL_NAME:-qwen3-8b}
 MODEL_DIR=${MODEL_DIR:-/scratch-shared/$USER/ace/models/qwen3-8b}
+SERVE_ARGS=${SERVE_ARGS:-}       # extra vLLM arguments, e.g. "--tensor-parallel-size 2" for Llama-3.3-70B
+RUN_ARGS=${RUN_ARGS:-}           # extra run_ace arguments for train and eval, e.g. "--no_thinking_flag"
+TRAIN_ARGS=${TRAIN_ARGS:-}       # extra run_ace arguments for train only, e.g. "--num_epochs 5 --max_num_rounds 5"
 
 source $HOME/ir2-ACE/replication/jobs/env.sh
 cd $REPO
@@ -35,9 +38,9 @@ cd $REPO
 NAME=${TASK}_${MODEL_NAME}_n${N_TRAIN}_s${SEED}${TAG}
 RUN=$ACE_SCRATCH/results/$NAME
 mkdir -p $RUN
-serve_vllm $MODEL_DIR $MODEL_NAME $RUN/vllm.log
+serve_vllm $MODEL_DIR $MODEL_NAME $RUN/vllm.log $SERVE_ARGS
 
-COMMON="--task $TASK --model $MODEL_NAME --seed $SEED"
+COMMON="--task $TASK --model $MODEL_NAME --seed $SEED $RUN_ARGS"
 
 # Wait only for our own runs: a bare `wait` would also wait for the vLLM server and hang.
 PIDS=()
@@ -48,7 +51,7 @@ if [ "$RUN_BASE" = 1 ]; then
 fi
 for method in $METHODS; do
     $PY -m replication.run_ace train --method $method --n_train $N_TRAIN --n_val $N_VAL \
-        --eval_steps $EVAL_STEPS $([ "$ENFORCE_BUDGET" = 1 ] && echo --enforce_budget) --out $RUN/$method $COMMON > $RUN/$method.log 2>&1 &
+        --eval_steps $EVAL_STEPS $([ "$ENFORCE_BUDGET" = 1 ] && echo --enforce_budget) $TRAIN_ARGS --out $RUN/$method $COMMON > $RUN/$method.log 2>&1 &
     PIDS+=($!)
 done
 wait "${PIDS[@]}"
@@ -69,4 +72,11 @@ if [ "$RUN_TEST" = 1 ]; then
 fi
 
 keep_results $RUN $NAME
+# checkpoints (intermediate playbooks, validation curve) are small; keep them in the repository too
+for m in $METHODS; do
+    for f in $RUN/$m/ace_run_*; do
+        [ -d "$f" ] && { mkdir -p $REPO/replication/reports/$NAME/${m}_ace_run_files
+            rsync -a --exclude detailed_llm_logs "$f"/ $REPO/replication/reports/$NAME/${m}_ace_run_files/; }
+    done
+done
 $PY -m replication.summarize $REPO/replication/reports/$NAME | tee $REPO/replication/reports/$NAME/table.md

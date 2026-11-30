@@ -1,0 +1,6 @@
+[start] canary 2026-11-29_03:34:41
+[done]  canary 2026-11-29_03:36:32
+[start] base_test_normal 2026-11-29_03:36:32
+[done]  base_test_normal 2026-11-29_04:01:20
+[start] base_test_normal_official 2026-11-29_04:01:20
+[FAILED] base_test_normal_official (exit 1) 04:02:06

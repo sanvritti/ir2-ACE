@@ -1,0 +1,37 @@
+{"t": 1795913902.55, "model": "gpt-oss-120b", "prompt_tokens": 486, "completion_tokens": 322, "reasoning_tokens": 190, "finish_reason": "stop", "seconds": 5.71}
+{"t": 1795913908.77, "model": "gpt-oss-120b", "prompt_tokens": 794, "completion_tokens": 415, "reasoning_tokens": 193, "finish_reason": "stop", "seconds": 6.22}
+{"t": 1795913915.11, "model": "gpt-oss-120b", "prompt_tokens": 950, "completion_tokens": 701, "reasoning_tokens": 362, "finish_reason": "stop", "seconds": 6.34}
+{"t": 1795913918.75, "model": "gpt-oss-120b", "prompt_tokens": 623, "completion_tokens": 455, "reasoning_tokens": 315, "finish_reason": "stop", "seconds": 3.64}
+{"t": 1795913922.21, "model": "gpt-oss-120b", "prompt_tokens": 628, "completion_tokens": 425, "reasoning_tokens": 279, "finish_reason": "stop", "seconds": 3.45}
+{"t": 1795913926.89, "model": "gpt-oss-120b", "prompt_tokens": 813, "completion_tokens": 591, "reasoning_tokens": 319, "finish_reason": "stop", "seconds": 4.68}
+{"t": 1795913931.89, "model": "gpt-oss-120b", "prompt_tokens": 1247, "completion_tokens": 627, "reasoning_tokens": 397, "finish_reason": "stop", "seconds": 5.0}
+{"t": 1795913935.93, "model": "gpt-oss-120b", "prompt_tokens": 718, "completion_tokens": 495, "reasoning_tokens": 342, "finish_reason": "stop", "seconds": 4.04}
+{"t": 1795913947.08, "model": "gpt-oss-120b", "prompt_tokens": 729, "completion_tokens": 1453, "reasoning_tokens": 1181, "finish_reason": "stop", "seconds": 11.14}
+{"t": 1795913958.56, "model": "gpt-oss-120b", "prompt_tokens": 954, "completion_tokens": 1491, "reasoning_tokens": 1083, "finish_reason": "stop", "seconds": 11.49}
+{"t": 1795913977.22, "model": "gpt-oss-120b", "prompt_tokens": 1125, "completion_tokens": 2457, "reasoning_tokens": 2241, "finish_reason": "stop", "seconds": 18.66}
+{"t": 1795913983.51, "model": "gpt-oss-120b", "error": "InternalServerError", "status": 502, "seconds": 6.29, "message": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>Microsoft-Azure-Application-Gateway/v2</center>\r\n</body>\r\n</html>"}
+{"t": 1795914004.13, "model": "gpt-oss-120b", "error": "InternalServerError", "status": 502, "seconds": 0.11, "message": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>Microsoft-Azure-Application-Gateway/v2</center>\r\n</body>\r\n</html>"}
+{"t": 1795914048.64, "model": "gpt-oss-120b", "prompt_tokens": 898, "completion_tokens": 1456, "reasoning_tokens": 1051, "finish_reason": "stop", "seconds": 11.6}
+{"t": 1795914059.76, "model": "gpt-oss-120b", "prompt_tokens": 1122, "completion_tokens": 1387, "reasoning_tokens": 1129, "finish_reason": "stop", "seconds": 11.12}
+{"t": 1795914073.71, "model": "gpt-oss-120b", "prompt_tokens": 940, "completion_tokens": 1434, "reasoning_tokens": 907, "finish_reason": "stop", "seconds": 13.94}
+{"t": 1795914086.45, "model": "gpt-oss-120b", "prompt_tokens": 1244, "completion_tokens": 1613, "reasoning_tokens": 1388, "finish_reason": "stop", "seconds": 12.74}
+{"t": 1795914097.05, "model": "gpt-oss-120b", "prompt_tokens": 907, "completion_tokens": 1366, "reasoning_tokens": 912, "finish_reason": "stop", "seconds": 10.59}
+{"t": 1795914115.62, "model": "gpt-oss-120b", "prompt_tokens": 1171, "completion_tokens": 2392, "reasoning_tokens": 2152, "finish_reason": "stop", "seconds": 18.57}
+{"t": 1795914123.58, "model": "gpt-oss-120b", "prompt_tokens": 922, "completion_tokens": 1035, "reasoning_tokens": 548, "finish_reason": "stop", "seconds": 7.97}
+{"t": 1795914133.3, "model": "gpt-oss-120b", "prompt_tokens": 1204, "completion_tokens": 1244, "reasoning_tokens": 969, "finish_reason": "stop", "seconds": 9.71}
+{"t": 1795914140.49, "model": "gpt-oss-120b", "prompt_tokens": 1552, "completion_tokens": 903, "reasoning_tokens": 420, "finish_reason": "stop", "seconds": 7.2}
+{"t": 1795914160.61, "model": "gpt-oss-120b", "prompt_tokens": 972, "completion_tokens": 1993, "reasoning_tokens": 1732, "finish_reason": "stop", "seconds": 20.11}
+{"t": 1795914164.88, "model": "gpt-oss-120b", "prompt_tokens": 973, "completion_tokens": 425, "reasoning_tokens": 273, "finish_reason": "stop", "seconds": 4.26}
+{"t": 1795914167.98, "model": "gpt-oss-120b", "prompt_tokens": 831, "completion_tokens": 303, "reasoning_tokens": 72, "finish_reason": "stop", "seconds": 3.05}
+{"t": 1795914173.76, "model": "gpt-oss-120b", "prompt_tokens": 1539, "completion_tokens": 885, "reasoning_tokens": 616, "finish_reason": "stop", "seconds": 5.78}
+{"t": 1795914176.21, "model": "gpt-oss-120b", "prompt_tokens": 1088, "completion_tokens": 394, "reasoning_tokens": 231, "finish_reason": "stop", "seconds": 2.44}
+{"t": 1795914179.58, "model": "gpt-oss-120b", "prompt_tokens": 1081, "completion_tokens": 573, "reasoning_tokens": 397, "finish_reason": "stop", "seconds": 3.37}
+{"t": 1795914185.04, "model": "gpt-oss-120b", "prompt_tokens": 850, "completion_tokens": 948, "reasoning_tokens": 608, "finish_reason": "stop", "seconds": 5.45}
+{"t": 1795914188.13, "model": "gpt-oss-120b", "prompt_tokens": 1409, "completion_tokens": 523, "reasoning_tokens": 324, "finish_reason": "stop", "seconds": 3.09}
+{"t": 1795914193.22, "model": "gpt-oss-120b", "prompt_tokens": 1763, "completion_tokens": 880, "reasoning_tokens": 516, "finish_reason": "stop", "seconds": 5.08}
+{"t": 1795914197.11, "model": "gpt-oss-120b", "prompt_tokens": 1228, "completion_tokens": 663, "reasoning_tokens": 446, "finish_reason": "stop", "seconds": 3.89}
+{"t": 1795914201.98, "model": "gpt-oss-120b", "prompt_tokens": 1219, "completion_tokens": 444, "reasoning_tokens": 321, "finish_reason": "stop", "seconds": 4.85}
+{"t": 1795914202.45, "model": "gpt-oss-120b", "prompt_tokens": 1226, "completion_tokens": 470, "reasoning_tokens": 351, "finish_reason": "stop", "seconds": 5.31}
+{"t": 1795914202.99, "model": "gpt-oss-120b", "prompt_tokens": 1218, "completion_tokens": 533, "reasoning_tokens": 409, "finish_reason": "stop", "seconds": 5.86}
+{"t": 1795914203.68, "model": "gpt-oss-120b", "prompt_tokens": 1226, "completion_tokens": 624, "reasoning_tokens": 454, "finish_reason": "stop", "seconds": 6.55}
+{"t": 1795914212.09, "model": "gpt-oss-120b", "prompt_tokens": 1212, "completion_tokens": 2167, "reasoning_tokens": 1940, "finish_reason": "stop", "seconds": 14.95}

@@ -1,0 +1,82 @@
+#!/bin/bash
+#SBATCH --job-name=llama-bench
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=2
+#SBATCH --cpus-per-task=32
+#SBATCH --time=01:30:00
+#SBATCH --output=logs/%x_%j.out
+
+# Short benchmark, NOT an experiment: Llama-3.3-70B-Instruct, BF16, tensor parallel 2, two H100s.
+#  1. start vLLM at MAXLEN (default 131072 = the native window). If the KV cache cannot hold one sequence of that
+#     length, vLLM refuses to start and prints "estimated maximum model length is N": retry once with N, then 32768.
+#  2. record vLLM's memory profile (weights, KV cache GiB, KV cache tokens, max concurrency) and GPU memory in use
+#  3. prefill / decode speed at 1k ... max prompt tokens, and 16 concurrent requests (as in the evaluation phase)
+#  4. mini ACE run on FiNER (12 train steps, 30 val) with the real model: step time, format failures, context use
+# Usage (from replication/):  sbatch jobs/llama_bench.job      Optional: --export=ALL,MAXLEN=65536,UTIL=0.92
+
+MAXLEN=${MAXLEN:-131072}
+UTIL=${UTIL:-0.90}              # same as every other run
+MODEL_NAME=llama-3.3-70b
+MODEL_DIR=${MODEL_DIR:-/scratch-shared/$USER/ace/models/llama-3.3-70b}
+
+source $HOME/ir2-ACE/replication/jobs/env.sh
+cd $REPO
+RUN=$ACE_SCRATCH/results/llama_bench_${SLURM_JOB_ID}
+mkdir -p $RUN
+trap stop_vllm EXIT
+
+# try_serve LEN LOG: returns 0 once the server is healthy, 1 if vLLM died or took over 30 min
+try_serve() {
+    local len=$1 log=$2
+    PORT=$((20000 + SLURM_JOB_ID % 20000))
+    apptainer exec --nv -B /scratch-shared/$USER "$VLLM_SIF" \
+        vllm serve "$MODEL_DIR" --served-model-name $MODEL_NAME \
+        --dtype $DTYPE --tensor-parallel-size 2 --max-model-len $len --gpu-memory-utilization $UTIL \
+        --generation-config vllm --seed 0 --host 127.0.0.1 --port $PORT --uvicorn-log-level warning \
+        > "$log" 2>&1 &
+    VLLM_PID=$!
+    local waited=0
+    until curl -sf http://localhost:$PORT/health > /dev/null; do
+        if ! kill -0 $VLLM_PID 2>/dev/null; then return 1; fi
+        if [ $waited -ge 1800 ]; then return 1; fi
+        sleep 10; waited=$((waited + 10))
+    done
+    echo "server ready after ${waited}s"
+    return 0
+}
+
+LEN=$MAXLEN
+OK=0
+for attempt in 1 2 3; do
+    LOG=$RUN/vllm_attempt${attempt}_len${LEN}.log
+    echo "attempt $attempt: --max-model-len $LEN --gpu-memory-utilization $UTIL" | tee -a $RUN/attempts.txt
+    nvidia-smi --query-gpu=name,memory.total,memory.free --format=csv > $LOG.gpu 2>&1
+    if try_serve $LEN $LOG; then OK=1; echo "attempt $attempt: OK" >> $RUN/attempts.txt; break; fi
+    echo "attempt $attempt: FAILED" >> $RUN/attempts.txt
+    stop_vllm
+    EST=$(grep -o 'estimated maximum model length is [0-9]*' $LOG | grep -o '[0-9]*$' | tail -1)
+    if [ -n "$EST" ] && [ "$attempt" = 1 ]; then LEN=$EST; else LEN=32768; fi
+done
+if [ $OK != 1 ]; then echo "no configuration started, see $RUN/attempts.txt"; exit 1; fi
+
+grep -E "Model loading took|Available KV cache memory|GPU KV cache size|Maximum concurrency|Memory profiling|non-default args|Loading weights took" $LOG > $RUN/vllm_memory.txt
+nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv > $RUN/gpu_memory_idle.csv
+export LOCAL_VLLM_URL=http://localhost:$PORT/v1
+
+echo "== speed benchmark"
+$PY -m replication.llama_bench --url http://localhost:$PORT --model $MODEL_NAME --max_len $LEN --out $RUN/bench.json \
+    > $RUN/bench.log 2>&1
+nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv > $RUN/gpu_memory_after_bench.csv
+
+echo "== mini ACE run on FiNER with the real model"
+COMMON="--task finer --model $MODEL_NAME --seed 0 --no_thinking_flag"
+T0=$(date +%s)
+PIDS=()
+$PY -m replication.run_ace eval --split val --n 30 --playbook none --out $RUN/mini_base $COMMON > $RUN/mini_base.log 2>&1 & PIDS+=($!)
+$PY -m replication.run_ace train --method ace --n_train 12 --n_val 30 --eval_steps 6 --max_num_rounds 3 \
+    --playbook_token_budget 80000 --out $RUN/mini_ace $COMMON > $RUN/mini_ace.log 2>&1 & PIDS+=($!)
+wait "${PIDS[@]}"
+echo "mini ACE wall time: $(( $(date +%s) - T0 )) s" | tee $RUN/mini_wall.txt
+
+keep_results $RUN llama_bench_${SLURM_JOB_ID}
+cat $RUN/vllm_memory.txt

@@ -1,0 +1,5 @@
+{"t": 1795913907.44, "model": "gpt-oss-120b", "prompt_tokens": 1996, "completion_tokens": 586, "reasoning_tokens": 417, "finish_reason": "stop", "seconds": 10.06}
+{"t": 1795913908.49, "model": "gpt-oss-120b", "prompt_tokens": 2111, "completion_tokens": 668, "reasoning_tokens": 455, "finish_reason": "stop", "seconds": 11.11}
+{"t": 1795913909.04, "model": "gpt-oss-120b", "prompt_tokens": 2062, "completion_tokens": 718, "reasoning_tokens": 516, "finish_reason": "stop", "seconds": 11.66}
+{"t": 1795913910.06, "model": "gpt-oss-120b", "prompt_tokens": 2045, "completion_tokens": 806, "reasoning_tokens": 605, "finish_reason": "stop", "seconds": 12.68}
+{"t": 1795913911.93, "model": "gpt-oss-120b", "prompt_tokens": 2329, "completion_tokens": 999, "reasoning_tokens": 778, "finish_reason": "stop", "seconds": 14.55}

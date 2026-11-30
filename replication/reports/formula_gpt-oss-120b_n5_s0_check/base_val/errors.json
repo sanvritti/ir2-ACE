@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.8,
+  "errors": [
+    {
+      "index": 3,
+      "prediction": "0.69",
+      "ground_truth": "69.44"
+    }
+  ]
+}

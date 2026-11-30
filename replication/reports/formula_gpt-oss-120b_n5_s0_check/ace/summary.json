@@ -1,0 +1,75 @@
+{
+  "args": {
+    "cmd": "train",
+    "task": "formula",
+    "model": "gpt-oss-120b",
+    "out": "/scratch-shared/scur0941/ace/results/formula_gpt-oss-120b_n5_s0_check/ace",
+    "seed": 0,
+    "max_tokens": 8192,
+    "workers": 16,
+    "thinking": false,
+    "no_thinking_flag": false,
+    "provider": "uva",
+    "reasoning_effort": "medium",
+    "max_tokens_param": "max_tokens",
+    "method": "ace",
+    "n_train": 5,
+    "n_val": 5,
+    "eval_steps": 5,
+    "max_num_rounds": 5,
+    "num_epochs": 1,
+    "no_ground_truth": false,
+    "file_order": true,
+    "playbook_token_budget": 80000,
+    "init_playbook": null,
+    "enforce_budget": false,
+    "curator_max_tokens": 16384
+  },
+  "val_curve": [
+    {
+      "step": 5,
+      "val_acc": 0.6,
+      "playbook_tokens": 795,
+      "no_answer": 0
+    }
+  ],
+  "best_val_acc": 0.6,
+  "best_step": 5,
+  "train_pre_acc": 0.6,
+  "train_post_acc": 0.8,
+  "best_playbook": {
+    "tokens": 795,
+    "bullets": 13
+  },
+  "final_playbook": {
+    "tokens": 795,
+    "bullets": 13
+  },
+  "curator_failures": 0,
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 5,
+      "prompt_tokens": 6101,
+      "completion_tokens": 4238,
+      "failed_calls": 0
+    },
+    "adapt/generator": {
+      "calls": 16,
+      "prompt_tokens": 15801,
+      "completion_tokens": 16814,
+      "failed_calls": 0
+    },
+    "adapt/reflector": {
+      "calls": 9,
+      "prompt_tokens": 7909,
+      "completion_tokens": 9039,
+      "failed_calls": 0
+    },
+    "adapt/curator": {
+      "calls": 5,
+      "prompt_tokens": 7051,
+      "completion_tokens": 3996,
+      "failed_calls": 0
+    }
+  }
+}
