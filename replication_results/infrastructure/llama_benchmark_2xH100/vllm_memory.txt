@@ -1,0 +1,6 @@
+(APIServer pid=1596215) INFO 11-29 05:16:14 [utils.py:233] non-default args: {'model_tag': '/scratch-shared/scur0941/ace/models/llama-3.3-70b', 'host': '127.0.0.1', 'port': 25805, 'uvicorn_log_level': 'warning', 'model': '/scratch-shared/scur0941/ace/models/llama-3.3-70b', 'dtype': 'bfloat16', 'max_model_len': 103392, 'served_model_name': ['llama-3.3-70b'], 'generation_config': 'vllm', 'tensor_parallel_size': 2}
+(Worker_TP0 pid=1596776) INFO 11-29 05:17:15 [default_loader.py:384] Loading weights took 26.55 seconds
+(Worker_TP0 pid=1596776) INFO 11-29 05:17:16 [gpu_model_runner.py:4820] Model loading took 65.74 GiB memory and 27.917907 seconds
+(Worker_TP0 pid=1596776) INFO 11-29 05:17:54 [gpu_worker.py:436] Available KV cache memory: 15.78 GiB
+(EngineCore pid=1596685) INFO 11-29 05:17:54 [kv_cache_utils.py:1319] GPU KV cache size: 103,392 tokens
+(EngineCore pid=1596685) INFO 11-29 05:17:54 [kv_cache_utils.py:1324] Maximum concurrency for 103,392 tokens per request: 1.00x

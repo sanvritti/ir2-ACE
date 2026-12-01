@@ -1,0 +1,295 @@
+{
+  "accuracy": 0.71,
+  "errors": [
+    {
+      "index": 9,
+      "prediction": "38512.22",
+      "ground_truth": "35835.68"
+    },
+    {
+      "index": 12,
+      "prediction": "21.0",
+      "ground_truth": "21000000000.0"
+    },
+    {
+      "index": 14,
+      "prediction": "111.79",
+      "ground_truth": "147651.39"
+    },
+    {
+      "index": 1,
+      "prediction": "500.00",
+      "ground_truth": "-1499.76"
+    },
+    {
+      "index": 3,
+      "prediction": "82208.26",
+      "ground_truth": "89606.94"
+    },
+    {
+      "index": 26,
+      "prediction": "11.6",
+      "ground_truth": "0.12"
+    },
+    {
+      "index": 22,
+      "prediction": "0.3",
+      "ground_truth": "30.0"
+    },
+    {
+      "index": 24,
+      "prediction": "31.85",
+      "ground_truth": "69.49"
+    },
+    {
+      "index": 35,
+      "prediction": "The Black-Scholes model is not covered in the provided playbook, and thus the option price cannot be calculated using the given information.",
+      "ground_truth": "1.64"
+    },
+    {
+      "index": 34,
+      "prediction": "34.07",
+      "ground_truth": "0.34"
+    },
+    {
+      "index": 40,
+      "prediction": "30.0",
+      "ground_truth": "0.3"
+    },
+    {
+      "index": 39,
+      "prediction": "36870.0",
+      "ground_truth": "37161.62"
+    },
+    {
+      "index": 41,
+      "prediction": "23567.0",
+      "ground_truth": "23566.95"
+    },
+    {
+      "index": 52,
+      "prediction": "0.475",
+      "ground_truth": "0.47"
+    },
+    {
+      "index": 48,
+      "prediction": "-0.38",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 45,
+      "prediction": "0.0969",
+      "ground_truth": "0.1"
+    },
+    {
+      "index": 51,
+      "prediction": "0.08",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 56,
+      "prediction": "329.41",
+      "ground_truth": "326.04"
+    },
+    {
+      "index": 54,
+      "prediction": "7.0",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 63,
+      "prediction": "1520.0",
+      "ground_truth": "1520000000000.0"
+    },
+    {
+      "index": 73,
+      "prediction": "490.0",
+      "ground_truth": "490000000.0"
+    },
+    {
+      "index": 74,
+      "prediction": "300.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 72,
+      "prediction": "0.07",
+      "ground_truth": "6.67"
+    },
+    {
+      "index": 79,
+      "prediction": "0.0",
+      "ground_truth": "10.61"
+    },
+    {
+      "index": 80,
+      "prediction": "The Black-Scholes call option price cannot be calculated using the provided formulas and strategies.",
+      "ground_truth": "6.9"
+    },
+    {
+      "index": 70,
+      "prediction": "259.06",
+      "ground_truth": "2297.17"
+    },
+    {
+      "index": 95,
+      "prediction": "100.0",
+      "ground_truth": "-100000000.0"
+    },
+    {
+      "index": 62,
+      "prediction": "136842.11",
+      "ground_truth": "2600000.0"
+    },
+    {
+      "index": 100,
+      "prediction": "1.02",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 101,
+      "prediction": "4250.0",
+      "ground_truth": "4250000000000.0"
+    },
+    {
+      "index": 103,
+      "prediction": "13151.46",
+      "ground_truth": "14442.36"
+    },
+    {
+      "index": 108,
+      "prediction": "273000.0",
+      "ground_truth": "343000.0"
+    },
+    {
+      "index": 107,
+      "prediction": "13.18",
+      "ground_truth": "0.13"
+    },
+    {
+      "index": 119,
+      "prediction": "1150.0",
+      "ground_truth": "1150000000.0"
+    },
+    {
+      "index": 118,
+      "prediction": "30.0",
+      "ground_truth": "0.3"
+    },
+    {
+      "index": 122,
+      "prediction": "36692.92",
+      "ground_truth": "61027.09"
+    },
+    {
+      "index": 114,
+      "prediction": "368.45",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 124,
+      "prediction": "119509.45",
+      "ground_truth": "133735.27"
+    },
+    {
+      "index": 112,
+      "prediction": "63399.83",
+      "ground_truth": "9615.38"
+    },
+    {
+      "index": 128,
+      "prediction": "0.0545",
+      "ground_truth": "5.45"
+    },
+    {
+      "index": 126,
+      "prediction": "31.94",
+      "ground_truth": "0.32"
+    },
+    {
+      "index": 115,
+      "prediction": "3.96",
+      "ground_truth": "0.04"
+    },
+    {
+      "index": 134,
+      "prediction": "123.05",
+      "ground_truth": "125482.47"
+    },
+    {
+      "index": 141,
+      "prediction": "0.07",
+      "ground_truth": "6.63"
+    },
+    {
+      "index": 143,
+      "prediction": "36.07",
+      "ground_truth": "35.71"
+    },
+    {
+      "index": 152,
+      "prediction": "25.0",
+      "ground_truth": "0.25"
+    },
+    {
+      "index": 155,
+      "prediction": "400.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 154,
+      "prediction": "280.0",
+      "ground_truth": "280000000.0"
+    },
+    {
+      "index": 164,
+      "prediction": "0.0",
+      "ground_truth": "14.14"
+    },
+    {
+      "index": 156,
+      "prediction": "7.49",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 177,
+      "prediction": "123.2",
+      "ground_truth": "1232.0"
+    },
+    {
+      "index": 171,
+      "prediction": "639.12",
+      "ground_truth": "637.07"
+    },
+    {
+      "index": 166,
+      "prediction": "-1023.44",
+      "ground_truth": "15092.44"
+    },
+    {
+      "index": 180,
+      "prediction": "90.0",
+      "ground_truth": "107.61"
+    },
+    {
+      "index": 178,
+      "prediction": "18230.23",
+      "ground_truth": "18761.26"
+    },
+    {
+      "index": 194,
+      "prediction": "300.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 199,
+      "prediction": "1.79",
+      "ground_truth": "94.29"
+    },
+    {
+      "index": 185,
+      "prediction": "3790.78",
+      "ground_truth": "11717.85"
+    }
+  ]
+}

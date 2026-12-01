@@ -1,0 +1,193 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=26 harmful=0 :: Apply the Treynor Ratio formula: (Return of the portfolio - Risk-free rate) / Beta. This ratio measures the excess return per unit of risk.
+[calc-00002] helpful=1 harmful=0 :: Ensure that all components of the formula are clearly defined and correctly identified from the given data. For example, the portfolio return, risk-free rate, and beta must be accurately extracted.
+[calc-00003] helpful=1 harmful=0 :: Perform the subtraction of the risk-free rate from the portfolio return to calculate the excess return. This step is essential for determining the numerator of the Treynor Ratio.
+[calc-00004] helpful=1 harmful=0 :: Convert percentages to decimal form before performing calculations. For instance, 11% should be converted to 0.11 for accurate computation.
+[calc-00005] helpful=1 harmful=0 :: Divide the excess return by the portfolio's beta to obtain the Treynor Ratio. This final step provides the risk-adjusted return measure.
+[calc-00006] helpful=1 harmful=0 :: Round the final result to two decimal places for clarity and standardization, unless otherwise specified.
+[calc-00007] helpful=2 harmful=0 :: Apply the EV/EBITDA ratio formula: Enterprise Value divided by EBITDA. This ratio measures a company's valuation relative to its earnings.
+[calc-00008] helpful=1 harmful=0 :: Ensure that all components of the formula are clearly defined and correctly identified from the given data. For example, Enterprise Value includes market capitalization, debt, and cash, while EBITDA is earnings before interest, taxes, depreciation, and amortization.
+[calc-00009] helpful=1 harmful=0 :: Perform the division of Enterprise Value by EBITDA to obtain the EV/EBITDA ratio. This step is critical to accurately reflect the company's valuation.
+[calc-00010] helpful=1 harmful=0 :: Verify that the result is a floating point number and does not require rounding unless specified. The EV/EBITDA ratio is often expressed as a decimal or a number with one decimal place.
+[calc-00011] helpful=1 harmful=0 :: Double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the division step.
+[calc-00012] helpful=1 harmful=0 :: Apply the Sortino Ratio formula: (R_p - R_f) / σ_d. This ratio measures the risk-adjusted return of an investment by focusing on downside deviation.
+[calc-00013] helpful=1 harmful=0 :: Convert percentages to decimal form before performing calculations. For instance, 5% should be converted to 0.05 for accurate computation.
+[calc-00014] helpful=1 harmful=0 :: Subtract the risk-free rate from the return to calculate the excess return. This step is essential for determining the numerator of the Sortino Ratio.
+[calc-00015] helpful=1 harmful=0 :: Divide the excess return by the downside deviation to obtain the Sortino Ratio. This final step provides the risk-adjusted return measure.
+[calc-00016] helpful=1 harmful=0 :: Round the final result to two decimal places for clarity and standardization, unless otherwise specified.
+[calc-11001] helpful=1 harmful=0 :: Understand that the Effective Annual Rate (EAR) for a nominal rate compounded annually is equal to the nominal rate itself. This simplifies calculations when compounding occurs once per year.
+[calc-11002] helpful=1 harmful=0 :: Recognize that the formula for EAR is (1 + r/n)^n - 1, and when n = 1 (annual compounding), the EAR simplifies to r. This is a key insight for financial calculations involving compounding.
+[calc-11003] helpful=1 harmful=0 :: Apply the EV/EBITDA ratio formula correctly by ensuring that the Enterprise Value and EBITDA values are in the same units (e.g., both in millions of dollars).
+[calc-11004] helpful=1 harmful=0 :: Interpret the EV/EBITDA ratio in the context of industry benchmarks. A higher ratio may indicate a more expensive valuation, while a lower ratio may suggest undervaluation.
+[calc-11005] helpful=1 harmful=0 :: Be aware that the EV/EBITDA ratio is commonly used for comparing companies within the same industry, as it provides a relative measure of valuation.
+[calc-11011] helpful=2 harmful=0 :: Understand the correct form of the put-call parity formula: $ C + P = S + Xe^{-rt} $. This formula relates the prices of European call and put options with the same strike price and expiration date.
+[calc-11012] helpful=1 harmful=0 :: Rearrange the put-call parity formula to solve for the underlying asset's price: $ S = C + P - Xe^{-rt} $. This is the correct rearrangement to find the stock price.
+[calc-11013] helpful=1 harmful=0 :: Calculate the present value of the strike price using the formula $ Xe^{-rt} $. This involves computing the exponential decay factor based on the risk-free rate and time to maturity.
+[calc-11014] helpful=1 harmful=0 :: Ensure that the risk-free rate is in decimal form and the time to maturity is in years when applying the exponential function. This is crucial for accurate calculations.
+[calc-11015] helpful=1 harmful=0 :: Double-check the signs in the put-call parity formula to avoid errors. The correct formula is $ C + P = S + Xe^{-rt} $, not $ C - P = S - Xe^{-rt} $.
+[calc-11016] helpful=2 harmful=0 :: Apply the dividend yield formula: Annual Dividends per Share divided by Price per Share. This ratio measures the return on investment in the form of dividends.
+[calc-11017] helpful=2 harmful=0 :: Ensure that the dividend yield result is expressed as a floating point number, typically rounded to two decimal places for standardization.
+[calc-11018] helpful=1 harmful=0 :: Verify that the dividend yield calculation uses the correct values for annual dividends per share and price per share. Misalignment of these values can lead to incorrect results.
+[calc-11019] helpful=1 harmful=0 :: Be aware that the dividend yield is often used to compare the income potential of different stocks. A higher yield may indicate a more attractive dividend-paying stock.
+[calc-11020] helpful=1 harmful=0 :: Understand that the dividend yield is a percentage, but it is often expressed as a decimal in calculations. For example, a 5% yield is represented as 0.05.
+[calc-11021] helpful=3 harmful=1 :: Distinguish between the nominal annual rate and the effective annual rate. The effective annual rate accounts for compounding and should be calculated using the formula (1 + r/n)^n - 1.
+[calc-11022] helpful=1 harmful=0 :: Always verify that the question is asking for the effective annual rate (EAR) and not the nominal rate. Misinterpreting the question can lead to incorrect results.
+[calc-11023] helpful=1 harmful=0 :: Ensure that the final answer is rounded to two decimal places as required, unless otherwise specified. This is a standard practice in financial calculations.
+[calc-11024] helpful=1 harmful=0 :: Be cautious of calculation errors when applying the EAR formula. Double-check the exponentiation and subtraction steps to ensure accuracy.
+[calc-11025] helpful=1 harmful=0 :: Understand that the effective annual rate is always greater than or equal to the nominal rate when compounding is involved. This is a key property of the EAR.
+[calc-11026] helpful=1 harmful=0 :: Distinguish between changes in quantities and absolute values. When a question states that a quantity has increased by a certain amount, it refers to the change, not the total value.
+[calc-11027] helpful=1 harmful=0 :: Recognize that without the initial value, it is not possible to calculate the exact unemployment rate if only the change is provided. This highlights the importance of clear question wording.
+[calc-11028] helpful=1 harmful=0 :: When interpreting questions involving changes in quantities, always clarify whether the question provides the total value or the change in value. This ensures accurate application of formulas.
+[calc-11029] helpful=1 harmful=0 :: Be cautious of assuming that an increase in a quantity represents the total value. This is a common conceptual error that can lead to incorrect calculations.
+[calc-11030] helpful=1 harmful=0 :: If the question provides only the change in a quantity, it may not be possible to calculate the exact value without additional information. This is an important consideration when applying formulas.
+[calc-11031] helpful=1 harmful=0 :: Ensure that all percentages are converted to decimal form before performing any calculations. This is crucial for maintaining accuracy in financial formulas.
+[calc-11032] helpful=1 harmful=0 :: Verify that the subtraction of the risk-free rate from the portfolio return is performed correctly. This step is fundamental to the Treynor Ratio calculation.
+[calc-11033] helpful=1 harmful=0 :: Confirm that the beta value is correctly identified and used in the denominator of the Treynor Ratio. An incorrect beta value will lead to an inaccurate result.
+[calc-11034] helpful=1 harmful=0 :: Be mindful of rounding conventions. The final result should be rounded to two decimal places unless the question specifies a different format.
+[calc-11035] helpful=1 harmful=0 :: Understand that the Treynor Ratio is a measure of risk-adjusted return, and it is most useful when comparing portfolios with similar risk profiles.
+[calc-11036] helpful=1 harmful=0 :: Apply the Earnings Per Share (EPS) formula: (Net Income - Preferred Dividends) / Weighted Average Number of Shares Outstanding. This formula calculates the portion of a company's profit allocated to each outstanding share of common stock.
+[calc-11037] helpful=0 harmful=0 :: Ensure that all components of the EPS formula are clearly defined and correctly identified from the given data. For example, Net Income, Preferred Dividends, and the Weighted Average Number of Shares Outstanding must be accurately extracted.
+[calc-11038] helpful=0 harmful=0 :: Perform the subtraction of Preferred Dividends from Net Income to calculate the earnings available to common shareholders. This step is essential for determining the numerator of the EPS calculation.
+[calc-11039] helpful=0 harmful=0 :: Divide the earnings available to common shareholders by the Weighted Average Number of Shares Outstanding to obtain the EPS. This final step provides the earnings per share measure.
+[calc-11040] helpful=0 harmful=0 :: Round the final result to two decimal places for clarity and standardization, unless otherwise specified. This is a standard practice in financial calculations.
+[calc-11041] helpful=0 harmful=0 :: Double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the subtraction and division steps.
+[calc-11042] helpful=0 harmful=0 :: Be aware that the EPS is a key metric used to assess a company's profitability and is often used in valuation models and comparisons between companies.
+[calc-11043] helpful=0 harmful=0 :: Understand that the EPS is not a direct measure of profitability but rather a measure of profitability per share. This distinction is important for accurate interpretation.
+[calc-11044] helpful=0 harmful=0 :: Recognize that the EPS can be affected by changes in the number of shares outstanding, such as through stock buybacks or stock issuances. This is an important consideration when analyzing EPS trends.
+[calc-11045] helpful=0 harmful=0 :: Be cautious of using the wrong number of shares in the EPS calculation. The Weighted Average Number of Shares Outstanding should be used, not the total number of shares at the end of the period.
+[calc-11046] helpful=2 harmful=0 :: Understand the correct formula for calculating the Annual Percentage Rate (APR): (Total Finance Charge / Principal) * (365 / Number of Days). This formula annualizes the periodic rate based on the loan term.
+[calc-11047] helpful=1 harmful=0 :: Ensure that the total finance charge is correctly calculated as the sum of all fees and interest charges. This is essential for accurate APR computation.
+[calc-11048] helpful=1 harmful=0 :: Convert the result of the APR formula to a percentage by multiplying by 100. This step ensures the final answer is expressed in the standard percentage format.
+[calc-11049] helpful=1 harmful=0 :: Be aware that the APR is typically expressed as a decimal or a percentage, depending on the context. Always verify the required format in the question.
+[calc-11050] helpful=1 harmful=0 :: Avoid using the incorrect formula that includes an extra multiplication by the number of days in a year. The correct formula does not require this step.
+[calc-11051] helpful=1 harmful=0 :: Recognize that the APR calculation should not include compounding effects unless specified. The formula provided is for simple interest-based APR.
+[calc-11052] helpful=1 harmful=0 :: Double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the division and multiplication steps.
+[calc-11053] helpful=1 harmful=0 :: Be cautious of misinterpreting the loan term. The number of days in the loan term should be used as the denominator in the APR formula.
+[calc-11054] helpful=1 harmful=0 :: Understand that the APR is a standardized measure of the cost of borrowing and is used to compare different loan products.
+[calc-11055] helpful=1 harmful=0 :: Be aware that the APR may differ from the actual interest rate due to the inclusion of additional fees and charges in the total finance charge.
+[calc-11056] helpful=1 harmful=0 :: Ensure that the final answer is expressed as a floating point number representing the percentage, not as a decimal ratio. For example, a 5% result should be expressed as 5.0, not 0.05.
+[calc-11057] helpful=1 harmful=0 :: Always verify the required format of the answer, especially when expressing percentages as floating point numbers. The Net Profit Margin is typically expressed as a percentage, so the answer should be in the form of a number with a decimal point, not as a decimal ratio.
+[calc-11058] helpful=3 harmful=0 :: Understand that the Net Profit Margin is calculated as (Net Profit / Revenue) * 100, and the result should be expressed as a percentage, not as a decimal. This ensures the answer aligns with standard financial reporting practices.
+[calc-11059] helpful=1 harmful=0 :: Be aware that the final answer should match the expected format, which is typically a floating point number representing the percentage. This requires careful attention to the question's formatting requirements.
+[calc-11060] helpful=2 harmful=0 :: Double-check the final answer to ensure it is expressed in the correct format, especially when the question specifies that the result should be a percentage as a floating point number.
+[calc-11061] helpful=1 harmful=0 :: Be mindful of rounding conventions when expressing percentages as floating point numbers. If the ground truth answer uses one decimal place, avoid adding an extra decimal place beyond what is necessary.
+[calc-11062] helpful=1 harmful=0 :: When expressing a percentage as a floating point number, ensure that it matches the required precision as specified in the question. For example, if the ground truth answer is 14.0, avoid expressing it as 14.00.
+[calc-11063] helpful=1 harmful=0 :: Always verify the required format of the answer, especially when the question specifies that the result should be a floating point number. This includes checking whether the answer should be rounded to one or two decimal places.
+[calc-11064] helpful=2 harmful=0 :: Understand that the Operating Margin is calculated as (Operating Income / Revenue) * 100, and the result should be expressed as a floating point number. This ensures the answer aligns with standard financial reporting practices.
+[calc-11065] helpful=2 harmful=0 :: Be aware that the final answer should match the expected format, which is typically a floating point number representing the percentage. This requires careful attention to the question's formatting requirements.
+[calc-11066] helpful=1 harmful=0 :: Double-check the final answer to ensure it is expressed in the correct format, especially when the question specifies that the result should be a percentage as a floating point number.
+[calc-11067] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the values provided are in the right format. This is crucial for accurate results, as demonstrated in the debt-to-equity ratio example.
+[calc-11068] helpful=1 harmful=0 :: Be cautious of unnecessary rounding unless explicitly required. In the debt-to-equity ratio example, the result was already to two decimal places, so no further rounding was needed.
+[calc-11069] helpful=1 harmful=0 :: Verify that the formula is correctly applied to the given values. In the debt-to-equity ratio example, the formula was correctly used with the provided liabilities and equity values.
+[calc-11070] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11071] helpful=2 harmful=0 :: Understand that the debt-to-equity ratio is calculated as Total Liabilities divided by Shareholders' Equity. This is a fundamental financial ratio used to assess a company's leverage.
+[calc-11072] helpful=1 harmful=0 :: Ensure that the values used in the calculation are correctly identified and extracted from the given data. In the debt-to-equity ratio example, the liabilities and equity values were correctly identified.
+[calc-11073] helpful=1 harmful=0 :: Be aware that the debt-to-equity ratio provides insight into a company's financial leverage and risk profile. A higher ratio indicates greater reliance on debt financing.
+[calc-11074] helpful=1 harmful=0 :: Always double-check the arithmetic operations to ensure there are no calculation errors. This is essential for accurate financial ratio calculations.
+[calc-11075] helpful=1 harmful=0 :: Recognize that the debt-to-equity ratio is often used in conjunction with other financial ratios to provide a comprehensive view of a company's financial health.
+[calc-11076] helpful=1 harmful=0 :: Understand that the debt-to-equity ratio is a key metric in financial analysis and is used by investors and creditors to assess a company's risk and solvency.
+[calc-11077] helpful=1 harmful=0 :: Be cautious of misinterpreting the ratio's implications. A high debt-to-equity ratio may indicate higher financial risk, while a low ratio may suggest a more conservative capital structure.
+[calc-11078] helpful=1 harmful=0 :: Always ensure that the final answer is expressed in the correct format, typically as a decimal or a number with one or two decimal places, depending on the context.
+[calc-11079] helpful=1 harmful=0 :: Recognize that the debt-to-equity ratio is a fundamental financial metric that requires careful application and interpretation to provide meaningful insights.
+[calc-11080] helpful=1 harmful=0 :: Always verify that the units of the inputs are consistent and that the formula is correctly applied. Ensure that the final answer is formatted as a floating point number and rounded appropriately.
+[calc-11081] helpful=2 harmful=0 :: Be aware that the Price-to-Book (P/B) Ratio is calculated as Market Price per Share divided by Book Value per Share. This ratio provides insight into a company's valuation relative to its book value.
+[calc-11082] helpful=2 harmful=0 :: Ensure that the market price and book value are in the same units (e.g., both in dollars) before performing the division. This is crucial for accurate calculation.
+[calc-11083] helpful=2 harmful=0 :: Perform the division of the market price by the book value to obtain the P/B Ratio. This step is essential for determining the valuation metric.
+[calc-11084] helpful=2 harmful=0 :: Round the final result to two decimal places for clarity and standardization, unless otherwise specified. This is a standard practice in financial calculations.
+[calc-11085] helpful=1 harmful=0 :: Be cautious of misinterpreting the P/B Ratio. A ratio greater than 1 indicates that the market value is higher than the book value, while a ratio less than 1 suggests the opposite.
+[calc-11086] helpful=1 harmful=0 :: Recognize that the P/B Ratio is often used to compare companies within the same industry, as it provides a relative measure of valuation.
+[calc-11087] helpful=1 harmful=0 :: Understand that the P/B Ratio is not a standalone metric but should be interpreted in the context of industry norms and company-specific factors.
+[calc-11088] helpful=1 harmful=0 :: Be aware that the P/B Ratio can be influenced by factors such as market sentiment, growth prospects, and accounting practices. This is important for accurate interpretation.
+[calc-11089] helpful=1 harmful=0 :: Always double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the division step and the rounding of the final result.
+[calc-11090] helpful=1 harmful=0 :: Recognize that the P/B Ratio is a useful tool for assessing whether a company is overvalued or undervalued relative to its book value.
+[calc-11091] helpful=2 harmful=0 :: Understand that the Quick Ratio is calculated by subtracting inventories from current assets and dividing the result by current liabilities. This is a key financial metric used to assess a company's short-term liquidity.
+[calc-11092] helpful=1 harmful=0 :: Ensure that the values used in the Quick Ratio calculation are correctly identified and extracted from the given data. For example, current assets, inventories, and current liabilities must be accurately extracted.
+[calc-11093] helpful=1 harmful=0 :: Be aware that inventories are excluded from the Quick Ratio calculation because they are not as liquid as cash or accounts receivable. This distinction is crucial for accurate interpretation.
+[calc-11094] helpful=1 harmful=0 :: Perform the subtraction of inventories from current assets to calculate the liquid assets available for short-term obligations. This step is essential for determining the numerator of the Quick Ratio.
+[calc-11095] helpful=1 harmful=0 :: Divide the liquid assets by current liabilities to obtain the Quick Ratio. This final step provides the measure of a company's ability to meet its short-term obligations.
+[calc-11096] helpful=1 harmful=0 :: Round the final result to two decimal places for clarity and standardization, unless otherwise specified. This is a standard practice in financial calculations.
+[calc-11097] helpful=1 harmful=0 :: Always double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the subtraction and division steps.
+[calc-11098] helpful=1 harmful=0 :: Recognize that the Quick Ratio is often used in conjunction with other liquidity ratios to provide a comprehensive view of a company's financial health.
+[calc-11099] helpful=1 harmful=0 :: Be cautious of misinterpreting the Quick Ratio's implications. A higher ratio indicates greater liquidity, while a lower ratio may suggest potential liquidity issues.
+[calc-11100] helpful=1 harmful=0 :: Understand that the Quick Ratio is a key metric in financial analysis and is used by investors and creditors to assess a company's short-term solvency.
+[calc-11101] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the values provided are in the right format. This is crucial for accurate results, as demonstrated in the Quick Ratio example.
+[calc-11102] helpful=1 harmful=0 :: Be cautious of unnecessary rounding unless explicitly required. In the Quick Ratio example, the result was already to two decimal places, so no further rounding was needed.
+[calc-11103] helpful=1 harmful=0 :: Verify that the formula is correctly applied to the given values. In the Quick Ratio example, the formula was correctly used with the provided current assets, inventories, and current liabilities.
+[calc-11104] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11105] helpful=1 harmful=0 :: Understand that the Quick Ratio is a fundamental financial metric that requires careful application and interpretation to provide meaningful insights.
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[fin-00001] helpful=0 harmful=1 :: Avoid using the total Current Assets instead of subtracting Inventories. This would overstate the company's liquidity and lead to an inaccurate Quick Ratio.
+[fin-00002] helpful=0 harmful=22 :: Do not include non-liquid assets in the Current Assets portion of the formula. Only include assets that can be quickly converted to cash.
+[fin-00003] helpful=0 harmful=1 :: Be cautious of misinterpreting Current Liabilities. Ensure that all short-term obligations are included, such as accounts payable, short-term debt, and accrued expenses.
+[fin-00004] helpful=0 harmful=1 :: Avoid rounding the final result unless explicitly required. The Quick Ratio is often used for comparison purposes, and precision is important.
+[fin-00005] helpful=0 harmful=1 :: Do not confuse the Quick Ratio with the Current Ratio. The Quick Ratio excludes Inventories, while the Current Ratio includes all Current Assets.
+
+## PROBLEM-SOLVING HEURISTICS
+
+[pro-00001] helpful=1 harmful=0 :: Start by identifying the key financial components required for the formula. This includes locating the portfolio return, risk-free rate, and beta in the provided data.
+[pro-00002] helpful=1 harmful=0 :: Use the formula as a guide to structure your calculations. Break down the problem into smaller steps to ensure accuracy and clarity.
+[pro-00003] helpful=1 harmful=0 :: Always cross-verify the final result with the expected format. For instance, the Treynor Ratio is typically a decimal number, not a percentage.
+[pro-00004] helpful=1 harmful=0 :: If the result is not a floating point number, recheck the arithmetic operations. This could indicate a miscalculation or misinterpretation of the data.
+[pro-00005] helpful=1 harmful=0 :: Consider the context of the question. If the question provides additional information, ensure that it is used appropriately to refine the calculation.
+
+## CONTEXT CLUES & INDICATORS
+
+[con-00001] helpful=1 harmful=0 :: Look for keywords such as "Treynor Ratio," "risk-adjusted return," or "portfolio performance" to identify the correct formula to apply.
+[con-00002] helpful=1 harmful=0 :: Pay attention to the structure of the data provided. If the question includes portfolio return, risk-free rate, and beta, the Treynor Ratio is likely the required calculation.
+[con-00003] helpful=1 harmful=0 :: Be aware of the difference between the Treynor Ratio and other risk-adjusted return metrics like the Sharpe Ratio. The Treynor Ratio uses beta, while the Sharpe Ratio uses standard deviation.
+[con-00004] helpful=1 harmful=0 :: If the question mentions "excluding market risk" or "using beta," this is a strong indicator that the Treynor Ratio is the correct approach.
+[con-00005] helpful=1 harmful=0 :: If the question asks for a "more focused" measure of risk-adjusted return, the Treynor Ratio is the appropriate choice.
+
+## OTHERS
+
+[oth-00001] helpful=1 harmful=0 :: Always refer to the standard formula for financial ratios. This ensures consistency and accuracy in your calculations.
+[oth-00002] helpful=1 harmful=0 :: When in doubt, recheck the formula and the components involved. This helps prevent errors and ensures that the final result is reliable.
+[oth-00003] helpful=1 harmful=0 :: Use the Treynor Ratio to assess a portfolio's performance relative to its risk. This is particularly useful in evaluating investment strategies.
+[oth-00004] helpful=1 harmful=0 :: The Treynor Ratio is a useful tool for comparing portfolios with different levels of risk. It provides insight into their risk-adjusted performance.
+[oth-00005] helpful=1 harmful=0 :: If the Treynor Ratio is significantly higher than the industry average, it may indicate superior risk-adjusted performance. If it is lower, it may suggest underperformance.
+
+[calc-11106] helpful=2 harmful=0 :: Recognize that financial ratios like Return on Equity (ROE) are typically expressed as percentages, not decimals. Always convert the decimal result to a percentage by multiplying by 100.
+[calc-11107] helpful=2 harmful=0 :: Ensure that the final answer is expressed as a floating point number representing the percentage, not as a decimal ratio. For example, a 15% result should be expressed as 15.0, not 0.15.
+[calc-11108] helpful=1 harmful=0 :: Always verify the required format of the answer, especially when expressing percentages as floating point numbers. This includes checking whether the answer should be rounded to one or two decimal places.
+[calc-11109] helpful=1 harmful=0 :: Be mindful of rounding conventions when expressing percentages as floating point numbers. If the ground truth answer uses one decimal place, avoid adding an extra decimal place beyond what is necessary.
+[calc-11110] helpful=1 harmful=0 :: When expressing a percentage as a floating point number, ensure that it matches the required precision as specified in the question. For example, if the ground truth answer is 15.0, avoid expressing it as 15.00.
+[calc-11111] helpful=3 harmful=0 :: Apply the working capital formula: Current Assets minus Current Liabilities. This is a fundamental financial metric used to assess a company's short-term liquidity.
+[calc-11112] helpful=1 harmful=0 :: Ensure that the values used in the working capital calculation are correctly identified and extracted from the given data. For example, current assets and current liabilities must be accurately extracted.
+[calc-11113] helpful=1 harmful=0 :: Be aware that working capital provides insight into a company's financial health and operational efficiency. A positive working capital indicates that the company has sufficient short-term assets to cover its short-term obligations.
+[calc-11114] helpful=1 harmful=0 :: Always double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the subtraction step.
+[calc-11115] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11116] helpful=1 harmful=0 :: Understand that the working capital is a key metric in financial analysis and is used by investors and creditors to assess a company's short-term solvency.
+[calc-11117] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the values provided are in the right format. This is crucial for accurate results, as demonstrated in the working capital example.
+[calc-11118] helpful=1 harmful=0 :: Be cautious of unnecessary rounding unless explicitly required. In the working capital example, the result was already to two decimal places, so no further rounding was needed.
+[calc-11119] helpful=1 harmful=0 :: Verify that the formula is correctly applied to the given values. In the working capital example, the formula was correctly used with the provided current assets and current liabilities.
+[calc-11120] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11121] helpful=1 harmful=0 :: Understand that the working capital is a fundamental financial metric that requires careful application and interpretation to provide meaningful insights.
+
+[calc-11122] helpful=4 harmful=0 :: Understand that free cash flow is calculated by subtracting capital expenditures (CAPEX) from operating cash flow. This is a fundamental financial metric used to assess a company's cash generation ability.
+[calc-11123] helpful=1 harmful=0 :: Ensure that all components of the formula are clearly defined and correctly identified from the given data. For example, operating cash flow and capital expenditures must be accurately extracted.
+[calc-11124] helpful=1 harmful=0 :: Perform the subtraction of capital expenditures from operating cash flow to calculate the free cash flow. This step is essential for determining the company's cash generation ability.
+[calc-11125] helpful=1 harmful=0 :: Be aware that the result should be expressed as a floating point number and does not require rounding unless specified. Free cash flow is often expressed as a decimal or a number with one decimal place.
+[calc-11126] helpful=1 harmful=0 :: Double-check the arithmetic operations to ensure there are no calculation errors. This includes verifying the subtraction step.
+[calc-11127] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11128] helpful=1 harmful=0 :: Understand that the free cash flow is a key metric in financial analysis and is used by investors and creditors to assess a company's cash generation ability.
+[calc-11129] helpful=1 harmful=0 :: Always ensure that the correct formula is applied and that the values provided are in the right format. This is crucial for accurate results, as demonstrated in the free cash flow example.
+[calc-11130] helpful=1 harmful=0 :: Be cautious of unnecessary rounding unless explicitly required. In the free cash flow example, the result was already to two decimal places, so no further rounding was needed.
+[calc-11131] helpful=1 harmful=0 :: Verify that the formula is correctly applied to the given values. In the free cash flow example, the formula was correctly used with the provided operating cash flow and capital expenditures.
+[calc-11132] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11133] helpful=1 harmful=0 :: Understand that the free cash flow is a fundamental financial metric that requires careful application and interpretation to provide meaningful insights.
+
+[calc-11134] helpful=1 harmful=0 :: Understand that the Net Profit Margin is calculated as (Net Profit / Revenue) * 100, and the result should be expressed as a percentage, not as a decimal. This ensures the answer aligns with standard financial reporting practices.
+[calc-11135] helpful=1 harmful=0 :: Be aware that the final answer should match the expected format, which is typically a floating point number representing the percentage. This requires careful attention to the question's formatting requirements.
+[calc-11136] helpful=1 harmful=0 :: Double-check the final answer to ensure it is expressed in the correct format, especially when the question specifies that the result should be a percentage as a floating point number.
+[calc-11137] helpful=1 harmful=0 :: Be mindful of rounding conventions when expressing percentages as floating point numbers. If the ground truth answer uses one decimal place, avoid adding an extra decimal place beyond what is necessary.
+[calc-11138] helpful=1 harmful=0 :: When expressing a percentage as a floating point number, ensure that it matches the required precision as specified in the question. For example, if the ground truth answer is 30.0, avoid expressing it as 30.00.
+[calc-11139] helpful=1 harmful=0 :: Always verify the required format of the answer, especially when the question specifies that the result should be a floating point number. This includes checking whether the answer should be rounded to one or two decimal places.
+[calc-11140] helpful=1 harmful=0 :: Recognize that the final answer must align with the ground truth, which may not be available during the calculation. This means the prediction must be as close as possible to the correct answer.
+[calc-11141] helpful=1 harmful=0 :: Understand that the Net Profit Margin is a fundamental financial metric that requires careful application and interpretation to provide meaningful insights.

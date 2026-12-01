@@ -1,0 +1,4 @@
+attempt 1: --max-model-len 131072 --gpu-memory-utilization 0.90
+attempt 1: FAILED
+attempt 2: --max-model-len 103392 --gpu-memory-utilization 0.90
+attempt 2: OK

@@ -1,0 +1,26 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00002] helpful=1 harmful=0 :: After computing a ratio, round the result to the nearest hundredth (two decimal places) and present it as a plain floating‑point number (e.g., 2.00 or 2.0) without additional wording.
+[sai-00005] helpful=0 harmful=0 :: When calculating ROI, ensure every cost incurred (purchase price, renovation, fees, etc.) is summed into the total investment before computing the profit ratio.
+[sai-00006] helpful=0 harmful=0 :: Always determine the timing of each cash flow before discounting. If a cash flow occurs at the beginning of a period (or immediately), it is not discounted for that period (t = 0). End‑of‑period cash flows are discounted one period later (t = 1, 2, ...). Use the problem wording such as "for the next year" or "immediately" to decide.
+[sai-00009] helpful=0 harmful=0 :: Always convert percentage values to their decimal equivalents (e.g., 7% → 0.07) before using them in any financial formula; failing to do so will produce inflated results.
+[sai-00012] helpful=0 harmful=0 :: When presenting the CAPM expected return, output the result as a decimal fraction rounded to two decimal places (e.g., 0.055 → 0.06) and do not convert it to a percentage.
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=1 harmful=0 :: Current Ratio = Current Assets ÷ Current Liabilities. Use the exact values given; do not adjust for depreciation or other factors unless explicitly stated.
+[calc-00004] helpful=0 harmful=0 :: ROI = (Sale Price – (Purchase Price + Renovation Cost)) ÷ (Purchase Price + Renovation Cost). Compute profit first, then divide by total investment.
+[calc-00007] helpful=0 harmful=0 :: Net Present Value (NPV) = Σ_{i=0}^{n} \frac{CF_i}{(1 + r)^{t_i}} where t_i is the number of periods after the cash flow occurs. For an immediate cash flow, t_i = 0 (no discount). For cash flows at the end of each year, t_i = 1, 2, … accordingly.
+[calc-00010] helpful=0 harmful=0 :: Sharpe Ratio = (Portfolio Return – Risk‑Free Rate) ÷ Standard Deviation of Portfolio Returns. Ensure all inputs are expressed as decimals, compute the excess return, divide by the standard deviation, and round the final answer to two decimal places.
+[calc-00011] helpful=0 harmful=0 :: CAPM Expected Return = Risk‑Free Rate + Beta × (Market Return – Risk‑Free Rate). Ensure all rates are expressed as decimals before calculation.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00003] helpful=0 harmful=0 :: Do not include commas, currency symbols, or explanatory text in the final numeric answer; output only the numeric value.
+[err-00008] helpful=0 harmful=0 :: Do not automatically assume cash flows are end‑of‑period. Misreading phrases like "for the next year" can cause an extra year of discounting, leading to an underestimated NPV.
+[err-00013] helpful=0 harmful=0 :: Do not treat the CAPM result as a percentage; leaving it as 5.5% instead of the required decimal 0.06 leads to an incorrect answer.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS

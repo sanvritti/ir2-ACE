@@ -1,0 +1,36 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "formula",
+    "model": "qwen3-8b",
+    "out": "/scratch-shared/scur0941/ace/results/formula_qwen3-8b_n200_s1/append_test",
+    "seed": 1,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "split": "test",
+    "n": null,
+    "playbook": "/scratch-shared/scur0941/ace/results/formula_qwen3-8b_n200_s1/append/best_playbook.txt",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.745,
+    "correct": 149,
+    "total": 200,
+    "no_answer": 1,
+    "requested": 200,
+    "format_failure_rate": 0.005
+  },
+  "playbook": {
+    "tokens": 11418,
+    "bullets": 200
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 200,
+      "prompt_tokens": 2493324,
+      "completion_tokens": 50021,
+      "failed_calls": 0
+    }
+  }
+}

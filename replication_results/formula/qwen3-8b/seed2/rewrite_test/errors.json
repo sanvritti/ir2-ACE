@@ -1,0 +1,315 @@
+{
+  "accuracy": 0.69,
+  "errors": [
+    {
+      "index": 3,
+      "prediction": "0.15",
+      "ground_truth": "15.0"
+    },
+    {
+      "index": 9,
+      "prediction": "0.375",
+      "ground_truth": "37.5"
+    },
+    {
+      "index": 2,
+      "prediction": "-1026.43",
+      "ground_truth": "15092.44"
+    },
+    {
+      "index": 14,
+      "prediction": "31.94",
+      "ground_truth": "0.32"
+    },
+    {
+      "index": 22,
+      "prediction": "38512.22",
+      "ground_truth": "35835.68"
+    },
+    {
+      "index": 19,
+      "prediction": "108.7",
+      "ground_truth": "107.61"
+    },
+    {
+      "index": 30,
+      "prediction": "0.07",
+      "ground_truth": "6.63"
+    },
+    {
+      "index": 31,
+      "prediction": "31.49",
+      "ground_truth": "69.49"
+    },
+    {
+      "index": 32,
+      "prediction": "0.096",
+      "ground_truth": "9.6"
+    },
+    {
+      "index": 35,
+      "prediction": "4.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 37,
+      "prediction": "0.3",
+      "ground_truth": "30.0"
+    },
+    {
+      "index": 33,
+      "prediction": "37150.89",
+      "ground_truth": "37161.62"
+    },
+    {
+      "index": 39,
+      "prediction": "0.2",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 34,
+      "prediction": "93579.31",
+      "ground_truth": "89606.94"
+    },
+    {
+      "index": 40,
+      "prediction": "6014.62",
+      "ground_truth": "5953.38"
+    },
+    {
+      "index": 49,
+      "prediction": "0.15",
+      "ground_truth": "15.0"
+    },
+    {
+      "index": 47,
+      "prediction": "0.0",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 61,
+      "prediction": "100.0",
+      "ground_truth": "-100000000.0"
+    },
+    {
+      "index": 60,
+      "prediction": "123.2",
+      "ground_truth": "1232.0"
+    },
+    {
+      "index": 68,
+      "prediction": "0.2",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 64,
+      "prediction": "0.15",
+      "ground_truth": "15.0"
+    },
+    {
+      "index": 67,
+      "prediction": "13.89",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 70,
+      "prediction": "0.18",
+      "ground_truth": "18.0"
+    },
+    {
+      "index": 80,
+      "prediction": "1150.0",
+      "ground_truth": "1150000000.0"
+    },
+    {
+      "index": 89,
+      "prediction": "0.25",
+      "ground_truth": "25.0"
+    },
+    {
+      "index": 91,
+      "prediction": "133.33",
+      "ground_truth": "40.0"
+    },
+    {
+      "index": 85,
+      "prediction": "0.11",
+      "ground_truth": "0.1"
+    },
+    {
+      "index": 82,
+      "prediction": "2.08",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 88,
+      "prediction": "5.43",
+      "ground_truth": "14.14"
+    },
+    {
+      "index": 97,
+      "prediction": "0.25",
+      "ground_truth": "25.0"
+    },
+    {
+      "index": 106,
+      "prediction": "21.0",
+      "ground_truth": "21000000000.0"
+    },
+    {
+      "index": 100,
+      "prediction": "0.12",
+      "ground_truth": "0.13"
+    },
+    {
+      "index": 110,
+      "prediction": "123.09",
+      "ground_truth": "125482.47"
+    },
+    {
+      "index": 95,
+      "prediction": "136842.11",
+      "ground_truth": "2600000.0"
+    },
+    {
+      "index": 112,
+      "prediction": "14255.17",
+      "ground_truth": "7600.0"
+    },
+    {
+      "index": 105,
+      "prediction": "2.34",
+      "ground_truth": "1.64"
+    },
+    {
+      "index": 104,
+      "prediction": "0.66",
+      "ground_truth": "0.65"
+    },
+    {
+      "index": 109,
+      "prediction": "6.83",
+      "ground_truth": "10.61"
+    },
+    {
+      "index": 115,
+      "prediction": "300.0",
+      "ground_truth": "3.0"
+    },
+    {
+      "index": 121,
+      "prediction": "1337352.3",
+      "ground_truth": "133735.27"
+    },
+    {
+      "index": 124,
+      "prediction": "0.0969",
+      "ground_truth": "0.1"
+    },
+    {
+      "index": 125,
+      "prediction": "34294.47",
+      "ground_truth": "9615.38"
+    },
+    {
+      "index": 133,
+      "prediction": "500.0",
+      "ground_truth": "-1499.76"
+    },
+    {
+      "index": 134,
+      "prediction": "0.2",
+      "ground_truth": "20.0"
+    },
+    {
+      "index": 143,
+      "prediction": "0.37",
+      "ground_truth": "37.14"
+    },
+    {
+      "index": 148,
+      "prediction": "110.24",
+      "ground_truth": "2297.17"
+    },
+    {
+      "index": 146,
+      "prediction": "0.33",
+      "ground_truth": "33.33"
+    },
+    {
+      "index": 159,
+      "prediction": "1520.0",
+      "ground_truth": "1520000000000.0"
+    },
+    {
+      "index": 161,
+      "prediction": "662.52",
+      "ground_truth": "637.07"
+    },
+    {
+      "index": 154,
+      "prediction": "5.42",
+      "ground_truth": "6.9"
+    },
+    {
+      "index": 157,
+      "prediction": "85.91",
+      "ground_truth": "94.29"
+    },
+    {
+      "index": 166,
+      "prediction": "147872.22",
+      "ground_truth": "147651.39"
+    },
+    {
+      "index": 171,
+      "prediction": "24.66",
+      "ground_truth": "0.34"
+    },
+    {
+      "index": 173,
+      "prediction": "1379.08",
+      "ground_truth": "11717.85"
+    },
+    {
+      "index": 175,
+      "prediction": "18230.23",
+      "ground_truth": "18761.26"
+    },
+    {
+      "index": 179,
+      "prediction": "0.05",
+      "ground_truth": "5.45"
+    },
+    {
+      "index": 178,
+      "prediction": "0.07",
+      "ground_truth": "6.67"
+    },
+    {
+      "index": 184,
+      "prediction": "0.08",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 192,
+      "prediction": "273000.0",
+      "ground_truth": "343000.0"
+    },
+    {
+      "index": 199,
+      "prediction": "0.475",
+      "ground_truth": "0.47"
+    },
+    {
+      "index": 191,
+      "prediction": "4250.0",
+      "ground_truth": "4250000000000.0"
+    },
+    {
+      "index": 197,
+      "prediction": "12323.45",
+      "ground_truth": "14442.36"
+    }
+  ]
+}

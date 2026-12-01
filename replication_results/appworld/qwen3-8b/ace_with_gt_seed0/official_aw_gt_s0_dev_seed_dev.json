@@ -1,0 +1,9 @@
+{
+  "experiment": "aw_gt_s0_dev_seed",
+  "dataset": "dev",
+  "tasks": 57,
+  "partial": false,
+  "tasks_without_output_scored_as_failed": 0,
+  "tgc": 35.1,
+  "sgc": 10.5
+}

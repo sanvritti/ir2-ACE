@@ -1,0 +1,44 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "finer",
+    "model": "gpt-oss-120b",
+    "out": "/scratch-shared/scur0941/ace/results/finer_gpt-oss-120b_n1000_s0/ace_test",
+    "seed": 0,
+    "max_tokens": 8192,
+    "workers": 8,
+    "thinking": false,
+    "no_thinking_flag": false,
+    "provider": "uva",
+    "reasoning_effort": "medium",
+    "max_tokens_param": "max_tokens",
+    "api_max_attempts": 8,
+    "api_backoff_base": 10.0,
+    "api_backoff_cap": 120.0,
+    "split": "test",
+    "n": null,
+    "playbook": "/scratch-shared/scur0941/ace/results/finer_gpt-oss-120b_n1000_s0/ace/ace_run_20261129_021209_finer_offline/intermediate_playbooks/epoch_1_step_300_playbook.txt",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.7250566893424036,
+    "correct": 166,
+    "total": 441,
+    "no_answer": 0,
+    "requested": 441,
+    "unscored": 0,
+    "format_failure_rate": 0.0
+  },
+  "playbook": {
+    "tokens": 50157,
+    "bullets": 600
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 441,
+      "prompt_tokens": 22745603,
+      "completion_tokens": 816690,
+      "failed_calls": 0
+    }
+  }
+}

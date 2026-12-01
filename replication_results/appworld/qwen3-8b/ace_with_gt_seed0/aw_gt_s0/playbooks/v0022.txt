@@ -1,0 +1,61 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00011] Always resolve detailed information about songs, including play counts, using the `show_song` API rather than assuming it is directly available in the song library. This ensures accurate and reliable data for making decisions.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00046] For file system operations, ensure that the correct access token is included in API calls. Use the 'create_file' API with the appropriate access token to write files, and verify that the file path is correctly formatted.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00009] Verify that the like count data is accurate and matches the song details. Ensure that the song titles are correctly mapped to their respective like counts to avoid misrepresentation of the most-liked song.
+[vc-00010] Verify that the play count data is accurate and matches the song details. Ensure that the song titles are correctly mapped to their respective play counts to avoid misrepresentation of the least-played song.
+[vc-00012] Verify that the song IDs are retrieved from the correct data source (album library) using the `show_album_library` API, not from the playlist library. This ensures that the most-played song is accurately identified based on the correct set of songs.
+[vc-00013] Verify that the song IDs are retrieved from the correct data source (album library) using the `show_album_library` API, not from the playlist library. This ensures that the most-played song is accurately identified based on the correct set of songs.
+[vc-00014] Verify that the access token is included in all API calls that require authentication. Ensure that the correct API is used to check for existing reviews and that pagination is handled properly. Correctly handle the case where a song already has a review by checking the review_count field in the song details.
+[vc-00015] Verify that the `show_song_reviews` API is used with proper pagination and filtering to check for existing reviews. Ensure that the `like_count` and `rating` fields are correctly checked to identify songs that need to be rated, and only update ratings for songs that have been liked and have a rating less than 5.
+[vc-00016] Verify that the `show_song_reviews` API is used with proper pagination and filtering to check for existing reviews. Ensure that the `like_count` and `rating` fields are correctly checked to identify songs that need to be rated, and only update ratings for songs that have been liked and have a rating less than 5.
+[vc-00017] Verify that the `show_song_reviews` API is used with proper filtering to check for existing reviews authored by the current user. Ensure that the `review_song` API is only called if no existing review is found for the current user.
+[vc-00018] Verify that the `show_song_reviews` API is used with proper filtering to check for existing reviews authored by the current user. Ensure that the `review_song` API is only called if no existing review is found for the current user.
+[vc-00019] Verify that roommate identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like last names. Ensure that each transaction is checked for whether it has already been liked before attempting to like it.
+[vc-00020] Verify that roommate identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like last names. Ensure that each transaction is checked for whether it has already been liked before attempting to like it.
+[vc-00021] Verify that the `created_at` field is used to filter transactions by date, ensuring that only transactions from today are processed.
+[vc-00022] Verify that the `like_transaction` API is used correctly to like transactions, and ensure that the transaction ID is used instead of relying on `like_count` to determine if a transaction has already been liked.
+[vc-00023] Verify that roommate identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like last names. Ensure that each transaction is checked for whether it has already been liked before attempting to like it.
+[vc-00024] Verify that the `created_at` field is used to filter transactions by date, ensuring that only transactions from today are processed.
+[vc-00025] Verify that the `like_transaction` API is used correctly to like transactions, and ensure that the transaction ID is used instead of relying on `like_count` to determine if a transaction has already been liked.
+[vc-00026] Verify that roommate identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like last names. Ensure that each transaction is checked for whether it has already been liked before attempting to like it.
+[vc-00027] Verify that the `created_at` field is used to filter transactions by date, ensuring that only transactions from today are processed.
+[vc-00028] Verify that roommate identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like last names. Ensure that each transaction is checked for whether it has already been liked before attempting to like it.
+[vc-00029] Verify that the `created_at` field is used to filter transactions by date, ensuring that only transactions from today are processed.
+[vc-00030] Verify that the `like_transaction` API is used correctly to like transactions, and ensure that the transaction ID is used instead of relying on `like_count` to determine if a transaction has already been liked.
+[vc-00031] Verify that pagination is handled correctly using a while True loop to ensure all pages are processed.
+[vc-00032] Verify that transactions are filtered by date using the `created_at` field to ensure only transactions from the specified date are processed.
+[vc-00033] Verify that each transaction is checked for whether it has already been liked before attempting to like it, using the transaction ID instead of relying on `like_count`.
+[vc-00034] Verify that coworker identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like email patterns. Ensure that each transaction is checked for whether it has already been liked before attempting to like it, using the transaction ID instead of relying on `like_count`.
+[vc-00035] Verify that the `show_social_feed` API is used with proper pagination and filtering to check for transactions involving coworkers. Ensure that all pages of the social feed are processed using a while True loop to ensure no transactions are missed.
+[vc-00036] Verify that coworker identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like email patterns. Ensure that each transaction is checked for whether it has already been liked before attempting to like it, using the transaction ID instead of relying on `like_count`.
+[vc-00037] Verify that coworker identification is done through the correct source (Venmo app's friend list) and not through indirect heuristics like email patterns. Ensure that each transaction is checked for whether it has already been liked before attempting to like it, using the transaction ID instead of relying on `like_count`.
+[vc-00038] Verify that the `created_at` field is used to filter transactions by date, ensuring that only transactions from yesterday or today are processed.
+[vc-00039] Verify that the `like_transaction` API is used correctly to like transactions, and ensure that the transaction ID is used instead of relying on `like_count` to determine if a transaction has already been liked.
+[vc-00040] Verify that the `like_transaction` API is used correctly to like transactions, and ensure that the transaction ID is used instead of relying on `like_count` to determine if a transaction has already been liked.
+[vc-00041] Verify that all pages of the social feed are processed using a while True loop to ensure no transactions are missed.
+[vc-00042] Verify that transactions are filtered by date using the `created_at` field to ensure only transactions from yesterday or today are processed.
+[vc-00043] Verify that the correct access token is included in API calls that require authentication. When working with multiple apps, authenticate with each app separately and use the appropriate access token for each API call.
+[vc-00044] Verify that artist names are correctly extracted from the 'artists' list in the song details by accessing the 'name' field of each artist object. Ensure that each song is represented only once in the final output by using a set to store unique song IDs. Verify that the CSV file is properly formatted with headers 'Title' and 'Artists', and that artists are separated by '|'.
+[vc-00045] Verify that artist names are correctly extracted from the 'artists' list in the song details by accessing the 'name' field of each artist object. Ensure that each song is represented only once in the final output by using a set to store unique song IDs. Verify that the CSV file is properly formatted with headers 'Title' and 'Artists', and that artists are separated by '|'.
+## TROUBLESHOOTING AND PITFALLS:
+
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

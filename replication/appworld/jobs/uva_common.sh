@@ -11,7 +11,7 @@ export GEN_MAX_TOKENS=${GEN_MAX_TOKENS:-8192}
 export API_MAX_RETRIES=${API_MAX_RETRIES:-8}
 export API_RETRY_SECONDS=${API_RETRY_SECONDS:-30}
 export MAX_MODEL_LEN=${UVA_MAX_MODEL_LEN:-120000}   # forced: env.sh (sourced above) already exports 32768 for the Qwen jobs, so a ":-" default would keep it
-NPROC=${NPROC:-8}                                  # parallel tasks in evaluation runs (adaptation is always 1)
+export NPROC=${UVA_NPROC:-8}                       # forced for the same reason as MAX_MODEL_LEN: common.sh already set NPROC=16 for the Qwen jobs (parallel tasks in evaluation runs; adaptation is always 1)
 
 uva_setup_run() {      # uva_setup_run LABEL  -> ROOT, OUT, MARK, RUN (RUN goes through the API wrapper)
     setup_run "$1"

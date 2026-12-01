@@ -1,0 +1,125 @@
+{
+  "accuracy": 0.88,
+  "errors": [
+    {
+      "index": 18,
+      "prediction": "3.92, 0.00",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 34,
+      "prediction": "118.52",
+      "ground_truth": "326.04"
+    },
+    {
+      "index": 49,
+      "prediction": "500.0",
+      "ground_truth": "-1499.76"
+    },
+    {
+      "index": 47,
+      "prediction": "231.04",
+      "ground_truth": "2297.17"
+    },
+    {
+      "index": 79,
+      "prediction": "0.48",
+      "ground_truth": "0.47"
+    },
+    {
+      "index": 80,
+      "prediction": "36.07",
+      "ground_truth": "35.71"
+    },
+    {
+      "index": 67,
+      "prediction": "66665.68",
+      "ground_truth": "9615.38"
+    },
+    {
+      "index": 68,
+      "prediction": "14522.61",
+      "ground_truth": "14442.36"
+    },
+    {
+      "index": 55,
+      "prediction": "61027.06",
+      "ground_truth": "61027.09"
+    },
+    {
+      "index": 72,
+      "prediction": "1.79",
+      "ground_truth": "94.29"
+    },
+    {
+      "index": 65,
+      "prediction": "10651.98",
+      "ground_truth": "11717.85"
+    },
+    {
+      "index": 70,
+      "prediction": "37161.61",
+      "ground_truth": "37161.62"
+    },
+    {
+      "index": 100,
+      "prediction": "136842.11",
+      "ground_truth": "2600000.0"
+    },
+    {
+      "index": 13,
+      "prediction": "18761.21",
+      "ground_truth": "18761.26"
+    },
+    {
+      "index": 123,
+      "prediction": "0.08",
+      "ground_truth": "0.07"
+    },
+    {
+      "index": 95,
+      "prediction": "1.65",
+      "ground_truth": "1.64"
+    },
+    {
+      "index": 122,
+      "prediction": "0.66",
+      "ground_truth": "0.65"
+    },
+    {
+      "index": 125,
+      "prediction": "90.0",
+      "ground_truth": "107.61"
+    },
+    {
+      "index": 103,
+      "prediction": "6.91",
+      "ground_truth": "6.9"
+    },
+    {
+      "index": 177,
+      "prediction": "5.87, 0.00",
+      "ground_truth": "18.45"
+    },
+    {
+      "index": 187,
+      "prediction": "974.49",
+      "ground_truth": "15092.44"
+    },
+    {
+      "index": 113,
+      "prediction": "14.15",
+      "ground_truth": "14.14"
+    },
+    {
+      "index": 134,
+      "prediction": "10.59",
+      "ground_truth": "10.61"
+    },
+    {
+      "index": 105,
+      "prediction": "82208.82",
+      "ground_truth": "89606.94"
+    }
+  ]
+}

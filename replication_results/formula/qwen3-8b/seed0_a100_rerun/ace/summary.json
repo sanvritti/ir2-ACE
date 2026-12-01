@@ -1,0 +1,86 @@
+{
+  "args": {
+    "cmd": "train",
+    "task": "formula",
+    "model": "qwen3-8b",
+    "out": "/scratch-shared/scur0941/ace/results/formula_qwen3-8b_n200_s0_a100/ace",
+    "seed": 0,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "method": "ace",
+    "n_train": 200,
+    "n_val": 300,
+    "eval_steps": 50,
+    "max_num_rounds": 3,
+    "playbook_token_budget": 8000,
+    "init_playbook": null,
+    "enforce_budget": true,
+    "curator_max_tokens": 16384
+  },
+  "val_curve": [
+    {
+      "step": 50,
+      "val_acc": 0.7233333333333334,
+      "playbook_tokens": 3228,
+      "no_answer": 0
+    },
+    {
+      "step": 100,
+      "val_acc": 0.68,
+      "playbook_tokens": 6602,
+      "no_answer": 0
+    },
+    {
+      "step": 150,
+      "val_acc": 0.6933333333333334,
+      "playbook_tokens": 10166,
+      "no_answer": 0
+    },
+    {
+      "step": 200,
+      "val_acc": 0.7066666666666667,
+      "playbook_tokens": 14072,
+      "no_answer": 0
+    }
+  ],
+  "best_val_acc": 0.7233333333333334,
+  "best_step": 50,
+  "train_pre_acc": 0.7,
+  "train_post_acc": 0.745,
+  "best_playbook": {
+    "tokens": 3228,
+    "bullets": 50
+  },
+  "final_playbook": {
+    "tokens": 14072,
+    "bullets": 214
+  },
+  "curator_failures": 0,
+  "llm_usage": {
+    "adapt/generator": {
+      "calls": 491,
+      "prompt_tokens": 3690301,
+      "completion_tokens": 113318,
+      "failed_calls": 0
+    },
+    "adapt/reflector": {
+      "calls": 231,
+      "prompt_tokens": 204806,
+      "completion_tokens": 93848,
+      "failed_calls": 0
+    },
+    "eval/generator": {
+      "calls": 1200,
+      "prompt_tokens": 11259912,
+      "completion_tokens": 264779,
+      "failed_calls": 0
+    },
+    "adapt/curator": {
+      "calls": 200,
+      "prompt_tokens": 1611623,
+      "completion_tokens": 44160,
+      "failed_calls": 0
+    }
+  }
+}

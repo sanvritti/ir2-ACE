@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.6666666666666666,
+  "errors": [
+    {
+      "index": 4,
+      "prediction": "1122.22",
+      "ground_truth": "0.16"
+    },
+    {
+      "index": 3,
+      "prediction": "0.69",
+      "ground_truth": "69.44"
+    }
+  ]
+}
