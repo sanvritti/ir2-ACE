@@ -1,0 +1,1 @@
+settings: effort=medium max_tokens=8192 retries=8x30s context=32768

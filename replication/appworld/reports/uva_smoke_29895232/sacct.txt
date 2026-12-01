@@ -1,0 +1,5 @@
+JobID           Elapsed     MaxRSS                                                    AllocTRES 
+------------ ---------- ---------- ------------------------------------------------------------ 
+29895232       00:08:22                            billing=24,cpu=24,gres/cpu=24,mem=32G,node=1 
+29895232.ba+   00:08:22                                       cpu=24,gres/cpu=24,mem=32G,node=1 
+29895232.ex+   00:08:22                            billing=24,cpu=24,gres/cpu=24,mem=32G,node=1 

@@ -483,3 +483,9 @@ Step-500 re-validation on all 500 examples: **76.65%** (was 77.62% on 458). Full
 ### 11.12 GPT-OSS-120B on AppWorld: prepared, smoke test not yet run (2026-11-30; details: DESIGN_CHOICES.md section 13)
 
 New wrapper, configs, CPU jobs and `api_stats.py`; the queued Qwen jobs' files are unchanged. Settings (ours, not the paper's): medium reasoning, 8192 output tokens, 120K context guard, 8 retries x 30 s, 8 parallel tasks in evaluation. Checked on 4 real API calls through the pipeline and on a stub rehearsal (key never in any output; positive control passed). Projection for baseline plus offline ACE with GT, one seed: about 40k calls, 520 to 570M prompt tokens, baseline about 7 h and the ACE job about 35 to 45 h wall, about 1.1k SBU on CPU (all unmeasured). Next: run `uva_smoke.job`, then replace the projections with measurements.
+
+### 11.13 Update 2026-12-01 (details: DESIGN_CHOICES.md 11.10, 13.6)
+
+- **GPT-OSS FiNER, step-300 playbook, test (441/441 scored): 72.51% entity level** (37.6% of examples fully correct) vs base 58.22%; paper ACE 73.8 / base 66.6. 123 API errors were retried and all recovered.
+- **GPT-OSS AppWorld smoke test passed** (8 min, 3.3 SBU): 0 failed calls, 0 overflows, 0 key leaks in 415 files; 4 to 6 s per call, 14 calls and 55 to 90 s per task. Bug found and fixed: the context guard had silently stayed at 32,768 instead of 120,000 (no effect on the smoke results). Revised full-run projection: baseline about 1.5 to 3 h, ACE job about 7 to 15 h, about 150 to 300M prompt tokens, about 0.3 to 0.8k SBU.
+- Pending: AppWorld Qwen resume jobs (full, baseline), Llama 64K, and the full GPT-OSS AppWorld jobs (not submitted).

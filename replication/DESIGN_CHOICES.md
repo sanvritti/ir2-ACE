@@ -451,7 +451,7 @@ Job 29868309 (re-validation of the step-500 playbook on all 500 validation examp
 | step 500 (re-validated) | 76.65 | 78.6k |
 
 Upstream's rule (strictly higher validation accuracy wins) therefore selects **step 300**. Using the original step-500 number would have selected step 500, which is why `best_checkpoint.py` alone must not be used for this run. `jobs/api_eval.job` gained `CHECKPOINT_STEP=<n>` (test that checkpoint explicitly; records the choice in `best_checkpoint.json`). The choice was made from validation scores only, before any test score of the ACE playbook exists. Differences between steps 300, 400 and 500 (about 1 point) are smaller than the noise of 500 examples (standard error about 1.9 points), so "step 300 is best" is a rule outcome, not evidence that it is truly better.
-Not yet run: the test evaluation of the step-300 playbook (441 examples).
+**Result (job 29893975, completed in 46 min, 441 of 441 scored, `unscored` 0): the step-300 playbook scores 72.51% on the FiNER test (entity level), 166 of 441 examples fully correct (37.6%)**, against 58.22% (103 of 441, 23.4%) for the empty playbook, i.e. +14.3 points. This was the first real-API run with the bounded retries: 123 failed attempts (HTTP 502: 97, 504: 26) were retried and **all recovered; none was given up**; one call took 1,028 s counting its retries; the largest prompt was 52k tokens. The paper's GPT-OSS FiNER numbers (read earlier from the table text, column identification inferred): base 66.6, ACE offline with ground truth 73.8; ours is 1.3 points below the ACE figure, with a baseline 8.4 points lower. One run, one seed; the standard error is about 1.2 points, so the ACE gap is within noise. The playbook was selected before any test score existed (validation scores only). The step-300 playbook has about 50k tokens, i.e. it was never allowed to reach the 1000 training steps the authors used (we trained 300 effective steps for this checkpoint), so this is not the authors' full adaptation budget.
 
 Backups checked: the Qwen (339 MB) and AppWorld (144 MB and 5 MB) archives completed with `tar` exit 0 and `gzip -t` passing. The GPT-OSS archive from the first attempt is incomplete by construction and will be redone after the step-300 test finishes.
 
@@ -564,3 +564,31 @@ Risks: the API gateway cuts calls at 90 s (a 504 retry produces a new generation
 ### 13.5 Commands (nothing submitted yet)
 
 Smoke test (CPU, 2.5 h limit, 3 train + 3 dev tasks, about 500 API calls and at most 45 SBU): `cd ~/ir2-ACE/replication && sbatch appworld/jobs/uva_smoke.job`. Its results go to `replication/appworld/reports/uva_smoke_<jobid>/` (`report.md`, `api_stats.txt` with the key scan, `sacct.txt`). **Then** (after the smoke numbers are read and the time limits checked): `sbatch appworld/jobs/uva_baseline.job` and `sbatch --export=ALL,SEED=0 appworld/jobs/uva_full_seed.job`. Both can run at the same time (8 + 8 parallel API calls).
+
+### 13.6 Smoke test result (job 29895232, 2026-11-30, CPU, 8 min 22 s) and a bug found in it
+
+3 train + 3 dev tasks, 5 runs, all finished, **0 failed calls, 0 context overflows, 0 trims, 0 replies cut off at the token limit, 0 empty replies, 0 calls over 80 s**. Key scan: **0 of 415 files contain the key**. Billing: 24 SBU per hour (24 cores billed for a request of 8 cores and 32 GB; memory drives it), so the test cost about 3.3 SBU.
+
+| Run | Tasks | Success (not an accuracy estimate, 3 tasks) | Calls per task | Latency mean / p95 / max (s) | Prompt tokens mean / max | Reasoning share of completion tokens | Seconds per task |
+|---|---|---|---|---|---|---|---|
+| Baseline, train | 3 | 2 | 13.7 | 4.6 / 8.6 / 38 | 5.5k / 8.4k | 43% | 68 |
+| Baseline, dev | 3 | 1 | 13.7 | 4.3 / 8.8 / 36 | 6.0k / 8.1k | 58% | 66 |
+| ACE eval, seed playbook, dev | 3 | 3 | 12.0 | 4.2 / 7.9 / 35 | 10.7k / 12.5k | 47% | 56 |
+| ACE eval, adapted playbook (after 3 tasks), dev | 3 | 1 | 11.3 | 4.5 / 6.8 / 36 | 11.2k / 13.8k | 40% | 57 |
+| ACE adaptation with GT, train | 3 | 3 | 13.7 (plus 3 reflector, 3 curator) | 6.2 / 19 / 25 | 10.5k / 15.1k | 50% | 88 |
+
+Playbook after 3 adaptation tasks: 21 bullets, 1,095 tokens, 3 of 3 curator updates applied. Our token estimate (Qwen tokenizer) was within about 2% of the API's `usage` (worst case 2.2%), so the 120K guard leaves a large margin.
+**Bug found:** the smoke log says `context=32768`, not the documented 120,000. `env.sh` (sourced by `common.sh`) already exports `MAX_MODEL_LEN=32768` for the Qwen jobs, and my `${MAX_MODEL_LEN:-120000}` kept it. Prompts never exceeded 15k tokens, so no trim was possible and the smoke results are unaffected, but the full jobs would have used a 32K guard. **Fixed** in `uva_common.sh` (now `export MAX_MODEL_LEN=${UVA_MAX_MODEL_LEN:-120000}`; verified by sourcing it: 120000). The smoke test did not exercise the 120K setting itself.
+**Interpretation limits:** only 3 tasks per run, chosen by stride; the success counts say nothing about accuracy. Latency was measured with 4 runs in parallel. The 90 s gateway limit was never approached (max 38 s), but FiNER's problem appeared only at 80k-token prompts, which AppWorld at this stage does not reach.
+
+**Revised projection for one seed (replaces the 13.4 numbers; still not measured at full size).** Per task: baseline about 66 s, evaluation with playbook about 57 s, adaptation about 88 s for a task solved at the first attempt (harder tasks need up to 5 attempts, each with a reflector and a curator call; Qwen needed 291 attempts for 90 tasks). Playbooks grow, so later prompts will be larger than the smoke test's 11k.
+
+| Work | Tasks | Wall time | Notes |
+|---|---|---|---|
+| Baseline: test-normal 168 + test-challenge 417 + dev 57 | 642, 8 in parallel | about 1.5 to 3 h | at 66 s per task; allow for slower or longer tasks |
+| ACE adaptation, one at a time | 90 | about 2.5 to 8 h | 88 s per task if solved at once; up to about 3x with retries and larger prompts |
+| ACE dev checkpoints 4 x 57 + test-normal 168 + test-challenge 417 | 813, 8 in parallel | about 2 to 4 h | |
+| Prompt tokens, one seed, all stages | | about 150 to 300M | below the earlier 520 to 570M, because GPT-OSS needed about 14 calls per task against Qwen's 26 |
+| CPU cost | | about 0.3 to 0.8k SBU | at 24 SBU per hour; the baseline job and the ACE job together run about 10 to 16 h in total |
+
+The job limits already written (baseline 24 h, ACE 96 h) are far above this; they could be reduced to about 8 h and 24 h without risk, but longer limits cost nothing unless used.

@@ -1,0 +1,40 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "finer",
+    "model": "gpt-oss-120b",
+    "out": "/scratch-shared/scur0941/ace/results/finer_gpt-oss-120b_n1000_s0/val_step500",
+    "seed": 0,
+    "max_tokens": 8192,
+    "workers": 8,
+    "thinking": false,
+    "no_thinking_flag": false,
+    "provider": "uva",
+    "reasoning_effort": "medium",
+    "max_tokens_param": "max_tokens",
+    "split": "val",
+    "n": 500,
+    "playbook": "/scratch-shared/scur0941/ace/results/finer_gpt-oss-120b_n1000_s0/ace/ace_run_20261129_021209_finer_offline/intermediate_playbooks/epoch_1_step_500_playbook.txt",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.7665,
+    "correct": 237,
+    "total": 500,
+    "no_answer": 0,
+    "requested": 500,
+    "format_failure_rate": 0.0
+  },
+  "playbook": {
+    "tokens": 78553,
+    "bullets": 910
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 500,
+      "prompt_tokens": 39741581,
+      "completion_tokens": 887210,
+      "failed_calls": 0
+    }
+  }
+}
