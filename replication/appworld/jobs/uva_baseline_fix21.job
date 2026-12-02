@@ -1,0 +1,38 @@
+#!/bin/bash
+#SBATCH --job-name=aw-uva-fix21
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x_%j.out
+
+# Repair of the GPT-OSS-120B AppWorld baseline on test-normal (DESIGN_CHOICES.md 13.8): 21 of its 168 tasks were not properly run
+# (16 never started, 5 cut off mid-run) because the restart changed the process count and --resume skipped the wrong tasks.
+# This job (1) runs exactly those 21 tasks in a NEW experiment folder with the same settings as uva_baseline.job (via uva_common.sh),
+# (2) builds a corrected experiment folder = the 147 clean original task folders + the 21 reruns, copied (the originals are not
+# touched) and (3) runs AppWorld's official evaluation on it. Usage (from replication/): sbatch appworld/jobs/uva_baseline_fix21.job
+
+source $HOME/ir2-ACE/replication/appworld/jobs/uva_common.sh
+uva_setup_run uva_baseline          # same root as the baseline job; RUN goes through the API wrapper
+KEEP_NAME=uva_baseline
+IDS=$(cat $REPO/replication/appworld/jobs/uva_baseline_missing21_ids.txt)
+ORIG=$OUT/aw_uva_base_test_normal
+RERUN=aw_uva_base_test_normal_rerun21
+FIXED=aw_uva_base_test_normal_corrected
+echo "rerunning $(echo $IDS | wc -w) tasks" | tee -a $ROOT/timeline.txt
+
+step fix21_run $RUN --config uva_react_baseline --name $RERUN --dataset test_normal --task-ids $IDS --num-processes 8 --seed 0 || exit 1
+
+build_corrected() {
+    rm -rf $OUT/$FIXED; mkdir -p $OUT/$FIXED/tasks
+    for t in $(ls $ORIG/tasks); do
+        if echo " $IDS " | grep -q " $t "; then cp -r $OUT/$RERUN/tasks/$t $OUT/$FIXED/tasks/$t || return 1
+        else cp -r $ORIG/tasks/$t $OUT/$FIXED/tasks/$t || return 1; fi
+    done
+    echo "corrected folder: $(ls $OUT/$FIXED/tasks | wc -l) tasks"
+}
+step fix21_build build_corrected || exit 1
+step fix21_official official $FIXED test_normal || exit 1
+$PYAW -m replication.appworld.api_stats $ROOT --scan-key > $REPO/replication/appworld/reports/uva_baseline/api_stats_after_fix21.txt 2>&1
+keep_results $KEEP_NAME
+echo "=== fix finished"
