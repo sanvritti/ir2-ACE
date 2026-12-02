@@ -1,0 +1,86 @@
+{
+  "run": "/scratch-shared/scur0941/ace/appworld_uva_full_s0/experiments/outputs/aw_uva_gt_s0/run",
+  "tasks": 90,
+  "tgc": 98.9,
+  "scenarios": 30,
+  "sgc": 96.7,
+  "rollouts": 128,
+  "task_outcomes": {
+    "success": 89,
+    "wrong_result": 1
+  },
+  "format": {
+    "generator_calls": 1467,
+    "no_code_block": 16,
+    "cut_off_at_token_limit": 13
+  },
+  "llm": {
+    "calls": 1759,
+    "failed": 0,
+    "context_overflow": 0,
+    "calls_with_trimmed_prompt": 0
+  },
+  "context_trims": {
+    "events": 0,
+    "by_role": {},
+    "observations_elided": 0,
+    "turns_dropped": 0,
+    "middle_truncated": 0,
+    "tokens_removed": 0
+  },
+  "output_caps": {
+    "outputs_cut_off": 13,
+    "by_max_tokens": 13,
+    "by_context_room": 0,
+    "calls_where_context_lowered_the_cap": 0
+  },
+  "tokens": {
+    "generator": {
+      "calls": 1467,
+      "prompt": 38255050,
+      "completion": 758143,
+      "max_prompt": 47336,
+      "median_prompt": 26954
+    },
+    "reflector": {
+      "calls": 165,
+      "prompt": 7546852,
+      "completion": 379060,
+      "max_prompt": 77511,
+      "median_prompt": 45974
+    },
+    "curator": {
+      "calls": 127,
+      "prompt": 5881164,
+      "completion": 155787,
+      "max_prompt": 80743,
+      "median_prompt": 47362
+    }
+  },
+  "token_estimate_error": {
+    "median_pct": 4.3,
+    "worst_underestimate_pct": 1.7,
+    "n": 1759
+  },
+  "wall_seconds": 22560.7,
+  "steps_per_attempt": {
+    "mean": 10.9
+  },
+  "curator": {
+    "calls": 127,
+    "outcomes": {
+      "applied": 126,
+      "no_change": 1
+    },
+    "operations_dropped_by_whitelist": 0
+  },
+  "playbook": {
+    "updates": 126,
+    "final_tokens": 34129,
+    "final_bullets": 485
+  },
+  "reflections": {
+    "for_curator": 127,
+    "retry": 38
+  }
+}

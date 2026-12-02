@@ -1,0 +1,18 @@
+settings: effort=medium max_tokens=8192 retries=8x30s context=120000 nproc=16
+[start] canary 2026-12-01_15:55:32
+[done]  canary 2026-12-01_15:57:54
+[start] base_test_normal 2026-12-01_15:57:54
+[FAILED] base_test_normal (exit 143) 16:06:41
+settings: effort=medium max_tokens=8192 retries=8x30s context=120000 nproc=8
+[start] base_test_normal 2026-12-01_16:10:38
+[done]  base_test_normal 2026-12-01_16:57:59
+[start] base_test_normal_official 2026-12-01_16:57:59
+[done]  base_test_normal_official 2026-12-01_16:58:55
+[start] base_test_challenge 2026-12-01_16:58:55
+[done]  base_test_challenge 2026-12-01_20:12:56
+[start] base_test_challenge_official 2026-12-01_20:12:56
+[done]  base_test_challenge_official 2026-12-01_20:21:01
+[start] base_dev 2026-12-01_20:21:01
+[done]  base_dev 2026-12-01_20:35:12
+[start] base_dev_official 2026-12-01_20:35:12
+[done]  base_dev_official 2026-12-01_20:35:31

@@ -1,0 +1,67 @@
+{
+  "args": {
+    "config": "react_baseline",
+    "name": "aw_base_dev",
+    "seed": 0,
+    "model": "qwen3-8b",
+    "dataset": "dev",
+    "playbook": null,
+    "task_ids": null,
+    "resume": true,
+    "epochs": null,
+    "stride": null,
+    "sample_size": null,
+    "num_processes": 16,
+    "process_index": 0,
+    "root": "/scratch-shared/scur0941/ace/appworld_baseline"
+  },
+  "config": {
+    "config": {
+      "agent": {
+        "appworld_config": {
+          "random_seed": 123
+        },
+        "generator_model_config": {
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "seed": 0
+          },
+          "max_retries": 3,
+          "max_tokens": 4096,
+          "name": "qwen3-8b",
+          "provider": "openai",
+          "retry_after_n_seconds": 5,
+          "seed": 0,
+          "stop": [
+            "<|endoftext|>",
+            "<|eot_id|>",
+            "<|start_header_id|>"
+          ],
+          "temperature": 0,
+          "use_cache": false
+        },
+        "generator_prompt_file_path": "/gpfs/home5/scur0941/ir2-ACE/ace-appworld/experiments/prompts/react.txt",
+        "ignore_multiple_calls": true,
+        "log_lm_calls": true,
+        "logger_config": {
+          "color": false,
+          "verbose": false,
+          "cost_tracker": "<appworld_experiments.code.ace.cost_tracker.CostTracker object at 0x14d4858bb890>"
+        },
+        "max_cost_overall": 1000,
+        "max_cost_per_task": 10,
+        "max_steps": 40,
+        "type": "base_react_logged"
+      },
+      "dataset": "dev",
+      "run_type": "non-ace-evaluation"
+    },
+    "type": "ace"
+  },
+  "dataset": "dev",
+  "n_tasks": 57,
+  "context_len": 32768,
+  "upstream_commit": "9f3e92155345a9159f3a8b25abc334eeca05b545"
+}

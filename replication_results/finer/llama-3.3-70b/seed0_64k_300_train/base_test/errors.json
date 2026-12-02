@@ -1,0 +1,1630 @@
+{
+  "accuracy": 0.6292517006802721,
+  "errors": [
+    {
+      "index": 1,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, GuaranteeObligationsMaximumExposure, LossContingencyPendingClaimsNumber",
+      "ground_truth": "PublicUtilitiesRequestedRateIncreaseDecreaseAmount,PublicUtilitiesRequestedRateIncreaseDecreaseAmount,GuaranteeObligationsMaximumExposure,LossContingencyPendingClaimsNumber"
+    },
+    {
+      "index": 5,
+      "prediction": "GuaranteeObligationsMaximumExposure, LongTermDebt, DebtInstrumentMaturityDate, DebtInstrumentMaturityDate",
+      "ground_truth": "EquityMethodInvestments,DebtInstrumentFaceAmount,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate"
+    },
+    {
+      "index": 0,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 3,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, LineOfCreditFacilityCommitmentFeePercentage",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityCommitmentFeePercentage"
+    },
+    {
+      "index": 6,
+      "prediction": "RestructuringCharges, PaymentsToAcquireBusinessesNetOfCashAcquired, PaymentsToAcquireBusinessesNetOfCashAcquired, AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife",
+      "ground_truth": "RestructuringCharges,BusinessCombinationConsiderationTransferred1,BusinessCombinationConsiderationTransferred1,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife"
+    },
+    {
+      "index": 15,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentTerm, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentTerm",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentTerm,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm"
+    },
+    {
+      "index": 2,
+      "prediction": "SaleOfStockPricePerShare, GainsLossesOnExtinguishmentOfDebt, GainsLossesOnExtinguishmentOfDebt, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "DebtInstrumentConvertibleConversionPrice1,GainsLossesOnExtinguishmentOfDebt,GainsLossesOnExtinguishmentOfDebt,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 7,
+      "prediction": "OperatingLeaseWeightedAverageRemainingLeaseTerm1, OperatingLeaseWeightedAverageRemainingLeaseTerm1, LossContingencyAccrualAtCarryingValue, GuaranteeObligationsMaximumExposure",
+      "ground_truth": "LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,LossContingencyAccrualAtCarryingValue,LettersOfCreditOutstandingAmount"
+    },
+    {
+      "index": 9,
+      "prediction": "Revenues, SharebasedCompensationArrangementBySharebasedPaymentAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardVestingPeriod1, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "ground_truth": "ConcentrationRiskPercentage1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue"
+    },
+    {
+      "index": 16,
+      "prediction": "DebtInstrumentFairValue, EquityMethodInvestments, EquityMethodInvestments, Depreciation",
+      "ground_truth": "DebtInstrumentCarryingAmount,SharePrice,SharePrice,Depreciation"
+    },
+    {
+      "index": 8,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, AllocatedShareBasedCompensationExpense, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 18,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage, LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage",
+      "ground_truth": "LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityCommitmentFeePercentage,LineOfCreditFacilityCommitmentFeePercentage"
+    },
+    {
+      "index": 26,
+      "prediction": "RestructuringCharges, RestructuringCharges, Depreciation, Depreciation",
+      "ground_truth": "RestructuringCharges,RestructuringAndRelatedCostExpectedCost1,Depreciation,Depreciation"
+    },
+    {
+      "index": 20,
+      "prediction": "DebtInstrumentCarryingAmount, DebtInstrumentUnamortizedDiscount, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "LongTermDebt,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 11,
+      "prediction": "AccrualForEnvironmentalLossContingencies, RestructuringCharges, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "GuaranteeObligationsMaximumExposure,LeaseAndRentalExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized"
+    },
+    {
+      "index": 19,
+      "prediction": "BusinessCombinationConsiderationTransferred1, BusinessCombinationContingentConsiderationLiability, BusinessCombinationConsiderationTransferred1, BusinessCombinationConsiderationTransferred1",
+      "ground_truth": "PaymentsToAcquireBusinessesGross,BusinessCombinationContingentConsiderationLiability,PaymentsToAcquireBusinessesGross,PaymentsToAcquireBusinessesGross"
+    },
+    {
+      "index": 22,
+      "prediction": "EffectiveIncomeTaxRateContinuingOperations, DefinedBenefitPlanContributionsByEmployer, DefinedBenefitPlanContributionsByEmployer, DefinedBenefitPlanContributionsByEmployer",
+      "ground_truth": "EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer"
+    },
+    {
+      "index": 24,
+      "prediction": "DebtInstrumentConvertibleConversionPrice1, SharePrice, DeferredFinanceCostsGross, LongTermDebt",
+      "ground_truth": "DebtInstrumentConvertibleConversionPrice1,SharePrice,DeferredFinanceCostsNet,DeferredFinanceCostsNet"
+    },
+    {
+      "index": 28,
+      "prediction": "AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets, PaymentsToAcquireBusinessesNetOfCashAcquired, BusinessAcquisitionPercentageOfVotingInterestsAcquired",
+      "ground_truth": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,PaymentsToAcquireBusinessesGross,BusinessAcquisitionPercentageOfVotingInterestsAcquired"
+    },
+    {
+      "index": 27,
+      "prediction": "DerivativeNotionalAmount, DerivativeNotionalAmount, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentFaceAmount",
+      "ground_truth": "DerivativeNotionalAmount,DerivativeNotionalAmount,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 30,
+      "prediction": "BusinessCombinationConsiderationTransferred1, LossContingencyDamagesSoughtValue, Depreciation, SharePrice",
+      "ground_truth": "PaymentsToAcquireBusinessesGross,LossContingencyDamagesSoughtValue,Depreciation,SharePrice"
+    },
+    {
+      "index": 29,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, LongTermDebt, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 32,
+      "prediction": "OperatingLeaseExpense, DebtInstrumentFaceAmount, IncomeTaxExpenseBenefit, EffectiveIncomeTaxRateContinuingOperations",
+      "ground_truth": "OperatingLeaseExpense,GuaranteeObligationsMaximumExposure,IncomeTaxExpenseBenefit,EffectiveIncomeTaxRateContinuingOperations"
+    },
+    {
+      "index": 23,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,CommonStockCapitalSharesReservedForFutureIssuance,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized"
+    },
+    {
+      "index": 37,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DerivativeNotionalAmount, DerivativeNotionalAmount, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DerivativeFixedInterestRate,DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeFixedInterestRate"
+    },
+    {
+      "index": 39,
+      "prediction": "DebtInstrumentFaceAmount,NumberOfOperatingSegments,NumberOfReportableSegments,RevenueFromRelatedParties",
+      "ground_truth": "DebtInstrumentCarryingAmount,NumberOfOperatingSegments,NumberOfReportableSegments,RevenueFromRelatedParties"
+    },
+    {
+      "index": 33,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+    },
+    {
+      "index": 41,
+      "prediction": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage,PreferredStockSharesAuthorized,OperatingLeaseLiability,LeaseAndRentalExpense",
+      "ground_truth": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage,StockIssuedDuringPeriodSharesNewIssues,OperatingLeaseLiability,OperatingLeaseExpense"
+    },
+    {
+      "index": 35,
+      "prediction": "OperatingLeaseWeightedAverageRemainingLeaseTerm1, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "ground_truth": "LesseeOperatingLeaseTermOfContract,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 36,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, RestructuringCharges, RestructuringCharges, PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "ground_truth": "ConcentrationRiskPercentage1,RestructuringAndRelatedCostExpectedCost1,RestructuringAndRelatedCostExpectedCost1,BusinessCombinationConsiderationTransferred1"
+    },
+    {
+      "index": 31,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 40,
+      "prediction": "Revenues,Revenues,BusinessCombinationConsiderationTransferred1,RelatedPartyTransactionAmountsOfTransaction",
+      "ground_truth": "RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,PaymentsToAcquireBusinessesGross,RelatedPartyTransactionExpensesFromTransactionsWithRelatedParty"
+    },
+    {
+      "index": 43,
+      "prediction": "LineOfCreditFacilityRemainingBorrowingCapacity, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "LineOfCreditFacilityRemainingBorrowingCapacity,CommonStockCapitalSharesReservedForFutureIssuance,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized"
+    },
+    {
+      "index": 47,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 46,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "ground_truth": "CommonStockSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue"
+    },
+    {
+      "index": 51,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, RevenueFromContractWithCustomerExcludingAssessedTax, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "ContractWithCustomerLiabilityRevenueRecognized,LossContingencyEstimateOfPossibleLoss,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized"
+    },
+    {
+      "index": 44,
+      "prediction": "AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense, SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 52,
+      "prediction": "Revenues,NumberOfOperatingSegments,NumberOfOperatingSegments,InterestExpense",
+      "ground_truth": "RevenueFromRelatedParties,NumberOfOperatingSegments,NumberOfOperatingSegments,DeferredFinanceCostsGross"
+    },
+    {
+      "index": 42,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, CommonStockParOrStatedValuePerShare, CommonStockParOrStatedValuePerShare, StockIssuedDuringPeriodSharesNewIssues",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,CommonStockParOrStatedValuePerShare,CommonStockParOrStatedValuePerShare,StockIssuedDuringPeriodSharesNewIssues"
+    },
+    {
+      "index": 50,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCredit"
+    },
+    {
+      "index": 48,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, StockIssuedDuringPeriodSharesNewIssues, MinorityInterestOwnershipPercentageByNoncontrollingOwners, ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1",
+      "ground_truth": "MinorityInterestOwnershipPercentageByNoncontrollingOwners,StockIssuedDuringPeriodSharesNewIssues,EquityMethodInvestmentOwnershipPercentage,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1"
+    },
+    {
+      "index": 53,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, PreferredStockDividendRatePercentage, PreferredStockDividendRatePercentage",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,PreferredStockDividendRatePercentage,PreferredStockDividendRatePercentage"
+    },
+    {
+      "index": 54,
+      "prediction": "AllocatedShareBasedCompensationExpense, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, NumberOfOperatingSegments, PreferredStockSharesAuthorized",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,NumberOfOperatingSegments,PreferredStockSharesAuthorized"
+    },
+    {
+      "index": 56,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, NumberOfOperatingSegments, AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,NumberOfOperatingSegments,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 60,
+      "prediction": "BusinessCombinationAcquisitionRelatedCosts, LongTermDebt, InterestExpense, InterestExpense",
+      "ground_truth": "DeferredFinanceCostsGross,LineOfCreditFacilityMaximumBorrowingCapacity,InterestExpenseDebt,InterestExpenseDebt"
+    },
+    {
+      "index": 59,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, CommonStockSharesOutstanding",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,CommonStockSharesOutstanding"
+    },
+    {
+      "index": 62,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateEffectivePercentage, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentFaceAmount",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,LineOfCredit,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 61,
+      "prediction": "BusinessCombinationConsiderationTransferred1, PaymentsToAcquireBusinessesNetOfCashAcquired, StockIssuedDuringPeriodSharesNewIssues, SaleOfStockPricePerShare",
+      "ground_truth": "BusinessCombinationConsiderationTransferred1,PaymentsToAcquireBusinessesNetOfCashAcquired,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,SharePrice"
+    },
+    {
+      "index": 58,
+      "prediction": "GoodwillImpairmentLoss, LineOfCreditFacilityMaximumBorrowingCapacity, LongTermDebt, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "GoodwillImpairmentLoss,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentFaceAmount,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 65,
+      "prediction": "LongTermDebt, LongTermDebtFairValue, LongTermDebt, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "LongTermDebtFairValue,LongTermDebtFairValue,LongTermDebtFairValue,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 64,
+      "prediction": "InterestExpense, DebtInstrumentInterestRateStatedPercentage, InterestExpense, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "InterestExpenseDebt,DebtWeightedAverageInterestRate,InterestExpenseDebt,DebtWeightedAverageInterestRate"
+    },
+    {
+      "index": 57,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedShareBasedAwardsOtherThanOptions,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 55,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, ShareBasedCompensationArrangementByShareBasedPaymentAwardExpirationPeriod",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 63,
+      "prediction": "OperatingLeaseRightOfUseAsset, OperatingLeaseRightOfUseAsset, DebtInstrumentFaceAmount, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "OperatingLeaseRightOfUseAsset,OperatingLeaseRightOfUseAsset,LongTermDebt,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 74,
+      "prediction": "RevenueFromRelatedParties,RevenueFromRelatedParties,RevenueFromRelatedParties,RevenueFromRelatedParties",
+      "ground_truth": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1"
+    },
+    {
+      "index": 73,
+      "prediction": "DeferredFinanceCostsGross, DeferredFinanceCostsGross, DeferredFinanceCostsGross, DebtInstrumentFaceAmount",
+      "ground_truth": "DeferredFinanceCostsNet,DeferredFinanceCostsNet,DeferredFinanceCostsNet,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 75,
+      "prediction": "SaleOfStockPricePerShare, StockIssuedDuringPeriodShares, SaleOfStockPricePerShare, GainsLossesOnExtinguishmentOfDebt",
+      "ground_truth": "ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,SaleOfStockNumberOfSharesIssuedInTransaction,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,GainsLossesOnExtinguishmentOfDebt"
+    },
+    {
+      "index": 84,
+      "prediction": "Revenues, Revenues, BusinessCombinationConsiderationTransferred1, PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "ground_truth": "ContractWithCustomerLiabilityRevenueRecognized,ContractWithCustomerLiabilityRevenueRecognized,BusinessCombinationConsiderationTransferred1,PaymentsToAcquireBusinessesNetOfCashAcquired"
+    },
+    {
+      "index": 72,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 79,
+      "prediction": "SaleOfStockPricePerShare, SaleOfStockNumberOfSharesIssued, SaleOfStockNumberOfSharesIssued, RevenueFromRelatedParties",
+      "ground_truth": "TreasuryStockAcquiredAverageCostPerShare,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,RevenueFromRelatedParties"
+    },
+    {
+      "index": 83,
+      "prediction": "OperatingLossCarryforwards, UnrecognizedTaxBenefits, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "OperatingLossCarryforwards,UnrecognizedTaxBenefits,CommonStockCapitalSharesReservedForFutureIssuance,CommonStockCapitalSharesReservedForFutureIssuance"
+    },
+    {
+      "index": 76,
+      "prediction": "FiniteLivedIntangibleAssetUsefulLife, FiniteLivedIntangibleAssetUsefulLife, AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets",
+      "ground_truth": "AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets"
+    },
+    {
+      "index": 78,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, AllocatedShareBasedCompensationExpense",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 81,
+      "prediction": "GainsLossesOnExtinguishmentOfDebt, DebtInstrumentFaceAmount, DeferredFinanceCostsGross, LongTermDebt",
+      "ground_truth": "ProceedsFromIssuanceOfCommonStock,DebtInstrumentFaceAmount,DeferredFinanceCostsGross,DebtInstrumentCarryingAmount"
+    },
+    {
+      "index": 87,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, LongTermDebt, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 90,
+      "prediction": "IncomeTaxExpenseBenefit,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "ground_truth": "IncomeTaxExpenseBenefit,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,FiniteLivedIntangibleAssetUsefulLife"
+    },
+    {
+      "index": 85,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAvailableForGrant, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 89,
+      "prediction": "MinorityInterestOwnershipPercentageByNoncontrollingOwners, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued, AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets",
+      "ground_truth": "MinorityInterestOwnershipPercentageByNoncontrollingOwners,StockIssuedDuringPeriodSharesNewIssues,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets"
+    },
+    {
+      "index": 88,
+      "prediction": "DebtInstrumentCarryingAmount, DebtInstrumentCarryingAmount, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount,LineOfCredit,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 80,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, FiniteLivedIntangibleAssetUsefulLife, PropertyPlantAndEquipmentUsefulLife",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,PropertyPlantAndEquipmentUsefulLife,PropertyPlantAndEquipmentUsefulLife"
+    },
+    {
+      "index": 91,
+      "prediction": "DebtInstrumentUnamortizedDiscount, DebtInstrumentCarryingAmount, DebtInstrumentUnamortizedDiscount, DebtInstrumentFairValue",
+      "ground_truth": "DebtInstrumentUnamortizedDiscount,LongTermDebt,DebtInstrumentUnamortizedDiscount,DebtInstrumentFairValue"
+    },
+    {
+      "index": 94,
+      "prediction": "StockRepurchaseProgramAuthorizedAmount1, StockRepurchaseProgramAuthorizedAmount1, StockRepurchasedAndRetiredDuringPeriodShares, StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1",
+      "ground_truth": "StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramAuthorizedAmount1,StockRepurchasedAndRetiredDuringPeriodShares,StockRepurchaseProgramAuthorizedAmount1"
+    },
+    {
+      "index": 93,
+      "prediction": "BusinessCombinationConsiderationTransferred1, FiniteLivedIntangibleAssetUsefulLife, LongTermDebt, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "BusinessCombinationConsiderationTransferred1,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 96,
+      "prediction": "AmortizationOfFinancingCosts, RepaymentsOfDebt, LongTermDebt, LongTermDebt",
+      "ground_truth": "InterestExpense,RepaymentsOfDebt,LongTermDebt,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 99,
+      "prediction": "DerivativeNotionalAmount, DerivativeNotionalAmount, ShareBasedCompensation, ShareBasedCompensation",
+      "ground_truth": "DerivativeNotionalAmount,DerivativeNotionalAmount,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 95,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,CommonStockCapitalSharesReservedForFutureIssuance,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue"
+    },
+    {
+      "index": 101,
+      "prediction": "DeferredFinanceCostsGross, DebtInstrumentInterestRateStatedPercentage, LineOfCreditFacilityRemainingBorrowingCapacity, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "ground_truth": "DeferredFinanceCostsNet,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityRemainingBorrowingCapacity,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 103,
+      "prediction": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, GoodwillImpairmentLoss, FiniteLivedIntangibleAssetUsefulLife, FiniteLivedIntangibleAssetUsefulLife",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,GoodwillImpairmentLoss,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife"
+    },
+    {
+      "index": 106,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, GoodwillImpairmentLoss",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtWeightedAverageInterestRate,AssetImpairmentCharges"
+    },
+    {
+      "index": 102,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 111,
+      "prediction": "Revenues,Revenues,Revenues,DebtInstrumentFaceAmount",
+      "ground_truth": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 107,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, LongTermDebt, DebtInstrumentCarryingAmount, DebtInstrumentCarryingAmount",
+      "ground_truth": "LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCredit,LongTermDebt,LongTermDebt"
+    },
+    {
+      "index": 98,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage,RevenueFromRelatedParties,RevenueFromRelatedParties,EquityMethodInvestmentOwnershipPercentage",
+      "ground_truth": "EquityMethodInvestmentOwnershipPercentage,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,EquityMethodInvestmentOwnershipPercentage"
+    },
+    {
+      "index": 110,
+      "prediction": "DebtInstrumentFairValue, DebtInstrumentFairValue, LongTermDebtFairValue, LongTermDebtFairValue",
+      "ground_truth": "DebtInstrumentFairValue,DebtInstrumentFairValue,LongTermDebt,DebtInstrumentFairValue"
+    },
+    {
+      "index": 108,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LettersOfCreditOutstandingAmount, LineOfCreditFacilityRemainingBorrowingCapacity, ShareBasedCompensation",
+      "ground_truth": "LongTermDebt,LettersOfCreditOutstandingAmount,LineOfCreditFacilityRemainingBorrowingCapacity,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 113,
+      "prediction": "CorporateGeneralAndAdministrativeExpenses, CorporateGeneralAndAdministrativeExpenses, CorporateGeneralAndAdministrativeExpenses, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "RelatedPartyTransactionAmountsOfTransaction,RelatedPartyTransactionAmountsOfTransaction,RelatedPartyTransactionAmountsOfTransaction,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 105,
+      "prediction": "OperatingLeaseTermOfContract, OperatingLeaseTermOfContract, LesseeOperatingLeaseTerm, LesseeOperatingLeaseRenewalTerm",
+      "ground_truth": "LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract"
+    },
+    {
+      "index": 124,
+      "prediction": "UnrecognizedTaxBenefits, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod, DebtInstrumentConvertibleConversionPrice1, DebtInstrumentConvertibleConversionPrice1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 115,
+      "prediction": "SaleOfStockPricePerShare,NumberOfOperatingSegments,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate",
+      "ground_truth": "SharePrice,NumberOfOperatingSegments,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate"
+    },
+    {
+      "index": 116,
+      "prediction": "DerivativeNotionalAmount, DerivativeNotionalAmount, LineOfCreditFacilityCurrentBorrowingCapacity, RepaymentsOfDebt",
+      "ground_truth": "DerivativeNotionalAmount,DerivativeNotionalAmount,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 127,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 123,
+      "prediction": "Goodwill, BusinessCombinationContingentConsiderationLiability, ContractWithCustomerLiability, LongTermDebt",
+      "ground_truth": "Goodwill,BusinessCombinationContingentConsiderationLiability,ContractWithCustomerLiability,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 122,
+      "prediction": "AllocatedShareBasedCompensationExpense, LossContingencyDamagesSoughtValue, DebtInstrumentCarryingAmount, InterestExpenseDebt",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,LossContingencyDamagesSoughtValue,DebtInstrumentCarryingAmount,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 129,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentInterestRateEffectivePercentage,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 126,
+      "prediction": "SaleOfStockNumberOfSharesIssuedInTransaction, SaleOfStockPricePerShare, FiniteLivedIntangibleAssetUsefulLife, LesseeOperatingLeaseRenewalTerm",
+      "ground_truth": "SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseRenewalTerm"
+    },
+    {
+      "index": 128,
+      "prediction": "LettersOfCreditOutstandingAmount, LineOfCreditFacilityRemainingBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "LettersOfCreditOutstandingAmount,LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityCurrentBorrowingCapacity"
+    },
+    {
+      "index": 134,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, DeferredFinanceCostsGross",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DeferredFinanceCostsNet"
+    },
+    {
+      "index": 133,
+      "prediction": "LineOfCreditFacilityRemainingBorrowingCapacity, LettersOfCreditOutstandingAmount, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCredit,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 131,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentTerm, LineOfCreditFacilityRemainingBorrowingCapacity, LettersOfCreditOutstandingAmount",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentTerm,LineOfCreditFacilityRemainingBorrowingCapacity,LettersOfCreditOutstandingAmount"
+    },
+    {
+      "index": 135,
+      "prediction": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 132,
+      "prediction": "AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense, EquityMethodInvestmentOwnershipPercentage, MinorityInterestOwnershipPercentageByNoncontrollingOwners",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByNoncontrollingOwners"
+    },
+    {
+      "index": 139,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 137,
+      "prediction": "CommonStockParOrStatedValuePerShare, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles, CommonStockParOrStatedValuePerShare, Revenues",
+      "ground_truth": "CommonStockParOrStatedValuePerShare,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,CommonStockParOrStatedValuePerShare,RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "index": 140,
+      "prediction": "DebtInstrumentFaceAmount, GainsLossesOnExtinguishmentOfDebt, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "RepaymentsOfDebt,GainsLossesOnExtinguishmentOfDebt,DebtWeightedAverageInterestRate,DebtWeightedAverageInterestRate"
+    },
+    {
+      "index": 142,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 141,
+      "prediction": "CommonStockParOrStatedValuePerShare, NumberOfRealEstateProperties, DebtInstrumentFaceAmount, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "CommonStockParOrStatedValuePerShare,NumberOfRealEstateProperties,RepaymentsOfDebt,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 145,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 149,
+      "prediction": "ProceedsFromIssuanceOfCommonStock, StockIssuedDuringPeriodSharesNewIssues, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "ProceedsFromIssuanceOfCommonStock,StockIssuedDuringPeriodSharesNewIssues,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 136,
+      "prediction": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage, LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentCarryingAmount",
+      "ground_truth": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage,LineOfCredit,LineOfCredit,DebtInstrumentCarryingAmount"
+    },
+    {
+      "index": 146,
+      "prediction": "MinorityInterestOwnershipPercentageByNoncontrollingOwners, RelatedPartyTransactionAmountsOfTransaction, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles, BusinessAcquisitionPercentageOfVotingInterestsAcquired",
+      "ground_truth": "BusinessAcquisitionPercentageOfVotingInterestsAcquired,RelatedPartyTransactionAmountsOfTransaction,BusinessCombinationConsiderationTransferred1,BusinessAcquisitionPercentageOfVotingInterestsAcquired"
+    },
+    {
+      "index": 156,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, GuaranteeObligationsMaximumExposure, LossContingencyPendingClaimsNumber, LossContingencyPendingClaimsNumber",
+      "ground_truth": "PublicUtilitiesRequestedRateIncreaseDecreaseAmount,GuaranteeObligationsMaximumExposure,LossContingencyPendingClaimsNumber,LossContingencyPendingClaimsNumber"
+    },
+    {
+      "index": 155,
+      "prediction": "BusinessCombinationContingentConsiderationLiability, BusinessCombinationAcquisitionRelatedCosts, NumberOfOperatingSegments, LongTermDebt",
+      "ground_truth": "BusinessCombinationContingentConsiderationLiability,BusinessCombinationAcquisitionRelatedCosts,NumberOfReportableSegments,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 151,
+      "prediction": "LettersOfCreditOutstandingAmount, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCredit"
+    },
+    {
+      "index": 153,
+      "prediction": "RelatedPartyTransactionAmountsOfTransaction, RelatedPartyTransactionAmountsOfTransaction, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentFaceAmount",
+      "ground_truth": "RelatedPartyTransactionAmountsOfTransaction,RelatedPartyTransactionAmountsOfTransaction,DebtInstrumentTerm,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 161,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, LettersOfCreditOutstandingAmount, LettersOfCreditOutstandingAmount",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LettersOfCreditOutstandingAmount,LettersOfCreditOutstandingAmount"
+    },
+    {
+      "index": 152,
+      "prediction": "LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityInterestRateAtPeriodEnd,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 159,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, OperatingLeaseRightOfUseAsset, OperatingLeaseLiability, RevenueFromContractWithCustomerIncludingAssessedTax",
+      "ground_truth": "RevenueFromContractWithCustomerExcludingAssessedTax,OperatingLeaseRightOfUseAsset,OperatingLeaseLiability,ContractWithCustomerLiabilityRevenueRecognized"
+    },
+    {
+      "index": 158,
+      "prediction": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AssetImpairmentCharges, LettersOfCreditOutstandingAmount",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,GoodwillImpairmentLoss,LettersOfCreditOutstandingAmount"
+    },
+    {
+      "index": 163,
+      "prediction": "UnrecognizedTaxBenefits, UnrecognizedTaxBenefits, UnrecognizedTaxBenefits, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "ground_truth": "UnrecognizedTaxBenefits,UnrecognizedTaxBenefits,UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 165,
+      "prediction": "ContractWithCustomerLiability, ContractWithCustomerLiability, GainsLossesOnExtinguishmentOfDebt, EffectiveIncomeTaxRateContinuingOperations",
+      "ground_truth": "ContractWithCustomerLiability,ContractWithCustomerLiabilityRevenueRecognized,GainsLossesOnExtinguishmentOfDebt,EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate"
+    },
+    {
+      "index": 170,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DerivativeNotionalAmount",
+      "ground_truth": "LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityInterestRateAtPeriodEnd,DerivativeNotionalAmount"
+    },
+    {
+      "index": 166,
+      "prediction": "InterestExpense, InterestExpense, PreferredStockDividendRatePercentage, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "ground_truth": "AmortizationOfFinancingCosts,AmortizationOfFinancingCosts,PreferredStockDividendRatePercentage,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 172,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, BusinessCombinationConsiderationTransferred1, BusinessCombinationConsiderationTransferred1, Revenues",
+      "ground_truth": "LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,BusinessCombinationConsiderationTransferred1,RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "index": 167,
+      "prediction": "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense, SharebasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross, SharebasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross, OperatingLossCarryforwards",
+      "ground_truth": "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,OperatingLossCarryforwards"
+    },
+    {
+      "index": 171,
+      "prediction": "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense, AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+      "ground_truth": "IncomeTaxExpenseBenefit,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber"
+    },
+    {
+      "index": 175,
+      "prediction": "InterestExpense, StockIssuedDuringPeriodSharesNewIssues, StockRepurchaseProgramAuthorizedAmount1, StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,StockIssuedDuringPeriodSharesNewIssues,StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1"
+    },
+    {
+      "index": 174,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue, SaleOfStockPricePerShare, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,SharePrice,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 177,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, BusinessAcquisitionPercentageOfVotingInterestsAcquired, BusinessAcquisitionPercentageOfVotingInterestsAcquired, EquityMethodInvestmentOwnershipPercentage",
+      "ground_truth": "EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage"
+    },
+    {
+      "index": 181,
+      "prediction": "NumberOfReportableSegments,EquityMethodInvestmentOwnershipPercentage,CommonStockDividendsPerShareDeclared,NumberOfReportableSegments",
+      "ground_truth": "NumberOfReportableSegments,MinorityInterestOwnershipPercentageByParent,CommonStockDividendsPerShareDeclared,NumberOfReportableSegments"
+    },
+    {
+      "index": 182,
+      "prediction": "LongTermDebt, NumberOfRealEstateProperties, NumberOfRealEstateProperties, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "DebtInstrumentCarryingAmount,NumberOfRealEstateProperties,NumberOfRealEstateProperties,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 173,
+      "prediction": "DeferredFinanceCostsGross, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DeferredFinanceCostsGross,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 184,
+      "prediction": "GoodwillImpairmentLoss, GoodwillImpairmentLoss, GoodwillImpairmentLoss, OperatingLeasePayments",
+      "ground_truth": "GoodwillImpairmentLoss,GoodwillImpairmentLoss,GoodwillImpairmentLoss,GuaranteeObligationsMaximumExposure"
+    },
+    {
+      "index": 183,
+      "prediction": "DebtInstrumentCarryingAmount, DebtInstrumentInterestRateEffectivePercentage, LineOfCreditFacilityCommitmentFeePercentage, EffectiveIncomeTaxRateContinuingOperations",
+      "ground_truth": "LineOfCredit,DebtInstrumentInterestRateEffectivePercentage,LineOfCreditFacilityCommitmentFeePercentage,EffectiveIncomeTaxRateContinuingOperations"
+    },
+    {
+      "index": 180,
+      "prediction": "DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 178,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensation",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,CommonStockCapitalSharesReservedForFutureIssuance,CommonStockCapitalSharesReservedForFutureIssuance,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 179,
+      "prediction": "LineOfCreditFacilityCommitmentFeePercentage, LineOfCreditFacilityCommitmentFeePercentage, LineOfCreditFacilityCommitmentFeePercentage, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "LineOfCreditFacilityCommitmentFeePercentage,LineOfCreditFacilityCommitmentFeePercentage,LineOfCreditFacilityCommitmentFeePercentage,LineOfCredit"
+    },
+    {
+      "index": 176,
+      "prediction": "RevenueRemainingPerformanceObligation, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, EffectiveIncomeTaxRateContinuingOperations",
+      "ground_truth": "RevenueRemainingPerformanceObligation,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EffectiveIncomeTaxRateContinuingOperations"
+    },
+    {
+      "index": 186,
+      "prediction": "DebtInstrumentBasisSpreadOnVariableRate1, DebtInstrumentFaceAmount, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentFaceAmount",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentCarryingAmount,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentCarryingAmount"
+    },
+    {
+      "index": 189,
+      "prediction": "DebtInstrumentFairValue, DebtInstrumentFairValue, DebtInstrumentCarryingAmount, CommonStockSharesOutstanding",
+      "ground_truth": "LongTermDebtFairValue,LongTermDebtFairValue,DebtInstrumentCarryingAmount,CommonStockSharesOutstanding"
+    },
+    {
+      "index": 191,
+      "prediction": "InterestExpense,BusinessCombinationConsiderationTransferred1,CashAndCashEquivalentsFairValueDisclosure,BusinessCombinationConsiderationTransferred1",
+      "ground_truth": "InterestExpenseDebt,BusinessCombinationConsiderationTransferred1,PaymentsToAcquireBusinessesGross,BusinessCombinationConsiderationTransferred1"
+    },
+    {
+      "index": 185,
+      "prediction": "StockIssuedDuringPeriodSharesNewIssues, LongTermDebt, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill, BusinessCombinationConsiderationTransferred1",
+      "ground_truth": "PaymentsToAcquireBusinessesGross,DebtInstrumentFaceAmount,PaymentsToAcquireBusinessesGross,BusinessCombinationConsiderationTransferred1"
+    },
+    {
+      "index": 195,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, RestructuringCharges",
+      "ground_truth": "DebtWeightedAverageInterestRate,DebtWeightedAverageInterestRate,DebtWeightedAverageInterestRate,RestructuringAndRelatedCostExpectedCost1"
+    },
+    {
+      "index": 192,
+      "prediction": "UnrecognizedTaxBenefits, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 188,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 201,
+      "prediction": "StockRepurchaseProgramAuthorizedAmount1, StockRepurchaseProgramAuthorizedAmount1, StockRepurchasedDuringPeriodShares, TreasuryStockAcquiredAverageCostPerShare",
+      "ground_truth": "StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramAuthorizedAmount1,StockRepurchasedAndRetiredDuringPeriodShares,TreasuryStockAcquiredAverageCostPerShare"
+    },
+    {
+      "index": 198,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityRemainingBorrowingCapacity, LettersOfCreditOutstandingAmount, AccrualForEnvironmentalLossContingencies",
+      "ground_truth": "DebtInstrumentCarryingAmount,LineOfCreditFacilityRemainingBorrowingCapacity,DebtInstrumentCarryingAmount,LossContingencyEstimateOfPossibleLoss"
+    },
+    {
+      "index": 203,
+      "prediction": "UnrecognizedTaxBenefits, UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate, UnrecognizedTaxBenefits, NumberOfOperatingSegments",
+      "ground_truth": "UnrecognizedTaxBenefits,UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate,UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate,NumberOfOperatingSegments"
+    },
+    {
+      "index": 205,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, DebtInstrumentFaceAmount, DebtInstrumentInterestRateStatedPercentage, Revenues",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,RevenueFromContractWithCustomerIncludingAssessedTax"
+    },
+    {
+      "index": 210,
+      "prediction": "AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets, CapitalizedContractCostAmortization, CapitalizedContractCostAmortization",
+      "ground_truth": "CapitalizedContractCostAmortization,CapitalizedContractCostAmortization,CapitalizedContractCostAmortization,CapitalizedContractCostAmortization"
+    },
+    {
+      "index": 208,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, AllocatedShareBasedCompensationExpense",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 216,
+      "prediction": "DebtInstrumentConvertibleConversionPrice1, Goodwill, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DebtInstrumentConvertibleConversionPrice1,Goodwill,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 209,
+      "prediction": "StockRepurchaseProgramAuthorizedAmount1, StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, AllocatedShareBasedCompensationExpense",
+      "ground_truth": "StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 213,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LongTermDebt, LettersOfCreditOutstandingAmount, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LongTermDebt,LongTermDebt,LineOfCredit"
+    },
+    {
+      "index": 206,
+      "prediction": "BusinessCombinationConsiderationTransferred1, Goodwill, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles",
+      "ground_truth": "PaymentsToAcquireBusinessesNetOfCashAcquired,Goodwill,BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill,BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill"
+    },
+    {
+      "index": 218,
+      "prediction": "ConcentrationRiskPercentage1, RevenueFromContractWithCustomerIncludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, Depreciation",
+      "ground_truth": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,Depreciation"
+    },
+    {
+      "index": 217,
+      "prediction": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, DebtInstrumentFaceAmount, DebtInstrumentInterestRateStatedPercentage, NumberOfReportableSegments",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,LongTermDebt,DebtInstrumentInterestRateStatedPercentage,NumberOfReportableSegments"
+    },
+    {
+      "index": 207,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, SaleOfStockPricePerShare",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,SharePrice,SaleOfStockPricePerShare"
+    },
+    {
+      "index": 215,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, IncomeTaxExpenseBenefit, IncomeTaxExpenseBenefit, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,IncomeTaxExpenseBenefit,IncomeTaxExpenseBenefit,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 220,
+      "prediction": "IncomeTaxExpenseBenefit, UnrecognizedTaxBenefits, UnrecognizedTaxBenefits, UnrecognizedTaxBenefits",
+      "ground_truth": "UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate,UnrecognizedTaxBenefits,UnrecognizedTaxBenefits,UnrecognizedTaxBenefits"
+    },
+    {
+      "index": 196,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensation, ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue"
+    },
+    {
+      "index": 223,
+      "prediction": "SaleOfStockPricePerShare, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, EquityMethodInvestmentOwnershipPercentage, CommonStockSharesAuthorized",
+      "ground_truth": "SaleOfStockPricePerShare,SaleOfStockNumberOfSharesIssuedInTransaction,BusinessAcquisitionPercentageOfVotingInterestsAcquired,CommonStockSharesAuthorized"
+    },
+    {
+      "index": 227,
+      "prediction": "AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets, Goodwill, GuaranteeObligationsMaximumExposure",
+      "ground_truth": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,Goodwill,LossContingencyEstimateOfPossibleLoss"
+    },
+    {
+      "index": 221,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross, LesseeOperatingLeaseTermOfContract, NumberOfRealEstateProperties",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,AllocatedShareBasedCompensationExpense,LesseeOperatingLeaseTermOfContract,NumberOfRealEstateProperties"
+    },
+    {
+      "index": 219,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber"
+    },
+    {
+      "index": 231,
+      "prediction": "OperatingLeaseExpense, OperatingLeaseExpense, LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityRemainingBorrowingCapacity",
+      "ground_truth": "OperatingLeaseExpense,OperatingLeaseExpense,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityRemainingBorrowingCapacity"
+    },
+    {
+      "index": 229,
+      "prediction": "ProceedsFromIssuanceOfCommonStock, StockIssuedDuringPeriodSharesNewIssues, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued",
+      "ground_truth": "ProceedsFromIssuanceOfCommonStock,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues"
+    },
+    {
+      "index": 233,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "ground_truth": "EquityMethodInvestmentOwnershipPercentage,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,PaymentsToAcquireBusinessesGross"
+    },
+    {
+      "index": 237,
+      "prediction": "LettersOfCreditOutstandingAmount, LettersOfCreditOutstandingAmount, DebtInstrumentInterestRateEffectivePercentage, LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage",
+      "ground_truth": "LettersOfCreditOutstandingAmount,LettersOfCreditOutstandingAmount,DebtWeightedAverageInterestRate,LineOfCreditFacilityCommitmentFeePercentage"
+    },
+    {
+      "index": 241,
+      "prediction": "EffectiveIncomeTaxRateContinuingOperations,NumberOfReportableSegments,ConcentrationRiskPercentage1,DefinedBenefitPlanContributionsByEmployer",
+      "ground_truth": "EffectiveIncomeTaxRateContinuingOperations,NumberOfOperatingSegments,ConcentrationRiskPercentage1,DefinedBenefitPlanContributionsByEmployer"
+    },
+    {
+      "index": 222,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentCarryingAmount, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "DebtWeightedAverageInterestRate,DebtInstrumentFaceAmount,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 235,
+      "prediction": "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedShareBasedAwardsOtherThanOptions,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 234,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, SharebasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod"
+    },
+    {
+      "index": 236,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, InterestExpense, DebtInstrumentFaceAmount, DebtInstrumentUnamortizedDiscount",
+      "ground_truth": "LineOfCreditFacilityInterestRateAtPeriodEnd,InterestExpenseDebt,DebtInstrumentFaceAmount,DeferredFinanceCostsGross"
+    },
+    {
+      "index": 239,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue, SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue"
+    },
+    {
+      "index": 246,
+      "prediction": "Depreciation, OperatingLeaseLiability, OperatingLeaseLiability, AmortizationOfIntangibleAssets",
+      "ground_truth": "Depreciation,ContractWithCustomerLiability,ContractWithCustomerLiability,CapitalizedContractCostAmortization"
+    },
+    {
+      "index": 245,
+      "prediction": "LossContingencyDamagesSoughtValue, NumberOfOperatingSegments, CommonStockDividendsPerShareDeclared, CommonStockDividendsPerShareDeclared",
+      "ground_truth": "LossContingencyDamagesSoughtValue,NumberOfReportableSegments,CommonStockDividendsPerShareDeclared,CommonStockDividendsPerShareDeclared"
+    },
+    {
+      "index": 244,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue"
+    },
+    {
+      "index": 249,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentFaceAmount, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LongTermDebt,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 250,
+      "prediction": "BusinessCombinationConsiderationTransferred1, LesseeOperatingLeaseTermOfContract, LesseeOperatingLeaseTermOfContract, LesseeOperatingLeaseTermOfContract",
+      "ground_truth": "BusinessCombinationConsiderationTransferred1,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseRenewalTerm,LesseeOperatingLeaseRenewalTerm"
+    },
+    {
+      "index": 247,
+      "prediction": "OperatingLeaseWeightedAverageDiscountRatePercent, DerivativeNotionalAmount, DebtInstrumentFairValue, LongTermDebt",
+      "ground_truth": "OperatingLeaseWeightedAverageDiscountRatePercent,DerivativeNotionalAmount,DebtInstrumentFairValue,DebtInstrumentCarryingAmount"
+    },
+    {
+      "index": 248,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 253,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity,DebtInstrumentMaturityDate,DebtInstrumentTerm,LineOfCreditFacilityInterestRateAtPeriodEnd",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate"
+    },
+    {
+      "index": 254,
+      "prediction": "AccrualForEnvironmentalLossContingencies, RevenueFromContractWithCustomerIncludingAssessedTax, LossContingencyAccrualAtCarryingValue, LossContingencyEstimateOfPossibleLoss",
+      "ground_truth": "SupplementalInformationForPropertyCasualtyInsuranceUnderwritersPriorYearClaimsAndClaimsAdjustmentExpense,SupplementalInformationForPropertyCasualtyInsuranceUnderwritersPriorYearClaimsAndClaimsAdjustmentExpense,SupplementalInformationForPropertyCasualtyInsuranceUnderwritersPriorYearClaimsAndClaimsAdjustmentExpense,SupplementalInformationForPropertyCasualtyInsuranceUnderwritersPriorYearClaimsAndClaimsAdjustmentExpense"
+    },
+    {
+      "index": 252,
+      "prediction": "LesseeOperatingLeaseTermOfContract, OperatingLeaseWeightedAverageRemainingLeaseTerm1, LettersOfCreditOutstandingAmount, BusinessCombinationConsiderationTransferred1",
+      "ground_truth": "LesseeOperatingLeaseRenewalTerm,LesseeOperatingLeaseRenewalTerm,LineOfCredit,PaymentsToAcquireBusinessesGross"
+    },
+    {
+      "index": 251,
+      "prediction": "AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife, AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife, BusinessCombinationConsiderationTransferred1, SaleOfStockPricePerShare",
+      "ground_truth": "AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,BusinessCombinationConsiderationTransferred1,SharePrice"
+    },
+    {
+      "index": 256,
+      "prediction": "CommonStockSharesOutstanding, CommonStockSharesOutstanding, PreferredStockSharesAuthorized, CommonStockCapitalSharesReservedForFutureIssuance",
+      "ground_truth": "CommonStockSharesOutstanding,CommonStockSharesOutstanding,PreferredStockSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant"
+    },
+    {
+      "index": 259,
+      "prediction": "DebtInstrumentUnamortizedDiscount, DeferredFinanceCostsGross, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "ground_truth": "DebtInstrumentUnamortizedDiscount,DeferredFinanceCostsGross,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 260,
+      "prediction": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage, BusinessCombinationConsiderationTransferred1, LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage, StockRepurchaseProgramAuthorizedAmount1",
+      "ground_truth": "LineOfCredit,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCredit,StockRepurchaseProgramAuthorizedAmount1"
+    },
+    {
+      "index": 264,
+      "prediction": "DebtInstrumentRedemptionPricePercentage, DebtInstrumentInterestRateStatedPercentage, LongTermDebt, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 258,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, ProceedsFromIssuanceOfDebt, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentCarryingAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 268,
+      "prediction": "NumberOfRealEstateProperties,EquityMethodInvestmentOwnershipPercentage,NumberOfRealEstateProperties,EquityMethodInvestmentOwnershipPercentage",
+      "ground_truth": "NumberOfRealEstateProperties,MinorityInterestOwnershipPercentageByParent,NumberOfRealEstateProperties,MinorityInterestOwnershipPercentageByParent"
+    },
+    {
+      "index": 262,
+      "prediction": "PropertyPlantAndEquipmentUsefulLife, IncomeTaxExpenseBenefit, IncomeTaxExpenseBenefit, IncomeTaxExpenseBenefit",
+      "ground_truth": "PropertyPlantAndEquipmentUsefulLife,PublicUtilitiesRequestedRateIncreaseDecreaseAmount,PublicUtilitiesRequestedRateIncreaseDecreaseAmount,PublicUtilitiesRequestedRateIncreaseDecreaseAmount"
+    },
+    {
+      "index": 263,
+      "prediction": "DebtInstrumentFairValue, AmortizationOfFinancingCosts, AmortizationOfFinancingCosts, RevenueRemainingPerformanceObligation",
+      "ground_truth": "LongTermDebt,CapitalizedContractCostAmortization,CapitalizedContractCostAmortization,RevenueRemainingPerformanceObligation"
+    },
+    {
+      "index": 255,
+      "prediction": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedShareBasedAwardsOtherThanOptions, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 271,
+      "prediction": "AccrualForEnvironmentalLossContingencies, CommonStockSharesOutstanding, CommonStockSharesOutstanding, RestructuringCharges",
+      "ground_truth": "BusinessCombinationContingentConsiderationLiability,CommonStockSharesOutstanding,CommonStockSharesOutstanding,RestructuringCharges"
+    },
+    {
+      "index": 267,
+      "prediction": "RevenueRemainingPerformanceObligation, DeferredRevenue, ContractWithCustomerLiability, RevenueRemainingPerformanceObligation",
+      "ground_truth": "RevenueRemainingPerformanceObligation,ContractWithCustomerLiability,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation"
+    },
+    {
+      "index": 269,
+      "prediction": "StockRepurchaseProgramAuthorizedAmount1, StockRepurchasedDuringPeriodShares, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "StockRepurchaseProgramAuthorizedAmount1,StockRepurchasedDuringPeriodShares,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 266,
+      "prediction": "SaleOfStockNumberOfSharesIssuedInTransaction, SaleOfStockPricePerShare, ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1, SaleOfStockPricePerShare",
+      "ground_truth": "SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare,SaleOfStockPricePerShare,SaleOfStockPricePerShare"
+    },
+    {
+      "index": 265,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1, RestructuringAndRelatedCostExpectedCost1, PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,RestructuringAndRelatedCostExpectedCost1,RestructuringAndRelatedCostExpectedCost1"
+    },
+    {
+      "index": 273,
+      "prediction": "BusinessAcquisitionPercentageOfVotingInterestsAcquired, BusinessAcquisitionPercentageOfVotingInterestsAcquired, DebtInstrumentFaceAmount, InterestExpense",
+      "ground_truth": "BusinessAcquisitionPercentageOfVotingInterestsAcquired,BusinessAcquisitionPercentageOfVotingInterestsAcquired,DebtInstrumentFaceAmount,InterestExpenseDebt"
+    },
+    {
+      "index": 270,
+      "prediction": "EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate, OperatingLossCarryforwards, LongTermDebt, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate,OperatingLossCarryforwards,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 278,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, IncomeTaxExpenseBenefit, IncomeTaxExpenseBenefit, ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,IncomeTaxExpenseBenefit,IncomeTaxExpenseBenefit,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1"
+    },
+    {
+      "index": 279,
+      "prediction": "Revenues,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles",
+      "ground_truth": "ConcentrationRiskPercentage1,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,BusinessCombinationConsiderationTransferred1"
+    },
+    {
+      "index": 283,
+      "prediction": "EquityMethodInvestments,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentUnamortizedDiscount,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "EquityMethodInvestments,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentUnamortizedDiscount,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 277,
+      "prediction": "DebtInstrumentFaceAmount, DebtInstrumentCarryingAmount, DebtInstrumentUnamortizedDiscount, DebtInstrumentCarryingAmount",
+      "ground_truth": "DebtInstrumentFaceAmount,LongTermDebt,DebtInstrumentUnamortizedDiscount,LongTermDebt"
+    },
+    {
+      "index": 282,
+      "prediction": "CommonStockParOrStatedValuePerShare, CommonStockSharesAuthorized, PreferredStockSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "CommonStockParOrStatedValuePerShare,CommonStockSharesAuthorized,StockIssuedDuringPeriodSharesNewIssues,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 274,
+      "prediction": "SaleOfStockPricePerShare,SaleOfStockPricePerShare,SaleOfStockPricePerShare,AllocatedShareBasedCompensationExpense",
+      "ground_truth": "SharePrice,SharePrice,SharePrice,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 276,
+      "prediction": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, NumberOfReportableSegments, DebtInstrumentFaceAmount",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,NumberOfReportableSegments,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 285,
+      "prediction": "OperatingLeaseExpense, NumberOfReportableSegments, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, EquityMethodInvestmentOwnershipPercentage",
+      "ground_truth": "RelatedPartyTransactionExpensesFromTransactionsWithRelatedParty,NumberOfOperatingSegments,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,MinorityInterestOwnershipPercentageByParent"
+    },
+    {
+      "index": 284,
+      "prediction": "OperatingLeaseWeightedAverageRemainingLeaseTerm1, OperatingLeaseWeightedAverageRemainingLeaseTerm1, OperatingLeasePayments, OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "ground_truth": "LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,OperatingLeasePayments,OperatingLeaseWeightedAverageRemainingLeaseTerm1"
+    },
+    {
+      "index": 287,
+      "prediction": "ProceedsFromIssuanceOfDebt,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm,DefinedBenefitPlanContributionsByEmployer",
+      "ground_truth": "DebtInstrumentCarryingAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm,DefinedBenefitPlanContributionsByEmployer"
+    },
+    {
+      "index": 288,
+      "prediction": "OperatingLeaseExpense, DerivativeNotionalAmount, DerivativeNotionalAmount, AmortizationOfIntangibleAssets",
+      "ground_truth": "RelatedPartyTransactionAmountsOfTransaction,DerivativeNotionalAmount,DerivativeNotionalAmount,AmortizationOfIntangibleAssets"
+    },
+    {
+      "index": 294,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, DefinedContributionPlanCostRecognized, DefinedContributionPlanCostRecognized, LesseeOperatingLeaseTermOfContract",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,LesseeOperatingLeaseTermOfContract"
+    },
+    {
+      "index": 286,
+      "prediction": "PaymentsToAcquireBusinessesNetOfCashAcquired, BusinessCombinationConsiderationTransferred1, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "ground_truth": "PaymentsToAcquireBusinessesGross,BusinessCombinationConsiderationTransferred1,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 295,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, SharebasedCompensationArrangementBySharebasedPaymentAwardVestingPeriod, SharebasedCompensationArrangementBySharebasedPaymentAwardVestingPeriod, ShareBasedCompensation",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensation"
+    },
+    {
+      "index": 298,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, LineOfCreditFacilityCommitmentFeePercentage, LineOfCreditFacilityCommitmentFeePercentage, LineOfCreditFacilityCommitmentFeePercentage",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage,LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage,LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage"
+    },
+    {
+      "index": 299,
+      "prediction": "UnrecognizedTaxBenefits, UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate, CommonStockSharesAuthorized, CommonStockParOrStatedValuePerShare",
+      "ground_truth": "UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate,UnrecognizedTaxBenefitsThatWouldImpactEffectiveTaxRate,CommonStockSharesAuthorized,CommonStockParOrStatedValuePerShare"
+    },
+    {
+      "index": 304,
+      "prediction": "NumberOfRealEstateProperties, NumberOfReportableSegments, Revenues, PropertyPlantAndEquipmentUsefulLife",
+      "ground_truth": "NumberOfRealEstateProperties,NumberOfReportableSegments,Revenues,AreaOfRealEstateProperty"
+    },
+    {
+      "index": 300,
+      "prediction": "DebtInstrumentMaturityDate, DebtInstrumentTerm, DebtInstrumentBasisSpreadOnVariableRate1, DebtInstrumentBasisSpreadOnVariableRate1",
+      "ground_truth": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 302,
+      "prediction": "CommonStockDividendsPerShareDeclared,DebtInstrumentConvertibleConversionPrice1,DebtInstrumentConvertibleConversionPrice1,DebtInstrumentConvertibleConversionPrice1",
+      "ground_truth": "CommonStockDividendsPerShareDeclared,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 296,
+      "prediction": "DebtInstrumentTerm, DebtInstrumentBasisSpreadOnVariableRate1, DebtInstrumentBasisSpreadOnVariableRate1, LineOfCreditFacilityRemainingBorrowingCapacity",
+      "ground_truth": "DebtInstrumentTerm,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCredit"
+    },
+    {
+      "index": 291,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedShareBasedAwardsOtherThanOptions"
+    },
+    {
+      "index": 306,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, RevenueFromContractWithCustomerIncludingAssessedTax, FiniteLivedIntangibleAssetUsefulLife, FiniteLivedIntangibleAssetUsefulLife",
+      "ground_truth": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage,ContractWithCustomerLiabilityRevenueRecognized,FiniteLivedIntangibleAssetUsefulLife,FiniteLivedIntangibleAssetUsefulLife"
+    },
+    {
+      "index": 292,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentCarryingAmount,LineOfCreditFacilityRemainingBorrowingCapacity",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCredit,LineOfCredit"
+    },
+    {
+      "index": 305,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue"
+    },
+    {
+      "index": 309,
+      "prediction": "DebtInstrumentFaceAmount, DerivativeNotionalAmount, DerivativeNotionalAmount, DerivativeNotionalAmount",
+      "ground_truth": "DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount"
+    },
+    {
+      "index": 310,
+      "prediction": "LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentFaceAmount, DebtInstrumentFaceAmount",
+      "ground_truth": "LineOfCredit,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 314,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, RevenueFromContractWithCustomerExcludingAssessedTax, PreferredStockSharesAuthorized, CommonStockSharesAuthorized",
+      "ground_truth": "Revenues,ConcentrationRiskPercentage1,PreferredStockSharesAuthorized,CommonStockSharesAuthorized"
+    },
+    {
+      "index": 308,
+      "prediction": "OperatingLeaseCost, OperatingLeaseCost, OperatingLeaseCost, OperatingLeaseCost",
+      "ground_truth": "OperatingLeaseCost,OperatingLeaseCost,OperatingLeasePayments,OperatingLeasePayments"
+    },
+    {
+      "index": 311,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateStatedPercentage, ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 307,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, LossContingencyAccrualAtCarryingValue, LossContingencyAccrualAtCarryingValue",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue"
+    },
+    {
+      "index": 315,
+      "prediction": "LineOfCreditFacilityRemainingBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentFaceAmount",
+      "ground_truth": "LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 313,
+      "prediction": "DebtInstrumentMaturityDate, DebtInstrumentMaturityDate, NoTagAvailable, DebtInstrumentBasisSpreadOnVariableRate1",
+      "ground_truth": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 316,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, StockRepurchaseProgramAuthorizedAmount1, AccrualForEnvironmentalLossContingencies, AccrualForEnvironmentalLossContingencies",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,StockRepurchaseProgramAuthorizedAmount1,LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue"
+    },
+    {
+      "index": 318,
+      "prediction": "LineOfCreditFacilityRemainingBorrowingCapacity, LineOfCreditFacilityRemainingBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCredit,LineOfCreditFacilityRemainingBorrowingCapacity,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 320,
+      "prediction": "BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill, Goodwill, BusinessCombinationAcquisitionRelatedCosts",
+      "ground_truth": "BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles,BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles,Goodwill,BusinessCombinationAcquisitionRelatedCosts"
+    },
+    {
+      "index": 321,
+      "prediction": "DebtInstrumentWeightedAverageInterestRate, LineOfCreditFacilityRemainingBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentWeightedAverageInterestRate",
+      "ground_truth": "LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtWeightedAverageInterestRate"
+    },
+    {
+      "index": 324,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LongTermDebt, LineOfCreditFacilityCurrentBorrowingCapacity, LongTermDebt",
+      "ground_truth": "LongTermDebt,LongTermDebt,LongTermDebt,LongTermDebt"
+    },
+    {
+      "index": 327,
+      "prediction": "CashAndCashEquivalentsFairValueDisclosure, CashAndCashEquivalentsFairValueDisclosure, CashAndCashEquivalentsFairValueDisclosure, OperatingLeaseLiability",
+      "ground_truth": "CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,GuaranteeObligationsMaximumExposure"
+    },
+    {
+      "index": 325,
+      "prediction": "TreasuryStockSharesAcquired, No relevant tag provided, StockRepurchaseProgramAuthorizedAmount1, TreasuryStockSharesAcquired",
+      "ground_truth": "TreasuryStockValueAcquiredCostMethod,TreasuryStockValueAcquiredCostMethod,StockRepurchaseProgramAuthorizedAmount1,TreasuryStockSharesAcquired"
+    },
+    {
+      "index": 322,
+      "prediction": "LettersOfCreditOutstandingAmount, DebtInstrumentFaceAmount, DebtInstrumentFaceAmount, DebtInstrumentFaceAmount",
+      "ground_truth": "LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LongTermDebt"
+    },
+    {
+      "index": 329,
+      "prediction": "LongTermDebt, LongTermDebtFairValue, NumberOfReportableSegments, RestructuringCharges",
+      "ground_truth": "DebtInstrumentCarryingAmount,LongTermDebtFairValue,NumberOfReportableSegments,RestructuringCharges"
+    },
+    {
+      "index": 332,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, LineOfCreditFacilityCurrentBorrowingCapacity",
+      "ground_truth": "DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 331,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentFaceAmount, RepaymentsOfDebt",
+      "ground_truth": "LineOfCredit,LineOfCredit,LineOfCredit,RepaymentsOfDebt"
+    },
+    {
+      "index": 330,
+      "prediction": "DerivativeNotionalAmount, DerivativeNotionalAmount, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles",
+      "ground_truth": "LossContingencyEstimateOfPossibleLoss,LossContingencyEstimateOfPossibleLoss,EquityMethodInvestments,EquityMethodInvestments"
+    },
+    {
+      "index": 333,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, EquityMethodInvestmentOwnershipPercentage, EquityMethodInvestmentOwnershipPercentage, OperatingLeaseRightOfUseAsset",
+      "ground_truth": "MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByNoncontrollingOwners,OperatingLeaseRightOfUseAsset"
+    },
+    {
+      "index": 326,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 337,
+      "prediction": "NumberOfReportableSegments, NumberOfReportableSegments, NumberOfReportableSegments, Revenues",
+      "ground_truth": "NumberOfOperatingSegments,NumberOfOperatingSegments,NumberOfOperatingSegments,RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "index": 335,
+      "prediction": "DebtInstrumentFaceAmount, LongTermDebt, DebtInstrumentFaceAmount, DeferredFinanceCostsGross",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentCarryingAmount,DebtInstrumentFaceAmount,DeferredFinanceCostsGross"
+    },
+    {
+      "index": 339,
+      "prediction": "DebtInstrumentCarryingAmount, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "LongTermDebt,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 341,
+      "prediction": "AccrualForEnvironmentalLossContingencies, AccrualForEnvironmentalLossContingencies, LesseeOperatingLeaseTermOfContract, OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "ground_truth": "AssetImpairmentCharges,AssetImpairmentCharges,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract"
+    },
+    {
+      "index": 336,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, LineOfCreditFacilityMaximumBorrowingCapacity, LettersOfCreditOutstandingAmount, LettersOfCreditOutstandingAmount",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCredit"
+    },
+    {
+      "index": 343,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, GuaranteeObligationsMaximumExposure, GuaranteeObligationsMaximumExposure, InterestExpense",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,LossContingencyEstimateOfPossibleLoss,LossContingencyEstimateOfPossibleLoss,InterestExpense"
+    },
+    {
+      "index": 340,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, DerivativeNotionalAmount, DerivativeNotionalAmount, DerivativeNotionalAmount",
+      "ground_truth": "DebtInstrumentInterestRateEffectivePercentage,DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount"
+    },
+    {
+      "index": 347,
+      "prediction": "OperatingLeaseExpense, OperatingLeaseExpense, ShareBasedCompensation, ShareBasedCompensation",
+      "ground_truth": "OperatingLeasesRentExpenseNet,OperatingLeasesRentExpenseNet,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 342,
+      "prediction": "Revenues,Revenues,RevenueFromContractWithCustomerIncludingAssessedTax,EffectiveIncomeTaxRateContinuingOperations",
+      "ground_truth": "RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,EffectiveIncomeTaxRateContinuingOperations"
+    },
+    {
+      "index": 348,
+      "prediction": "LossContingencyDamagesSoughtValue, NumberOfOperatingSegments, OperatingLeaseRightOfUseAsset, DebtInstrumentFaceAmount",
+      "ground_truth": "LossContingencyDamagesSoughtValue,NumberOfOperatingSegments,OperatingLeaseRightOfUseAsset,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 349,
+      "prediction": "LettersOfCreditOutstandingAmount, PaymentsToAcquireBusinessesNetOfCashAcquired, NumberOfReportableSegments, NumberOfReportableSegments",
+      "ground_truth": "GuaranteeObligationsMaximumExposure,PaymentsToAcquireBusinessesGross,NumberOfReportableSegments,NumberOfReportableSegments"
+    },
+    {
+      "index": 346,
+      "prediction": "PaymentsToAcquireBusinessesNetOfCashAcquired, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued, StockIssuedDuringPeriodSharesNewIssues, DisposalGroupIncludingDiscontinuedOperationConsideration",
+      "ground_truth": "PaymentsToAcquireBusinessesNetOfCashAcquired,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,DisposalGroupIncludingDiscontinuedOperationConsideration"
+    },
+    {
+      "index": 350,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LongTermDebt,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 355,
+      "prediction": "DebtInstrumentFairValue, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentBasisSpreadOnVariableRate1",
+      "ground_truth": "DebtInstrumentFairValue,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 354,
+      "prediction": "Depreciation,InterestExpense,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets",
+      "ground_truth": "Depreciation,InterestExpense,CapitalizedContractCostAmortization,CapitalizedContractCostAmortization"
+    },
+    {
+      "index": 356,
+      "prediction": "FiniteLivedIntangibleAssetUsefulLife, FiniteLivedIntangibleAssetUsefulLife, AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife, AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife",
+      "ground_truth": "AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife"
+    },
+    {
+      "index": 352,
+      "prediction": "DebtInstrumentFaceAmount, InterestExpenseDebt, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue",
+      "ground_truth": "LineOfCredit,InterestExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue"
+    },
+    {
+      "index": 358,
+      "prediction": "LesseeOperatingLeaseTermOfContract, LesseeOperatingLeaseTermOfContract, LesseeOperatingLeaseTermOfContract, LeaseAndRentalExpense",
+      "ground_truth": "LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,OperatingLeaseExpense"
+    },
+    {
+      "index": 359,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensation,ShareBasedCompensation,AllocatedShareBasedCompensationExpense"
+    },
+    {
+      "index": 361,
+      "prediction": "CommonStockParOrStatedValuePerShare, CommonStockSharesReservedForFutureIssuance, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "CommonStockParOrStatedValuePerShare,CommonStockCapitalSharesReservedForFutureIssuance,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 365,
+      "prediction": "DebtInstrumentMaturityDate, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "ground_truth": "DebtInstrumentTerm,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,OperatingLeaseWeightedAverageRemainingLeaseTerm1"
+    },
+    {
+      "index": 362,
+      "prediction": "PaymentsToAcquireBusinessesNetOfCashAcquired, LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "EquityMethodInvestments,DebtInstrumentCarryingAmount,DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 360,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, BusinessCombinationConsiderationTransferred1, CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption, CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption",
+      "ground_truth": "EquityMethodInvestmentOwnershipPercentage,PaymentsToAcquireBusinessesGross,CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption,CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption"
+    },
+    {
+      "index": 371,
+      "prediction": "LongTermDebt, LongTermDebt, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentFaceAmount",
+      "ground_truth": "LongTermDebt,LongTermDebt,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 366,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 357,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued",
+      "ground_truth": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 368,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateStatedPercentage, LineOfCreditFacilityCommitmentFeePercentage, LongTermDebt",
+      "ground_truth": "LineOfCredit,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,LineOfCredit"
+    },
+    {
+      "index": 379,
+      "prediction": "Revenues,Revenues,EquityMethodInvestmentOwnershipPercentage,CommonStockSharesAuthorized",
+      "ground_truth": "RevenueFromRelatedParties,RevenueFromRelatedParties,MinorityInterestOwnershipPercentageByParent,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount"
+    },
+    {
+      "index": 373,
+      "prediction": "DebtInstrumentFaceAmount, DebtInstrumentFaceAmount, DebtInstrumentFaceAmount, GainsLossesOnExtinguishmentOfDebt",
+      "ground_truth": "DebtInstrumentCarryingAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,GainsLossesOnExtinguishmentOfDebt"
+    },
+    {
+      "index": 372,
+      "prediction": "InterestExpense, InterestExpense, LettersOfCreditOutstandingAmount, LongTermDebt",
+      "ground_truth": "InterestExpense,InterestExpense,LettersOfCreditOutstandingAmount,DebtInstrumentFaceAmount"
+    },
+    {
+      "index": 370,
+      "prediction": "StockIssuedDuringPeriodShares, StockIssuedDuringPeriodShares, EquityMethodInvestmentOwnershipPercentage, SharebasedCompensationArrangementBySharebasedPaymentAwardVestingPeriod1",
+      "ground_truth": "StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,EquityMethodInvestmentOwnershipPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1"
+    },
+    {
+      "index": 380,
+      "prediction": "LineOfCreditFacilityRemainingBorrowingCapacity, LineOfCreditFacilityInterestRateAtPeriodEnd, SaleOfStockPricePerShare, BusinessCombinationAcquisitionRelatedCosts",
+      "ground_truth": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,SharePrice,BusinessCombinationAcquisitionRelatedCosts"
+    },
+    {
+      "index": 374,
+      "prediction": "AllocatedShareBasedCompensationExpense, AllocatedShareBasedCompensationExpense, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+      "ground_truth": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber"
+    },
+    {
+      "index": 381,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue"
+    },
+    {
+      "index": 375,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedShareBasedAwardsOtherThanOptions,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 378,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, OperatingLeaseWeightedAverageRemainingLeaseTerm1, LineOfCreditFacilityMaximumBorrowingCapacity, ShareBasedCompensationArrangementBySharebasedPaymentAwardOptionsGrantsInPeriodGross",
+      "ground_truth": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm,LineOfCreditFacilityMaximumBorrowingCapacity,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross"
+    },
+    {
+      "index": 384,
+      "prediction": "LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 382,
+      "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized"
+    },
+    {
+      "index": 387,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, EquityMethodInvestmentOwnershipPercentage, RelatedPartyTransactionExpensesFromTransactionsWithRelatedParty",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,EquityMethodInvestmentOwnershipPercentage,RelatedPartyTransactionExpensesFromTransactionsWithRelatedParty"
+    },
+    {
+      "index": 389,
+      "prediction": "AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets, DeferredFinanceCosts, DeferredFinanceCosts",
+      "ground_truth": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,DeferredFinanceCostsNet,DeferredFinanceCostsNet"
+    },
+    {
+      "index": 385,
+      "prediction": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue, ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue"
+    },
+    {
+      "index": 392,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber"
+    },
+    {
+      "index": 400,
+      "prediction": "DerivativeNotionalAmount, DerivativeNotionalAmount, DerivativeNotionalAmount, PaymentsToAcquireBusinessesGross",
+      "ground_truth": "DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount,BusinessCombinationConsiderationTransferred1"
+    },
+    {
+      "index": 394,
+      "prediction": "AssetImpairmentCharges, LongTermDebt, DebtInstrumentTerm, DebtInstrumentTerm",
+      "ground_truth": "AssetImpairmentCharges,DebtInstrumentFaceAmount,DebtInstrumentTerm,DebtInstrumentTerm"
+    },
+    {
+      "index": 395,
+      "prediction": "DebtInstrumentBasisSpreadOnVariableRate1, DebtInstrumentBasisSpreadOnVariableRate1, LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCredit"
+    },
+    {
+      "index": 401,
+      "prediction": "BusinessCombinationAcquisitionRelatedCosts, CommonStockSharesOutstanding, PreferredStockDividendRatePercentage, PreferredStockDividendRatePercentage",
+      "ground_truth": "LossContingencyDamagesSoughtValue,CommonStockSharesOutstanding,PreferredStockDividendRatePercentage,PreferredStockDividendRatePercentage"
+    },
+    {
+      "index": 404,
+      "prediction": "RevenueFromRelatedParties, RevenueFromRelatedParties, ConcentrationRiskPercentage1, OperatingLeaseRightOfUseAsset",
+      "ground_truth": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,OperatingLeaseRightOfUseAsset"
+    },
+    {
+      "index": 406,
+      "prediction": "RestructuringCharges, RestructuringCharges, BusinessAcquisitionPercentageOfVotingInterestsAcquired, RevenueRemainingPerformanceObligation",
+      "ground_truth": "RestructuringCharges,RestructuringCharges,MinorityInterestOwnershipPercentageByParent,RevenueRemainingPerformanceObligation"
+    },
+    {
+      "index": 408,
+      "prediction": "DeferredFinanceCostsGross, DeferredFinanceCostsGross, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DeferredFinanceCostsGross,DeferredFinanceCostsNet,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 407,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 410,
+      "prediction": "StockRepurchasedDuringPeriodShares, StockRepurchasedDuringPeriodShares, StockRepurchasedDuringPeriodShares, StockRepurchasedDuringPeriodShares",
+      "ground_truth": "StockRepurchaseProgramAuthorizedAmount1,StockRepurchasedAndRetiredDuringPeriodShares,StockRepurchasedAndRetiredDuringPeriodShares,StockRepurchasedAndRetiredDuringPeriodShares"
+    },
+    {
+      "index": 412,
+      "prediction": "RevenueRemainingPerformanceObligation,RevenueFromContractWithCustomerIncludingAssessedTax,AmortizationOfIntangibleAssets,ContractWithCustomerLiability",
+      "ground_truth": "RevenueRemainingPerformanceObligation,ContractWithCustomerLiabilityRevenueRecognized,CapitalizedContractCostAmortization,ContractWithCustomerLiabilityRevenueRecognized"
+    },
+    {
+      "index": 414,
+      "prediction": "OperatingLeaseExpense, OperatingLeaseExpense, OperatingLeaseExpense, OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "ground_truth": "OperatingLeaseCost,OperatingLeaseExpense,OperatingLeaseExpense,OperatingLeaseWeightedAverageRemainingLeaseTerm1"
+    },
+    {
+      "index": 415,
+      "prediction": "DebtInstrumentFaceAmount, LongTermDebt, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage"
+    },
+    {
+      "index": 409,
+      "prediction": "RestructuringCharges,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets",
+      "ground_truth": "BusinessCombinationAcquisitionRelatedCosts,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets"
+    },
+    {
+      "index": 403,
+      "prediction": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1"
+    },
+    {
+      "index": 416,
+      "prediction": "AssetImpairmentCharges, GoodwillImpairmentLoss, GoodwillImpairmentLoss, GoodwillImpairmentLoss",
+      "ground_truth": "AssetImpairmentCharges,GoodwillImpairmentLoss,GoodwillImpairmentLoss,AssetImpairmentCharges"
+    },
+    {
+      "index": 413,
+      "prediction": "DisposalGroupIncludingDiscontinuedOperationConsideration, BusinessCombinationAcquisitionRelatedCosts, NumberOfReportableSegments, NumberOfReportableSegments",
+      "ground_truth": "BusinessCombinationConsiderationTransferred1,BusinessCombinationAcquisitionRelatedCosts,NumberOfReportableSegments,NumberOfReportableSegments"
+    },
+    {
+      "index": 423,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, LineOfCreditFacilityMaximumBorrowingCapacity",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityMaximumBorrowingCapacity"
+    },
+    {
+      "index": 417,
+      "prediction": "DebtInstrumentInterestRateStatedPercentage, LongTermDebt, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+      "ground_truth": "DebtWeightedAverageInterestRate,RepaymentsOfDebt,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+    },
+    {
+      "index": 419,
+      "prediction": "CommonStockParOrStatedValuePerShare, BusinessCombinationAcquisitionRelatedCosts, ConcentrationRiskPercentage1, RevenueFromContractWithCustomerIncludingAssessedTax",
+      "ground_truth": "CommonStockParOrStatedValuePerShare,BusinessCombinationAcquisitionRelatedCosts,ConcentrationRiskPercentage1,RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "index": 418,
+      "prediction": "RevenueFromContractWithCustomerIncludingAssessedTax, MinorityInterestOwnershipPercentageByNoncontrollingOwners, MinorityInterestOwnershipPercentageByNoncontrollingOwners, CommonStockDividendsPerShareDeclared",
+      "ground_truth": "RevenueFromRelatedParties,MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByNoncontrollingOwners,PreferredStockDividendRatePercentage"
+    },
+    {
+      "index": 422,
+      "prediction": "DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 425,
+      "prediction": "DebtInstrumentUnamortizedDiscount, DebtInstrumentMaturityDate, DebtInstrumentMaturityDate, LineOfCreditFacilityInterestRateAtPeriodEnd",
+      "ground_truth": "DeferredFinanceCostsNet,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate"
+    },
+    {
+      "index": 428,
+      "prediction": "EquityMethodInvestmentOwnershipPercentage, BusinessAcquisitionPercentageOfVotingInterestsAcquired, EquityMethodInvestmentOwnershipPercentage, EquityMethodInvestmentOwnershipPercentage",
+      "ground_truth": "EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage"
+    },
+    {
+      "index": 424,
+      "prediction": "LineOfCreditFacilityRemainingBorrowingCapacity, BusinessCombinationAcquisitionRelatedCosts, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "LineOfCreditFacilityRemainingBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+    },
+    {
+      "index": 434,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentInterestRateEffectivePercentage, DebtInstrumentBasisSpreadOnVariableRate1",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 431,
+      "prediction": "CommonStockSharesAuthorized, PreferredStockDividendRatePercentage, BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibles, PreferredStockDividendRatePercentage",
+      "ground_truth": "CommonStockSharesAuthorized,PreferredStockDividendRatePercentage,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,PreferredStockDividendRatePercentage"
+    },
+    {
+      "index": 432,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage, InterestExpense, DebtInstrumentFaceAmount, DebtInstrumentInterestRateStatedPercentage",
+      "ground_truth": "DebtInstrumentRedemptionPricePercentage,InterestExpense,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage"
+    },
+    {
+      "index": 429,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, EffectiveIncomeTaxRateContinuingOperations, EffectiveIncomeTaxRateContinuingOperations, EffectiveIncomeTaxRateContinuingOperations",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateContinuingOperations"
+    },
+    {
+      "index": 430,
+      "prediction": "AmortizationOfIntangibleAssets, AmortizationOfIntangibleAssets, None, UnrecognizedTaxBenefits",
+      "ground_truth": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,DebtInstrumentFaceAmount,UnrecognizedTaxBenefits"
+    },
+    {
+      "index": 436,
+      "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity, LineOfCreditFacilityCurrentBorrowingCapacity, LineOfCreditFacilityMaximumBorrowingCapacity, DebtInstrumentInterestRateEffectivePercentage",
+      "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentBasisSpreadOnVariableRate1"
+    },
+    {
+      "index": 438,
+      "prediction": "BusinessCombinationConsiderationTransferred1,BusinessAcquisitionPercentageOfVotingInterestsAcquired,BusinessCombinationConsiderationTransferred1,BusinessCombinationAcquisitionRelatedCosts",
+      "ground_truth": "PaymentsToAcquireBusinessesGross,EquityMethodInvestmentOwnershipPercentage,PaymentsToAcquireBusinessesNetOfCashAcquired,BusinessCombinationAcquisitionRelatedCosts"
+    },
+    {
+      "index": 435,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, SharebasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber, SharebasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross"
+    },
+    {
+      "index": 437,
+      "prediction": "DebtInstrumentFaceAmount, DebtInstrumentFaceAmount, StockIssuedDuringPeriodShares, SaleOfStockPricePerShare",
+      "ground_truth": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare"
+    },
+    {
+      "index": 433,
+      "prediction": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, StockRepurchaseProgramAuthorizedAmount1",
+      "ground_truth": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,StockRepurchaseProgramAuthorizedAmount1"
+    },
+    {
+      "index": 440,
+      "prediction": "DebtInstrumentWeightedAverageInterestRate, DebtInstrumentWeightedAverageInterestRate, LineOfCreditFacilityCurrentBorrowingCapacity, StockRepurchaseProgramAuthorizedAmount1",
+      "ground_truth": "LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityInterestRateAtPeriodEnd,DerivativeNotionalAmount,StockRepurchaseProgramAuthorizedAmount1"
+    },
+    {
+      "index": 439,
+      "prediction": "ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1, ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized",
+      "ground_truth": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+    }
+  ]
+}

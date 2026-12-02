@@ -1,0 +1,9 @@
+{
+  "experiment": "aw_base_dev",
+  "dataset": "dev",
+  "tasks": 57,
+  "partial": false,
+  "tasks_without_output_scored_as_failed": 0,
+  "tgc": 24.6,
+  "sgc": 5.3
+}

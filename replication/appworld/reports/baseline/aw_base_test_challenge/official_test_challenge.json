@@ -1,0 +1,9 @@
+{
+  "experiment": "aw_base_test_challenge",
+  "dataset": "test_challenge",
+  "tasks": 417,
+  "partial": false,
+  "tasks_without_output_scored_as_failed": 0,
+  "tgc": 10.1,
+  "sgc": 3.6
+}

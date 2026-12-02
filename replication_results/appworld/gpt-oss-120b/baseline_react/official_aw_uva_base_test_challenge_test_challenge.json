@@ -1,0 +1,9 @@
+{
+  "experiment": "aw_uva_base_test_challenge",
+  "dataset": "test_challenge",
+  "tasks": 417,
+  "partial": false,
+  "tasks_without_output_scored_as_failed": 0,
+  "tgc": 16.3,
+  "sgc": 5.8
+}

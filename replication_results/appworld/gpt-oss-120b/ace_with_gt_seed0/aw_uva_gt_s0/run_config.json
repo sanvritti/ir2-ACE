@@ -1,0 +1,109 @@
+{
+  "args": {
+    "config": "uva_ace_adapt_gt",
+    "name": "aw_uva_gt_s0",
+    "seed": 0,
+    "model": "gpt-oss-120b",
+    "dataset": null,
+    "playbook": null,
+    "task_ids": null,
+    "resume": true,
+    "epochs": null,
+    "stride": null,
+    "sample_size": null,
+    "num_processes": 1,
+    "process_index": null,
+    "root": "/scratch-shared/scur0941/ace/appworld_uva_full_s0"
+  },
+  "config": {
+    "config": {
+      "agent": {
+        "appworld_config": {
+          "random_seed": 123
+        },
+        "curator_model_config": {
+          "extra_body": {
+            "reasoning_effort": "medium",
+            "seed": 0
+          },
+          "max_retries": 8,
+          "max_tokens": 8192,
+          "name": "gpt-oss-120b",
+          "provider": "openai",
+          "retry_after_n_seconds": 30,
+          "seed": 0,
+          "stop": [
+            "<|endoftext|>",
+            "<|eot_id|>",
+            "<|start_header_id|>"
+          ],
+          "temperature": 0,
+          "use_cache": false
+        },
+        "curator_prompt_file_path": "/gpfs/home5/scur0941/ir2-ACE/ace-appworld/experiments/prompts/appworld_react_curator_prompt.txt",
+        "generator_model_config": {
+          "extra_body": {
+            "reasoning_effort": "medium",
+            "seed": 0
+          },
+          "max_retries": 8,
+          "max_tokens": 8192,
+          "name": "gpt-oss-120b",
+          "provider": "openai",
+          "retry_after_n_seconds": 30,
+          "seed": 0,
+          "stop": [
+            "<|endoftext|>",
+            "<|eot_id|>",
+            "<|start_header_id|>"
+          ],
+          "temperature": 0,
+          "use_cache": false
+        },
+        "generator_prompt_file_path": "/gpfs/home5/scur0941/ir2-ACE/ace-appworld/experiments/prompts/appworld_react_generator_prompt.txt",
+        "ignore_multiple_calls": true,
+        "initial_playbook_file_path": "/gpfs/home5/scur0941/ir2-ACE/ace-appworld/experiments/playbooks/appworld_initial_playbook.txt",
+        "log_lm_calls": true,
+        "logger_config": {
+          "color": false,
+          "verbose": false,
+          "cost_tracker": "<appworld_experiments.code.ace.cost_tracker.CostTracker object at 0x145cfc79c6e0>"
+        },
+        "max_cost_overall": 1000,
+        "max_cost_per_task": 10,
+        "max_steps": 40,
+        "reflector_model_config": {
+          "extra_body": {
+            "reasoning_effort": "medium",
+            "seed": 0
+          },
+          "max_retries": 8,
+          "max_tokens": 8192,
+          "name": "gpt-oss-120b",
+          "provider": "openai",
+          "retry_after_n_seconds": 30,
+          "seed": 0,
+          "stop": [
+            "<|endoftext|>",
+            "<|eot_id|>",
+            "<|start_header_id|>"
+          ],
+          "temperature": 0,
+          "use_cache": false
+        },
+        "reflector_prompt_file_path": "/gpfs/home5/scur0941/ir2-ACE/ace-appworld/experiments/prompts/appworld_react_reflector_with_gt_prompt.txt",
+        "trained_playbook_file_path": "/scratch-shared/scur0941/ace/appworld_uva_full_s0/experiments/outputs/aw_uva_gt_s0/run/playbook.txt",
+        "use_gt_code": true,
+        "type": "ace_adaptation_react_logged"
+      },
+      "dataset": "train",
+      "num_epochs": 1,
+      "run_type": "ace-adaptation"
+    },
+    "type": "ace"
+  },
+  "dataset": "train",
+  "n_tasks": 90,
+  "context_len": 120000,
+  "upstream_commit": "9f3e92155345a9159f3a8b25abc334eeca05b545"
+}

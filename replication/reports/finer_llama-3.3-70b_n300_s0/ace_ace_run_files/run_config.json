@@ -1,0 +1,22 @@
+{
+  "task_name": "finer",
+  "mode": "offline",
+  "generator_model": "llama-3.3-70b",
+  "reflector_model": "llama-3.3-70b",
+  "curator_model": "llama-3.3-70b",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 5,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "save_steps": 10,
+    "playbook_token_budget": 80000,
+    "task_name": "finer",
+    "json_mode": false,
+    "no_ground_truth": false,
+    "save_dir": "/scratch-shared/scur0941/ace/results/finer_llama-3.3-70b_n300_s0/ace",
+    "test_workers": 16,
+    "use_bulletpoint_analyzer": false,
+    "api_provider": "local"
+  }
+}

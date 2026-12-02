@@ -1,0 +1,9 @@
+{
+  "experiment": "aw_uva_gt_s0_test_normal",
+  "dataset": "test_normal",
+  "tasks": 168,
+  "partial": false,
+  "tasks_without_output_scored_as_failed": 0,
+  "tgc": 57.1,
+  "sgc": 44.6
+}

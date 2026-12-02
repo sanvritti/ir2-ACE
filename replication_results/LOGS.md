@@ -20,6 +20,7 @@ Backups: `/home/scur0941/ace_backups/` (outside git). SHA-256 values below come 
 |---|---|
 | `finer_gpt-oss-120b_n1000_s0` | yes |
 | `finer_gpt-oss-120b_n5_s0_check` | yes |
+| `finer_llama-3.3-70b_n300_s0` | yes |
 | `finer_qwen3-8b_n100_s0` | yes |
 | `finer_qwen3-8b_n100_s0_e4fix` | yes |
 | `finer_qwen3-8b_n100_s1` | yes |
@@ -40,7 +41,7 @@ Backups: `/home/scur0941/ace_backups/` (outside git). SHA-256 values below come 
 
 ## Files left out of the copy (per-call logs, over 2 MB, or raw usage logs)
 
-116 files, 60 MB in the repository's report folders:
+121 files, 61 MB in the repository's report folders:
 
 - `replication/reports/finer_gpt-oss-120b_n1000_s0/ace.log` (13.6 MB)
 - `replication/reports/finer_gpt-oss-120b_n1000_s0/ace.log.gz` (0.4 MB)
@@ -59,6 +60,11 @@ Backups: `/home/scur0941/ace_backups/` (outside git). SHA-256 values below come 
 - `replication/reports/finer_gpt-oss-120b_n5_s0_check/ace/api_usage.jsonl` (0.0 MB)
 - `replication/reports/finer_gpt-oss-120b_n5_s0_check/base_val.log` (0.0 MB)
 - `replication/reports/finer_gpt-oss-120b_n5_s0_check/base_val/api_usage.jsonl` (0.0 MB)
+- `replication/reports/finer_llama-3.3-70b_n300_s0/ace.log` (0.7 MB)
+- `replication/reports/finer_llama-3.3-70b_n300_s0/ace_test.log` (0.1 MB)
+- `replication/reports/finer_llama-3.3-70b_n300_s0/base_test.log` (0.1 MB)
+- `replication/reports/finer_llama-3.3-70b_n300_s0/base_val.log` (0.1 MB)
+- `replication/reports/finer_llama-3.3-70b_n300_s0/vllm.log` (0.6 MB)
 - `replication/reports/finer_qwen3-8b_n100_s0/ace.log` (0.3 MB)
 - `replication/reports/finer_qwen3-8b_n100_s0/ace_test.log` (0.1 MB)
 - `replication/reports/finer_qwen3-8b_n100_s0/append.log` (0.3 MB)
@@ -97,8 +103,3 @@ Backups: `/home/scur0941/ace_backups/` (outside git). SHA-256 values below come 
 - `replication/reports/formula_gpt-oss-120b_n500_s0/base_test/api_usage.jsonl` (0.0 MB)
 - `replication/reports/formula_gpt-oss-120b_n500_s0/base_val.log` (0.1 MB)
 - `replication/reports/formula_gpt-oss-120b_n500_s0/base_val/api_usage.jsonl` (0.1 MB)
-- `replication/reports/formula_gpt-oss-120b_n5_s0_check/ace.log` (0.0 MB)
-- `replication/reports/formula_gpt-oss-120b_n5_s0_check/ace/api_usage.jsonl` (0.0 MB)
-- `replication/reports/formula_gpt-oss-120b_n5_s0_check/base_val.log` (0.0 MB)
-- `replication/reports/formula_gpt-oss-120b_n5_s0_check/base_val/api_usage.jsonl` (0.0 MB)
-- `replication/reports/formula_qwen3-8b_n200_s0/ace.log` (0.5 MB)

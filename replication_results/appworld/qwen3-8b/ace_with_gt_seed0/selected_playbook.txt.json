@@ -1,0 +1,30 @@
+{
+  "selected": "seed",
+  "rule": "highest dev TGC, ties keep earlier",
+  "scores": [
+    {
+      "checkpoint": "seed",
+      "path": "/home/scur0941/ir2-ACE/ace-appworld/experiments/playbooks/appworld_initial_playbook.txt",
+      "tgc": 35.1,
+      "sgc": 10.5
+    },
+    {
+      "checkpoint": "p30",
+      "path": "/scratch-shared/scur0941/ace/appworld_full_s0/experiments/outputs/aw_gt_s0/run/playbook30.txt",
+      "tgc": 24.6,
+      "sgc": 5.3
+    },
+    {
+      "checkpoint": "p60",
+      "path": "/scratch-shared/scur0941/ace/appworld_full_s0/experiments/outputs/aw_gt_s0/run/playbook60.txt",
+      "tgc": 24.6,
+      "sgc": 10.5
+    },
+    {
+      "checkpoint": "p90",
+      "path": "/scratch-shared/scur0941/ace/appworld_full_s0/experiments/outputs/aw_gt_s0/run/playbook.txt",
+      "tgc": 29.8,
+      "sgc": 5.3
+    }
+  ]
+}

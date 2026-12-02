@@ -20,7 +20,7 @@ FiNER accuracy is per entity (4 entities per example); Formula is exact numeric 
 | finer | qwen3-8b | seed2 | 50.9 | 56.3 | 55.9 | 50.1 | done |
 | formula | gpt-oss-120b | seed0_full_500_train | 64.5 | - | 88.0 | - | done |
 | finer | gpt-oss-120b | seed0_stopped_at_step_526 | 58.2 | - | 72.5 | - | ACE stopped at step 526 (test is the step-300 checkpoint) |
-| finer | llama-3.3-70b | planned | - | - | - | - | **pending** (queued, job 29869459) |
+| finer | llama-3.3-70b | seed0_64k_300_train | 62.9 | - | 66.3 | - | done |
 
 Paper references (other base models, different serving; our numbers are not expected to match exactly): finer/gpt-oss-120b: base 66.6, ACE offline with GT 73.8; formula/gpt-oss-120b: base 71.5, ACE offline with GT 88.5; finer/llama-3.3-70b: base 62.5, ACE offline with GT 64.9.
 
@@ -28,13 +28,28 @@ Paper references (other base models, different serving; our numbers are not expe
 
 | Model | Run | Evaluation | Result | Size |
 |---|---|---|---|---|
+| qwen3-8b | baseline_react | aw_base_dev on dev | TGC 24.6 / SGC 5.3 | 57 tasks |
+| qwen3-8b | baseline_react | aw_base_test_challenge on test_challenge | TGC 10.1 / SGC 3.6 | 417 tasks |
 | qwen3-8b | baseline_react | aw_base_test_normal on test_normal | TGC 19.6 / SGC 5.4 | 168 tasks |
+| qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_dev_p30 on dev | TGC 24.6 / SGC 5.3 | 57 tasks |
+| qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_dev_p60 on dev | TGC 24.6 / SGC 10.5 | 57 tasks |
+| qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_dev_p90 on dev | TGC 29.8 / SGC 5.3 | 57 tasks |
 | qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_dev_seed on dev | TGC 35.1 / SGC 10.5 | 57 tasks |
+| qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_test_challenge on test_challenge | TGC 11.3 / SGC 3.6 | 417 tasks |
+| qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_test_normal on test_normal | TGC 26.8 / SGC 10.7 | 168 tasks |
 | qwen3-8b | smoke_test_a100 | pipeline check | see its report.md / api_stats.txt | 3 + 3 tasks |
 | gpt-oss-120b | smoke_test_cpu | pipeline check | see its report.md / api_stats.txt | 3 + 3 tasks |
-| qwen3-8b | ace_with_gt_seed0 | remaining dev checkpoints and test-normal / test-challenge | - | **pending** (queued, job 29869061) |
-| qwen3-8b | baseline_react | test-challenge and dev | - | **pending** (queued, job 29869062) |
-| gpt-oss-120b | baseline and ACE with GT | all splits | - | **running / queued** (jobs 29948629 and 29948634) |
+| gpt-oss-120b | baseline_react | aw_uva_base_dev on dev | TGC 31.6 / SGC 21.1 | 57 tasks |
+| gpt-oss-120b | baseline_react | aw_uva_base_test_challenge on test_challenge | TGC 16.3 / SGC 5.8 | 417 tasks |
+| gpt-oss-120b | baseline_react | aw_uva_base_test_normal on test_normal | TGC 26.8 / SGC 8.9 | 168 tasks |
+| gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_p30 on dev | TGC 66.7 / SGC 47.4 | 57 tasks |
+| gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_p60 on dev | TGC 71.9 / SGC 57.9 | 57 tasks |
+| gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_p90 on dev | TGC 75.4 / SGC 57.9 | 57 tasks |
+| gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_seed on dev | TGC 66.7 / SGC 52.6 | 57 tasks |
+| gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_test_challenge on test_challenge | TGC 41.5 / SGC 20.9 | 417 tasks |
+| gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_test_normal on test_normal | TGC 57.1 / SGC 44.6 | 168 tasks |
+
+Notes: (1) Qwen3-8B ACE: dev selection picked the **initial seed playbook** (dev TGC 35.1 vs 24.6, 24.6, 29.8 for the adapted checkpoints), so its test rows measure the seed playbook with the ACE prompt, not an adapted playbook. (2) GPT-OSS baseline test-normal: **16 of 168 tasks were never run** (resume with a different process count skipped them) and are scored as failed, so 26.8 is a lower bound; see DESIGN_CHOICES.md 13.8. Paper (DeepSeek-V3.1, not comparable): ReAct 63.7 / ReAct+ACE 76.2 TGC on test-normal.
 
 ## Folder layout
 

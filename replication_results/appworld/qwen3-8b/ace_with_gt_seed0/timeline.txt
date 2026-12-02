@@ -6,3 +6,27 @@
 [done]  dev_seed 2026-11-29_10:10:19
 [start] dev_seed_official 2026-11-29_10:10:19
 [FAILED] dev_seed_official (exit 1) 10:10:34
+[start] dev_seed_official 2026-12-01_19:45:16
+[done]  dev_seed_official 2026-12-01_19:46:02
+[start] dev_p30 2026-12-01_19:46:02
+[done]  dev_p30 2026-12-01_20:07:26
+[start] dev_p30_official 2026-12-01_20:07:26
+[done]  dev_p30_official 2026-12-01_20:08:08
+[start] dev_p60 2026-12-01_20:08:08
+[done]  dev_p60 2026-12-01_20:41:58
+[start] dev_p60_official 2026-12-01_20:41:58
+[done]  dev_p60_official 2026-12-01_20:42:13
+[start] dev_p90 2026-12-01_20:42:13
+[done]  dev_p90 2026-12-01_20:57:18
+[start] dev_p90_official 2026-12-01_20:57:18
+[done]  dev_p90_official 2026-12-01_20:57:33
+[start] select 2026-12-01_20:57:33
+[done]  select 2026-12-01_20:57:33
+[start] test_test_normal 2026-12-01_20:57:33
+[done]  test_test_normal 2026-12-01_21:28:52
+[start] test_test_normal_official 2026-12-01_21:28:52
+[done]  test_test_normal_official 2026-12-01_21:29:54
+[start] test_test_challenge 2026-12-01_21:29:54
+[done]  test_test_challenge 2026-12-01_23:04:31
+[start] test_test_challenge_official 2026-12-01_23:04:31
+[done]  test_test_challenge_official 2026-12-01_23:09:43

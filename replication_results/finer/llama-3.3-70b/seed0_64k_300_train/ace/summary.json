@@ -1,0 +1,94 @@
+{
+  "args": {
+    "cmd": "train",
+    "task": "finer",
+    "model": "llama-3.3-70b",
+    "out": "/scratch-shared/scur0941/ace/results/finer_llama-3.3-70b_n300_s0/ace",
+    "seed": 0,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "no_thinking_flag": true,
+    "provider": "local",
+    "reasoning_effort": null,
+    "max_tokens_param": "max_tokens",
+    "api_max_attempts": 8,
+    "api_backoff_base": 10.0,
+    "api_backoff_cap": 120.0,
+    "method": "ace",
+    "n_train": 300,
+    "n_val": 500,
+    "eval_steps": 100,
+    "max_num_rounds": 5,
+    "num_epochs": 1,
+    "no_ground_truth": false,
+    "save_steps": 10,
+    "file_order": true,
+    "playbook_token_budget": 80000,
+    "init_playbook": null,
+    "enforce_budget": false,
+    "curator_max_tokens": 16384
+  },
+  "val_curve": [
+    {
+      "step": 100,
+      "val_acc": 0.669,
+      "playbook_tokens": 15674,
+      "no_answer": 1,
+      "scored": 500
+    },
+    {
+      "step": 200,
+      "val_acc": 0.662,
+      "playbook_tokens": 33059,
+      "no_answer": 11,
+      "scored": 500
+    },
+    {
+      "step": 300,
+      "val_acc": 0.6935,
+      "playbook_tokens": 49859,
+      "no_answer": 1,
+      "scored": 500
+    }
+  ],
+  "best_val_acc": 0.6935,
+  "best_step": 300,
+  "train_pre_acc": 0.3466666666666667,
+  "train_post_acc": 0.43,
+  "best_playbook": {
+    "tokens": 49859,
+    "bullets": 795
+  },
+  "final_playbook": {
+    "tokens": 49859,
+    "bullets": 795
+  },
+  "curator_failures": 0,
+  "llm_usage": {
+    "adapt/generator": {
+      "calls": 926,
+      "prompt_tokens": 24996969,
+      "completion_tokens": 263704,
+      "failed_calls": 0
+    },
+    "eval/generator": {
+      "calls": 1500,
+      "prompt_tokens": 52475712,
+      "completion_tokens": 430056,
+      "failed_calls": 0
+    },
+    "adapt/reflector": {
+      "calls": 430,
+      "prompt_tokens": 1190652,
+      "completion_tokens": 161335,
+      "failed_calls": 0
+    },
+    "adapt/curator": {
+      "calls": 300,
+      "prompt_tokens": 7696489,
+      "completion_tokens": 110640,
+      "failed_calls": 0
+    }
+  }
+}

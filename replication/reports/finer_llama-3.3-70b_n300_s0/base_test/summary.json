@@ -1,0 +1,44 @@
+{
+  "args": {
+    "cmd": "eval",
+    "task": "finer",
+    "model": "llama-3.3-70b",
+    "out": "/scratch-shared/scur0941/ace/results/finer_llama-3.3-70b_n300_s0/base_test",
+    "seed": 0,
+    "max_tokens": 4096,
+    "workers": 16,
+    "thinking": false,
+    "no_thinking_flag": true,
+    "provider": "local",
+    "reasoning_effort": null,
+    "max_tokens_param": "max_tokens",
+    "api_max_attempts": 8,
+    "api_backoff_base": 10.0,
+    "api_backoff_cap": 120.0,
+    "split": "test",
+    "n": null,
+    "playbook": "none",
+    "method": "ace"
+  },
+  "results": {
+    "accuracy": 0.6292517006802721,
+    "correct": 116,
+    "total": 441,
+    "no_answer": 0,
+    "requested": 441,
+    "unscored": 0,
+    "format_failure_rate": 0.0
+  },
+  "playbook": {
+    "tokens": 61,
+    "bullets": 0
+  },
+  "llm_usage": {
+    "eval/generator": {
+      "calls": 441,
+      "prompt_tokens": 968454,
+      "completion_tokens": 117314,
+      "failed_calls": 0
+    }
+  }
+}
