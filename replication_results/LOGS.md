@@ -12,6 +12,7 @@ Backups: `/home/scur0941/ace_backups/` (outside git). SHA-256 values below come 
 | `appworld_scratch_20261130.tar.gz` | AppWorld full seed 0 and baseline outputs (per-task logs) on scratch | `` |
 | `gpt-oss_results_20261130.tar.gz` | first GPT-OSS archive, taken while files were changing: superseded | `` |
 | `gpt-oss_results_20261201.tar.gz` | GPT-OSS Formula and FiNER, Llama benchmark, UvA API checks, GPT-OSS AppWorld smoke test | `7aa9347c5804b2b059a1720f59a0fe718ec091eb986959c1dc056a9cdc8b3a3a` |
+| `llama_gptoss-appworld_qwen-appworld_20261202.tar.gz` |  | `051c396f698133173a929289fc74547380fe3f8fba242083516631d01e63bad7` |
 | `qwen3-8b_results_20261130.tar.gz` | Qwen3-8B Formula and FiNER results incl. per-call logs, Qwen smoke test | `de36a1257b9f839f942270eed4806515a8579185603e294eea540416a822381c` |
 
 ## Scratch result folders

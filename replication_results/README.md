@@ -42,6 +42,7 @@ Paper references (other base models, different serving; our numbers are not expe
 | gpt-oss-120b | baseline_react | aw_uva_base_dev on dev | TGC 31.6 / SGC 21.1 | 57 tasks |
 | gpt-oss-120b | baseline_react | aw_uva_base_test_challenge on test_challenge | TGC 16.3 / SGC 5.8 | 417 tasks |
 | gpt-oss-120b | baseline_react | aw_uva_base_test_normal on test_normal | TGC 26.8 / SGC 8.9 | 168 tasks |
+| gpt-oss-120b | baseline_react | aw_uva_base_test_normal_corrected on test_normal | TGC 29.2 / SGC 10.7 | 168 tasks |
 | gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_p30 on dev | TGC 66.7 / SGC 47.4 | 57 tasks |
 | gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_p60 on dev | TGC 71.9 / SGC 57.9 | 57 tasks |
 | gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_dev_p90 on dev | TGC 75.4 / SGC 57.9 | 57 tasks |
@@ -49,7 +50,7 @@ Paper references (other base models, different serving; our numbers are not expe
 | gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_test_challenge on test_challenge | TGC 41.5 / SGC 20.9 | 417 tasks |
 | gpt-oss-120b | ace_with_gt_seed0 | aw_uva_gt_s0_test_normal on test_normal | TGC 57.1 / SGC 44.6 | 168 tasks |
 
-Notes: (1) Qwen3-8B ACE: dev selection picked the **initial seed playbook** (dev TGC 35.1 vs 24.6, 24.6, 29.8 for the adapted checkpoints), so its test rows measure the seed playbook with the ACE prompt, not an adapted playbook. (2) GPT-OSS baseline test-normal: **16 of 168 tasks were never run** (resume with a different process count skipped them) and are scored as failed, so 26.8 is a lower bound; see DESIGN_CHOICES.md 13.8. Paper (DeepSeek-V3.1, not comparable): ReAct 63.7 / ReAct+ACE 76.2 TGC on test-normal.
+Notes: (1) Qwen3-8B ACE: dev selection picked the **initial seed playbook** (dev TGC 35.1 vs 24.6, 24.6, 29.8 for the adapted checkpoints), so its test rows measure the seed playbook with the ACE prompt, not an adapted playbook. (2) GPT-OSS baseline test-normal: the original 26.8 / 8.9 had 21 of 168 tasks not properly run (restart changed the process count, DESIGN_CHOICES.md 13.8); after rerunning exactly those 21 the **corrected score is 29.2 / 10.7** (`aw_uva_base_test_normal_corrected`, 0 unscored). Paper (DeepSeek-V3.1, not comparable): ReAct 63.7 / ReAct+ACE 76.2 TGC on test-normal.
 
 ## Folder layout
 

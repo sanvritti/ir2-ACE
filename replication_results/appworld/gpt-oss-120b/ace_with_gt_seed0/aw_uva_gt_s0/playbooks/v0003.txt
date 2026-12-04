@@ -1,0 +1,31 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00009] Do not pass an access token to `show_song` – the API specification shows it only requires `song_id`. Supplying extra parameters can cause errors or unexpected behavior.
+[cms-00010] When using `show_playlist_library`, the default `page_limit` is 5. If you have many playlists, explicitly set `page_limit` to the maximum (20) to reduce the number of pagination calls and avoid missing data due to early termination.
+[cms-00012] When computing extremal values (e.g., min or max), do NOT default missing numeric fields (like `play_count` or `like_count`) to 0 or any sentinel value. Instead, filter out items that lack the required field before performing comparisons. Defaulting can bias results by treating missing data as the lowest or highest possible value.
+[cms-00014] [cms-00013] When using `show_album_library`, the default `page_limit` is 5. Explicitly set `page_limit` to the maximum (20) to ensure all albums are retrieved with fewer pagination calls. Failing to do so can cause incomplete album data and missed songs.
+[cms-00015] [cms-00014] The `show_album_library` response contains a `song_ids` array for each album. Extract song IDs from this field (e.g., `album.get("song_ids", [])`). Do not assume a nested `songs` object; also guard against albums that may omit the `song_ids` key.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00011] After iterating over all songs, verify that the selected title is not null and that its `like_count` is greater than or equal to every other song's `like_count`. If multiple songs share the max count, decide on a tie‑breaking rule (e.g., first encountered or alphabetical) and document the choice.
+[vc-00013] After iterating over all songs, verify that the selected song's `play_count` is not null and that every considered song in the comparison had a `play_count` field. Exclude any songs missing `play_count` from the min/max calculation, and document that missing fields were ignored.
+[vc-00016] [vc-00015] After determining the most‑played song, verify that the selected song's `title` is not null and that its `play_count` is greater than or equal to every other song's `play_count` among the considered set. Exclude any songs missing a `play_count` from the comparison and document that missing fields were ignored.
+## TROUBLESHOOTING AND PITFALLS:
+
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

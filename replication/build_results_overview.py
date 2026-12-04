@@ -186,7 +186,7 @@ def main():
     for model, dest, key, res, size in aw_rows:
         lines.append(f"| {model} | {dest} | {key} | {res} | {size} |")
     lines.append("\nNotes: (1) Qwen3-8B ACE: dev selection picked the **initial seed playbook** (dev TGC 35.1 vs 24.6, 24.6, 29.8 for the adapted checkpoints), so its test rows measure the seed playbook with the ACE prompt, not an adapted playbook. "
-                 "(2) GPT-OSS baseline test-normal: **16 of 168 tasks were never run** (resume with a different process count skipped them) and are scored as failed, so 26.8 is a lower bound; see DESIGN_CHOICES.md 13.8. "
+                 "(2) GPT-OSS baseline test-normal: the original 26.8 / 8.9 had 21 of 168 tasks not properly run (restart changed the process count, DESIGN_CHOICES.md 13.8); after rerunning exactly those 21 the **corrected score is 29.2 / 10.7** (`aw_uva_base_test_normal_corrected`, 0 unscored). "
                  "Paper (DeepSeek-V3.1, not comparable): ReAct 63.7 / ReAct+ACE 76.2 TGC on test-normal.")
     lines += ["", "## Folder layout\n", "```", "replication_results/", "  formula/<model>/<run>/      table.md, summary.json per condition, playbooks",
               "  finer/<model>/<run>/        same; the GPT-OSS run also has checkpoints and the step-500 re-check", "  appworld/<model>/<run>/     reports, run configs, official TGC/SGC",

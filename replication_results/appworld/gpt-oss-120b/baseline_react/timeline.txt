@@ -16,3 +16,11 @@ settings: effort=medium max_tokens=8192 retries=8x30s context=120000 nproc=8
 [done]  base_dev 2026-12-01_20:35:12
 [start] base_dev_official 2026-12-01_20:35:12
 [done]  base_dev_official 2026-12-01_20:35:31
+settings: effort=medium max_tokens=8192 retries=8x30s context=120000 nproc=8
+rerunning 21 tasks
+[start] fix21_run 2026-12-02_14:49:48
+[done]  fix21_run 2026-12-02_15:04:16
+[start] fix21_build 2026-12-02_15:04:16
+[done]  fix21_build 2026-12-02_15:05:25
+[start] fix21_official 2026-12-02_15:05:25
+[done]  fix21_official 2026-12-02_15:06:16

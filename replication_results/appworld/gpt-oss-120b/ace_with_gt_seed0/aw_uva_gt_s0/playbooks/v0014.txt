@@ -1,0 +1,66 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00024] [shr-00007] When filtering time‑sensitive data (e.g., today’s transactions), always compute the date at runtime using `datetime.date.today()` (or the equivalent in the target language) and compare only the date portion (e.g., `created_at.split('T')[0]`). Never hard‑code a specific date string, as it will become stale.
+[shr-00027] [shr-00027] When matching entities across different apps, use a primary identifier (e.g., email) first. If the primary identifier is missing or null, fall back to secondary identifiers such as the full name (case‑insensitive concatenation of first_name and last_name). This ensures matches are still found for transactions that omit email information.
+[shr-00028] [shr-00028] Use the `relationship` parameter in `search_contacts` (e.g., `relationship="sibling"`) to directly retrieve contacts of a specific relationship, and always set `page_limit` to the maximum (20) to minimize pagination calls.
+[shr-00031] [shr-00029] When using the Phone app's `search_contacts` (or any list‑type API), always handle pagination by looping over `page_index` until an empty page is returned, and set `page_limit` to the maximum (20) to ensure all contacts are retrieved.
+[shr-00036] When using file system paths that start with '~', ensure the API supports home‑directory expansion. If uncertain, test the path with a small dummy file first or use absolute paths.
+[shr-00038] When generating CSV files for backup tasks, never add surrounding quotes around fields. Build the CSV as plain text: a header line exactly "Title,Artists" (no extra spaces) followed by lines "<title>,<artist1>|<artist2>". Use simple string concatenation; do not use the csv or io modules.
+[shr-00043] Guard against missing song metadata: if a song's `title` is null or empty, substitute an empty string; if the `artists` list is empty, use an empty string for the Artists field. This prevents malformed CSV lines.
+[shr-00046] When aggregating songs from multiple sources (song library, album library, playlists), always store them in a dictionary or set keyed by `song_id` to guarantee uniqueness before further processing.
+[shr-00051] When using `search_contacts` or `search_notes`, always set `page_limit` to the maximum allowed (typically 20) and iterate over `page_index` in a while‑loop until the API returns an empty list. This guarantees that all contacts or notes are retrieved, even when the dataset spans multiple pages.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00040] To create a directory in the file system, use the `create_directory` API (not `create_folder`). Pass `recursive=True` if intermediate directories may not exist.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00009] Do not pass an access token to `show_song` – the API specification shows it only requires `song_id`. Supplying extra parameters can cause errors or unexpected behavior.
+[cms-00010] When using `show_playlist_library`, the default `page_limit` is 5. If you have many playlists, explicitly set `page_limit` to the maximum (20) to reduce the number of pagination calls and avoid missing data due to early termination.
+[cms-00012] When computing extremal values (e.g., min or max), do NOT default missing numeric fields (like `play_count` or `like_count`) to 0 or any sentinel value. Instead, filter out items that lack the required field before performing comparisons. Defaulting can bias results by treating missing data as the lowest or highest possible value.
+[cms-00014] [cms-00013] When using `show_album_library`, the default `page_limit` is 5. Explicitly set `page_limit` to the maximum (20) to ensure all albums are retrieved with fewer pagination calls. Failing to do so can cause incomplete album data and missed songs.
+[cms-00015] [cms-00014] The `show_album_library` response contains a `song_ids` array for each album. Extract song IDs from this field (e.g., `album.get("song_ids", [])`). Do not assume a nested `songs` object; also guard against albums that may omit the `song_ids` key.
+[cms-00017] [cms-00016] When calling `show_liked_songs`, the default `page_limit` is 5. Explicitly set `page_limit` to the maximum (20) to retrieve all liked songs with fewer pagination calls and avoid missing data.
+[cms-00018] [cms-00017] When using `show_song_reviews` to fetch a user's existing review, always provide the `user_email` parameter to filter reviews to the current user, and also set `page_limit` to the maximum (20) to ensure all of the user's reviews are retrieved in case there are multiple pages.
+[cms-00020] [cms-00019] When assigning ratings to songs, always check for an existing review for the user before calling `review_song`. If a review exists, use `update_song_review` to modify the rating; creating a new review without this check can lead to duplicate reviews for the same song.
+[cms-00022] [cms-00021] Avoid hard‑coding the user's email address when filtering reviews. Instead, retrieve the current user's email via the `show_profile` API (e.g., `profile = apis.spotify.show_profile(access_token=token); user_email = profile["email"]`). This makes the code robust to email changes and works for any user.
+[cms-00025] [cms-00023] For APIs that support pagination with a `page_limit` parameter (e.g., `show_social_feed`), explicitly set `page_limit` to the maximum allowed (often 20) to reduce the number of API calls. Using the default small limit can cause many unnecessary requests and increase the chance of hitting rate limits.
+[cms-00030] [cms-00026] Do not call `like_transaction` on a transaction that may already be liked. Before liking, optionally retrieve the transaction (or its like status) and check if your user has already liked it; skip the call if the like already exists to avoid errors or duplicate likes.
+[cms-00032] [cms-00031] Before calling `like_transaction`, optionally retrieve the transaction via `show_transaction` (or rely on the API's error handling) to check if `like_count` already reflects a prior like by the current user. Skipping the like when it already exists avoids unnecessary errors and respects the rule to not like an already liked transaction.
+[cms-00033] Avoid using disallowed Python modules (e.g., 'io', 'os', 'sys') in code blocks. When generating CSV content, build the string manually with proper escaping and line breaks instead of relying on external modules.
+[cms-00034] When calling `show_song_library`, explicitly set `page_limit` to the maximum allowed (20) to ensure all songs are retrieved. The default limit of 5 can cause incomplete song data.
+[cms-00037] When checking the response from `create_file`, look for a clear success indicator (e.g., a 'message' confirming creation). If the response indicates the file already exists, use `update_file`. Perform a case‑insensitive check for phrases like "already exists" to decide the next step.
+[cms-00039] Do not use quoting or escaping when constructing CSV content for the Spotify backup. Quoted fields (e.g., "\"Song Title\",\"Artist1|Artist2\"") will cause the test suite's naive split(',') parser to retain stray quotes and fail validation.
+[cms-00042] When creating a backup CSV with `create_file`, always set `overwrite=True` to ensure the operation succeeds even if the file already exists. Omitting this flag can cause a failure and leave the backup incomplete.
+[cms-00047] Before calling any `file_system` APIs (e.g., `create_directory`, `create_file`, `show_file`), you must log in to the file_system app with `apis.file_system.login` and use the returned `access_token` for subsequent calls.
+[cms-00048] Playlist song objects may use the key `id` instead of `song_id`. When extracting song IDs from a playlist, check for both keys (e.g., `song_id = song.get("song_id") or song.get("id")`).
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00011] After iterating over all songs, verify that the selected title is not null and that its `like_count` is greater than or equal to every other song's `like_count`. If multiple songs share the max count, decide on a tie‑breaking rule (e.g., first encountered or alphabetical) and document the choice.
+[vc-00013] After iterating over all songs, verify that the selected song's `play_count` is not null and that every considered song in the comparison had a `play_count` field. Exclude any songs missing `play_count` from the min/max calculation, and document that missing fields were ignored.
+[vc-00016] [vc-00015] After determining the most‑played song, verify that the selected song's `title` is not null and that its `play_count` is greater than or equal to every other song's `play_count` among the considered set. Exclude any songs missing a `play_count` from the comparison and document that missing fields were ignored.
+[vc-00019] [vc-00020] After creating or updating a song review, re‑fetch the review via `show_song_reviews` (filtering by `user_email` and `song_id`) and verify that the `rating` field equals 5. Log any discrepancy for manual inspection.
+[vc-00021] [vc-00021] After processing the entire song library, re‑fetch each non‑liked song's review (filter by `user_email` and `song_id`) and verify that the `rating` field equals 1. Log any song where the rating is not 1 for manual inspection. Also confirm that liked songs either have no review change or retain their original rating.
+[vc-00023] [vc-00022] After creating or updating a song review, re‑fetch the review for that song (using `show_song_reviews` filtered by `user_email` and `song_id`) and verify that the `rating` field equals the intended target rating (e.g., 4). Log any discrepancy for manual inspection.
+[vc-00026] [vc-00030] After calling `like_transaction` for a transaction, re‑fetch the transaction via `show_transaction(access_token=..., transaction_id=...)` and verify that the `like_count` has increased (or that the response indicates a successful like). Log any discrepancy for manual review.
+[vc-00029] [vc-00031] After calling `like_transaction` for a transaction, re‑fetch the transaction via `show_transaction(access_token=..., transaction_id=...)` and verify that the `like_count` has increased compared to its previous value (or that the response indicates a successful like). Log any discrepancy for manual review.
+[vc-00035] After creating or updating the backup CSV file, call `apis.file_system.show_file` (or equivalent) to verify the file exists and its content matches the expected CSV header. Only proceed to delete the Spotify account if this verification succeeds.
+[vc-00041] After writing the CSV file, read its content with `show_file` and verify that the first line equals exactly "Title,Artists" and that no line contains surrounding double‑quote characters. Only proceed to delete the Spotify account if this verification succeeds.
+[vc-00044] After writing the CSV file, split its content by newlines and verify that the total number of lines equals the number of unique songs plus one (the header). Log a discrepancy if the counts differ before proceeding to delete the Spotify account.
+[vc-00045] After calling `apis.spotify.delete_account`, check that the response contains a success message such as "User account with all data belonging to it have been deleted.". Only call `apis.supervisor.complete_task()` if this verification passes.
+[vc-00049] After creating the backup directory, treat both a success message (e.g., "Directory created.") and an "already exists" message as a successful outcome; proceed without error.
+[vc-00050] Verify that the CSV file contains exactly `N + 1` lines, where `N` is the number of unique songs collected (based on the deduplication dictionary). The first line must be exactly "Title,Artists" and no other line should contain surrounding double‑quote characters.
+## TROUBLESHOOTING AND PITFALLS:
+
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

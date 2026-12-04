@@ -1,0 +1,87 @@
+{
+  "args": {
+    "config": "uva_react_baseline",
+    "name": "aw_uva_base_test_normal_rerun21",
+    "seed": 0,
+    "model": "gpt-oss-120b",
+    "dataset": "test_normal",
+    "playbook": null,
+    "task_ids": [
+      "042a9fc_2",
+      "0a9d82a_1",
+      "0de03ea_2",
+      "0de03ea_3",
+      "2d9f728_2",
+      "2d9f728_3",
+      "6f4b9a5_1",
+      "6f4b9a5_2",
+      "6f4b9a5_3",
+      "83a7951_2",
+      "8ce6779_1",
+      "8ce6779_2",
+      "8ce6779_3",
+      "c77c005_1",
+      "c77c005_2",
+      "c77c005_3",
+      "d194965_1",
+      "f323bae_1",
+      "f861c32_1",
+      "f861c32_2",
+      "f861c32_3"
+    ],
+    "resume": false,
+    "epochs": null,
+    "stride": null,
+    "sample_size": null,
+    "num_processes": 8,
+    "process_index": 0,
+    "root": "/scratch-shared/scur0941/ace/appworld_uva_baseline"
+  },
+  "config": {
+    "config": {
+      "agent": {
+        "appworld_config": {
+          "random_seed": 123
+        },
+        "generator_model_config": {
+          "extra_body": {
+            "reasoning_effort": "medium",
+            "seed": 0
+          },
+          "max_retries": 8,
+          "max_tokens": 8192,
+          "name": "gpt-oss-120b",
+          "provider": "openai",
+          "retry_after_n_seconds": 30,
+          "seed": 0,
+          "stop": [
+            "<|endoftext|>",
+            "<|eot_id|>",
+            "<|start_header_id|>"
+          ],
+          "temperature": 0,
+          "use_cache": false
+        },
+        "generator_prompt_file_path": "/gpfs/home5/scur0941/ir2-ACE/ace-appworld/experiments/prompts/react.txt",
+        "ignore_multiple_calls": true,
+        "log_lm_calls": true,
+        "logger_config": {
+          "color": false,
+          "verbose": false,
+          "cost_tracker": "<appworld_experiments.code.ace.cost_tracker.CostTracker object at 0x1474830214c0>"
+        },
+        "max_cost_overall": 1000,
+        "max_cost_per_task": 10,
+        "max_steps": 40,
+        "type": "base_react_logged"
+      },
+      "dataset": "test_normal",
+      "run_type": "non-ace-evaluation"
+    },
+    "type": "ace"
+  },
+  "dataset": "test_normal",
+  "n_tasks": 21,
+  "context_len": 120000,
+  "upstream_commit": "9f3e92155345a9159f3a8b25abc334eeca05b545"
+}

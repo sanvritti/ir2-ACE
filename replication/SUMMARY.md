@@ -501,4 +501,4 @@ New wrapper, configs, CPU jobs and `api_stats.py`; the queued Qwen jobs' files a
 | Qwen3-8B | AppWorld test-normal | 19.6 / 5.4 | 26.8 / 10.7 | dev picked the **seed playbook**, so no adaptation effect |
 | Qwen3-8B | AppWorld test-challenge | 10.1 / 3.6 | 11.3 / 3.6 | same |
 
-Issues: (1) the GPT-OSS baseline test-normal skipped 16 tasks because the resume skip logic assumes an unchanged process count (my restart changed 16 to 8 processes); remedy proposed, not run. (2) Qwen adapted checkpoints all scored below the seed playbook on dev. (3) GPT-OSS ACE has 1 to 3% empty replies at 40k-token prompts.
+Issues: (1) the GPT-OSS baseline test-normal had 21 tasks not properly run (restart changed the process count); **repaired 2026-12-02: corrected 29.2 / 10.7** (original 26.8 / 8.9 kept; DESIGN_CHOICES.md 13.8a, 13.8b). (2) Qwen adapted checkpoints all scored below the seed playbook on dev. (3) GPT-OSS ACE has 1 to 3% empty replies at 40k-token prompts.
