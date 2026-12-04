@@ -502,3 +502,7 @@ New wrapper, configs, CPU jobs and `api_stats.py`; the queued Qwen jobs' files a
 | Qwen3-8B | AppWorld test-challenge | 10.1 / 3.6 | 11.3 / 3.6 | same |
 
 Issues: (1) the GPT-OSS baseline test-normal had 21 tasks not properly run (restart changed the process count); **repaired 2026-12-02: corrected 29.2 / 10.7** (original 26.8 / 8.9 kept; DESIGN_CHOICES.md 13.8a, 13.8b). (2) Qwen adapted checkpoints all scored below the seed playbook on dev. (3) GPT-OSS ACE has 1 to 3% empty replies at 40k-token prompts.
+
+### 11.15 Qwen3-8B AppWorld: adapted (p90) playbook on the test splits, submitted 2026-12-04 (details: DESIGN_CHOICES.md section 14)
+
+Dev selection had picked the seed playbook, so the existing Qwen "ACE" test rows are the seed playbook, not learned adaptation. Job **30146362** (`appworld/jobs/p90_eval.job`, 1 H100, expected about 2 to 3 h and 400 to 600 SBU, start estimated 2026-12-06) evaluates the p90 playbook (after 90 training tasks) once on test-normal and test-challenge with the same settings as the seed-playbook evaluations, into new folders; nothing existing is overwritten. New tool `appworld/compare_runs.py` (paired per-task comparison, scenario-bootstrap intervals, McNemar). Existing paired context: seed vs baseline is +7.1 TGC on test-normal (95% -1.2 to +15.5, p = 0.058) and +1.2 on test-challenge (-2.9 to +5.3, p = 0.57), i.e. not clearly different from noise. **Result pending.**

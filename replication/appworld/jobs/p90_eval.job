@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH --job-name=aw-p90-eval
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=06:00:00
+#SBATCH --signal=B:TERM@900
+#SBATCH --output=logs/%x_%j.out
+
+# Qwen3-8B AppWorld: evaluate the ADAPTED playbook (after all 90 training tasks, "p90") once on test_normal and test_challenge.
+# No training. Same settings as the seed-playbook evaluations of full_seed.job: config ace_eval, seed 0, 16 processes, context 32768,
+# one H100 with vLLM. Results go to a NEW root (appworld_p90_eval) and new experiment names, so the baseline, seed-playbook and
+# dev-selection results of appworld_baseline / appworld_full_s0 are not touched. The playbook file is read, never written.
+# Usage (from replication/):  sbatch appworld/jobs/p90_eval.job     (resubmit the same way to resume; finished stages are skipped)
+
+source $HOME/ir2-ACE/replication/appworld/jobs/common.sh
+setup_run p90_eval
+KEEP_NAME=p90_eval
+P90=$ACE_SCRATCH/appworld_full_s0/experiments/outputs/aw_gt_s0/run/playbook.txt     # the file dev_p90 was evaluated with
+[ -f $P90 ] || { echo "missing $P90"; exit 1; }
+echo "playbook: $P90 ($(stat -c %s $P90) bytes, sha256 $(sha256sum $P90 | cut -c1-16))" | tee -a $ROOT/timeline.txt
+
+serve_vllm $ACE_SCRATCH/models/qwen3-8b qwen3-8b $ACE_SCRATCH/logs/vllm_aw_${LABEL}_$SLURM_JOB_ID.log
+trap cleanup EXIT TERM
+
+for d in test_normal test_challenge; do
+    step p90_$d $RUN --config ace_eval --name aw_gt_s0_p90_$d --dataset $d --playbook $P90 \
+        --num-processes $NPROC --seed 0 --resume || exit 1
+    step p90_${d}_official official aw_gt_s0_p90_$d $d || exit 1
+done
+echo "=== p90 evaluation finished"

@@ -45,6 +45,7 @@ APPWORLD = [  # (model, destination, folder in appworld/reports, scratch root ho
     ("qwen3-8b", "baseline_react", "baseline", "appworld_baseline"),
     ("qwen3-8b", "ace_with_gt_seed0", "full_s0", "appworld_full_s0"),
     ("qwen3-8b", "smoke_test_a100", "smoke_29799931", None),
+    ("qwen3-8b", "ace_p90_adapted_eval", "p90_eval", "appworld_p90_eval"),
     ("gpt-oss-120b", "smoke_test_cpu", "uva_smoke_29895232", None),
     ("gpt-oss-120b", "baseline_react", "uva_baseline", "appworld_uva_baseline"),
     ("gpt-oss-120b", "ace_with_gt_seed0", "uva_full_s0", "appworld_uva_full_s0"),
@@ -95,6 +96,25 @@ def test_acc(run_dir, name):
 
 def headline(run_dir):
     return [pct(test_acc(run_dir, n)) for n in ("base_test", "append_test", "ace_test", "rewrite_test")]
+
+
+def playbook_label(experiment):
+    """Which playbook an AppWorld experiment used, from its name (so baseline, seed and adapted results stay separate)."""
+    e = experiment
+    if "_base_" in e:
+        return "none (ReAct baseline)"
+    if e.endswith(("_dev_seed",)):
+        return "seed playbook (8 bullets)"
+    if e in ("aw_gt_s0_test_normal", "aw_gt_s0_test_challenge"):
+        return "seed playbook (8 bullets), the dev-selected one"
+    if e.startswith("aw_uva_gt_s0_test"):
+        return "adapted, after 90 tasks (dev-selected p90)"
+    if "_p90_test" in e:
+        return "adapted, after 90 tasks (p90)"
+    for tag, label in (("_dev_p30", "adapted, after 30 tasks"), ("_dev_p60", "adapted, after 60 tasks"), ("_dev_p90", "adapted, after 90 tasks")):
+        if e.endswith(tag):
+            return label
+    return "-"
 
 
 def aw_official(src, scratch_root):
@@ -182,12 +202,37 @@ def main():
         lines.append(f"| {dataset} | {model} | {dest} | {b} | {a2} | {a3} | {a4} | {status.get(dest, 'done')} |")
     lines += ["", "Paper references (other base models, different serving; our numbers are not expected to match exactly): "
               + "; ".join(f"{d}/{m}: {t}" for (d, m), t in PAPER.items()) + ".\n", "## AppWorld (TGC / SGC, percent)\n",
-              "| Model | Run | Evaluation | Result | Size |", "|---|---|---|---|---|"]
+              "| Model | Run | Evaluation | Playbook used | Result | Size |", "|---|---|---|---|---|---|"]
     for model, dest, key, res, size in aw_rows:
-        lines.append(f"| {model} | {dest} | {key} | {res} | {size} |")
+        lines.append(f"| {model} | {dest} | {key} | {playbook_label(key.split(' ')[0])} | {res} | {size} |")
     lines.append("\nNotes: (1) Qwen3-8B ACE: dev selection picked the **initial seed playbook** (dev TGC 35.1 vs 24.6, 24.6, 29.8 for the adapted checkpoints), so its test rows measure the seed playbook with the ACE prompt, not an adapted playbook. "
                  "(2) GPT-OSS baseline test-normal: the original 26.8 / 8.9 had 21 of 168 tasks not properly run (restart changed the process count, DESIGN_CHOICES.md 13.8); after rerunning exactly those 21 the **corrected score is 29.2 / 10.7** (`aw_uva_base_test_normal_corrected`, 0 unscored). "
                  "Paper (DeepSeek-V3.1, not comparable): ReAct 63.7 / ReAct+ACE 76.2 TGC on test-normal.")
+    lines += ["", "## Qwen3-8B AppWorld: baseline vs seed playbook vs adapted playbook (paired, same tasks)\n",
+              "Recomputed from the per-task results by `replication/appworld/compare_runs.py`. Three separate runs per split: ReAct baseline (no playbook), "
+              "the seed playbook with the ACE prompt (what dev selection picked), and the playbook adapted on 90 training tasks (p90). One seed each.\n"]
+    from replication.appworld import compare_runs
+    for split in ("test_normal", "test_challenge"):
+        paths = [("baseline", SCRATCH / "appworld_baseline" / "experiments" / "outputs" / f"aw_base_{split}" / "evaluations" / f"{split}.json"),
+                 ("seed", SCRATCH / "appworld_full_s0" / "experiments" / "outputs" / f"aw_gt_s0_{split}" / "evaluations" / f"{split}.json"),
+                 ("p90", SCRATCH / "appworld_p90_eval" / "experiments" / "outputs" / f"aw_gt_s0_p90_{split}" / "evaluations" / f"{split}.json")]
+        if not paths[2][1].exists():
+            lines.append(f"**{split}: the adapted-playbook (p90) evaluation has not finished; no comparison yet.**\n")
+            continue
+        runs = [(n, compare_runs.load(p)) for n, p in paths]
+        tasks = sorted(set.intersection(*[set(r) for _, r in runs]))
+        lines.append(f"### {split}: {len(tasks)} tasks\n\n| Run | TGC | SGC | tasks passed |\n|---|---|---|---|")
+        for n, r in runs:
+            lines.append(f"| {n} | {compare_runs.tgc(r, tasks):.1f} | {compare_runs.sgc(r, tasks):.1f} | {sum(r[t] for t in tasks)} / {len(tasks)} |")
+        lines.append("\n| Comparison | TGC diff (95% scenario bootstrap) | SGC diff (95%) | tasks gained / lost | McNemar p |\n|---|---|---|---|---|")
+        for i in range(3):
+            for j in range(i + 1, 3):
+                (na, ra), (nb, rb) = runs[i], runs[j]
+                g = sum(rb[t] and not ra[t] for t in tasks); l = sum(ra[t] and not rb[t] for t in tasks)
+                (tl, th), (sl, sh) = compare_runs.bootstrap(ra, rb, tasks, n=4000)
+                lines.append(f"| {nb} vs {na} | {compare_runs.tgc(rb, tasks) - compare_runs.tgc(ra, tasks):+.1f} ({tl:+.1f} to {th:+.1f}) | "
+                             f"{compare_runs.sgc(rb, tasks) - compare_runs.sgc(ra, tasks):+.1f} ({sl:+.1f} to {sh:+.1f}) | +{g} / -{l} | {compare_runs.mcnemar_exact(g, l):.3f} |")
+        lines.append("")
     lines += ["", "## Folder layout\n", "```", "replication_results/", "  formula/<model>/<run>/      table.md, summary.json per condition, playbooks",
               "  finer/<model>/<run>/        same; the GPT-OSS run also has checkpoints and the step-500 re-check", "  appworld/<model>/<run>/     reports, run configs, official TGC/SGC",
               "  infrastructure/             Llama benchmark, API probe, smoke tests", "  LOGS.md                     where the raw logs and backups are", "```", ""]
