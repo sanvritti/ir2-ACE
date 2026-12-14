@@ -1,0 +1,48 @@
+#!/bin/bash
+#SBATCH --job-name=aw-offreact
+#SBATCH --partition=genoa
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=03:00:00
+#SBATCH --signal=B:TERM@600
+#SBATCH --output=logs/%x_%j.out
+
+# GPT-OSS-120B on the AppWorld DEV set (57 tasks) with the OFFICIAL AppWorld ReAct code agent (StonyBrookNLP/appworld, commit in
+# ~/appworld_official), through the UvA API on a CPU node. Purpose: test whether the baseline implementation explains our low baseline
+# (DESIGN_CHOICES.md section 15). No training, no ACE. Existing results are not touched: new root, new experiment name.
+# Uses its own environment (~/appworld_official/.venv, AppWorld 0.2.0.dev0 and data 0.2.0), NOT .venv-appworld.
+# The key is read inside Python by launcher.py from ~/.config/ace/uva.env; never `source` that file before sbatch.
+# Usage (from replication/):  sbatch appworld/jobs/official_react_dev.job      (resubmit to resume: finished tasks are skipped)
+
+OFF=$HOME/appworld_official
+REPO=$HOME/ir2-ACE
+ROOT=/scratch-shared/$USER/ace/appworld_official_react_dev
+EXP=gptoss_uva_official_react_dev
+NPROC=${NPROC:-8}
+PY=$OFF/.venv/bin/python
+export PYTHONUNBUFFERED=1 LITELLM_LOCAL_MODEL_COST_MAP=True
+
+mkdir -p $ROOT; [ -e $ROOT/data ] || ln -s $OFF/data $ROOT/data
+cp $REPO/replication/official_react/$EXP.jsonnet $OFF/experiments/configs/$EXP.jsonnet     # canonical copy -> official clone's config folder
+cd $OFF
+echo "official commit: $(git -C $OFF rev-parse HEAD) | data: $(cat $OFF/data/version.txt) | appworld $($PY -c 'import appworld;print(appworld.__version__)')" | tee -a $ROOT/timeline.txt
+echo "config sha256: $(sha256sum $OFF/experiments/configs/$EXP.jsonnet | cut -c1-16) | nproc=$NPROC" | tee -a $ROOT/timeline.txt
+
+finish() {
+    trap - EXIT TERM
+    kill $(jobs -p) 2>/dev/null
+    DEST=$REPO/replication/appworld/reports/official_react_dev; mkdir -p $DEST
+    cp -f $ROOT/timeline.txt $DEST/ 2>/dev/null
+    rsync -a --exclude logs --exclude dbs --exclude checkpoints $ROOT/experiments/outputs/$EXP/ $DEST/$EXP/ 2>/dev/null
+    $PY -c "
+import sys; sys.path.insert(0,'$REPO')
+from replication.appworld import api_stats
+import json; print('KEY SCAN:', json.dumps(api_stats.scan_key('$ROOT')))" > $DEST/key_scan.txt 2>&1
+}
+trap finish EXIT TERM
+
+echo "[start] run $(date +%F_%T)" | tee -a $ROOT/timeline.txt
+$PY $REPO/replication/official_react/launcher.py run $EXP --root $ROOT --num-processes $NPROC --no-with-evaluation || { echo "[FAILED] run" | tee -a $ROOT/timeline.txt; exit 1; }
+echo "[done]  run $(date +%F_%T)" | tee -a $ROOT/timeline.txt
+$PY $REPO/replication/official_react/launcher.py evaluate $EXP dev --root $ROOT || { echo "[FAILED] evaluate" | tee -a $ROOT/timeline.txt; exit 1; }
+echo "[done]  evaluate $(date +%F_%T)" | tee -a $ROOT/timeline.txt
