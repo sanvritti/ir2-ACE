@@ -657,6 +657,29 @@ The ACE test gain is +3.4 points (standard error about 1.2), the paper's +2.4; t
 
 Job 30146362 failed after 58 min: 2 of 16 workers crashed at start with `FileExistsError` creating the `data` symlink in the new root (all 16 workers raced; the canary, which normally creates the folder first, had been skipped). 14 workers finished, so 148 of 168 test-normal tasks have outputs; official evaluation and test-challenge never started. No existing result was affected. The user resubmitted the same job (the symlink now exists, the process count is unchanged, so resume only runs the missing tasks); its result is not yet read.
 
+### 14.2 Result of the p90 evaluation (job 30323220, resubmission, 2026-12-08, 4 h 07 min on one H100, about 0.8k SBU; completed exit 0, 0 unscored tasks)
+
+Three separate runs per split (same tasks, one seed each; AppWorld's official TGC / SGC, recomputed identically by `compare_runs.py`):
+
+| Split | ReAct baseline (no playbook) | Seed playbook (ACE prompt) | Adapted p90 playbook |
+|---|---|---|---|
+| test-normal (168) | 19.6 / 5.4 | 26.8 / 10.7 | **28.0 / 8.9** |
+| test-challenge (417) | 10.1 / 3.6 | 11.3 / 3.6 | **10.1 / 4.3** |
+
+Paired differences (95% scenario-bootstrap; McNemar):
+
+| Comparison | test-normal TGC | test-normal SGC | test-challenge TGC | test-challenge SGC |
+|---|---|---|---|---|
+| p90 vs seed | +1.2 (-5.4 to +7.7), +16/-14, p=0.86 | -1.8 (-10.7 to +7.1) | -1.2 (-5.5 to +3.4), +28/-33, p=0.61 | +0.7 (-3.6 to +5.0) |
+| p90 vs baseline | +8.3 (0.0 to +16.7), +27/-13, p=0.038 | +3.6 (-5.4 to +14.3) | +0.0 (-4.1 to +4.3), +26/-26, p=1.0 | +0.7 (-3.6 to +5.0) |
+
+**Verdict: learned adaptation does not measurably improve Qwen3-8B on AppWorld in our runs.** The adapted playbook is indistinguishable from the 8-bullet seed playbook on both splits (all intervals include zero; the point estimates are +1.2 and -1.2 TGC). Its apparent gain over the baseline on test-normal (+8.3, borderline) is the same size as the seed playbook's (+7.1), so it comes from the ACE prompt and demonstrations, not from adaptation; on test-challenge neither playbook differs from the baseline. This agrees with the dev selection (seed 35.1 vs p30 24.6, p60 24.6, p90 29.8).
+**Confound to keep in view:** the 32K context guard trimmed prompts in **12.5%** of test-normal calls (446 of 3,567) and **20.5%** of test-challenge calls (2,572 of 12,522; largest prompt 32.3k tokens, 85 and 347 replies cut off at the token limit, 0 failed calls, 0 overflows). The 12k-token playbook plus a long history therefore regularly pushed the Qwen3-8B window to its limit, so some of the playbook's potential benefit may have been lost to trimming; with the seed playbook trimming was far rarer in earlier runs. We have not tested a larger window for Qwen. One seed, one adaptation run; standard errors about 3.5 (test-normal) and 1.5 (test-challenge) TGC points.
+
+### 14.3 Status of the official-ReAct dev job (section 15): not submitted as of 2026-12-14
+
+No job, log or output folder exists for `official_react_dev.job`; nothing has been run on the official agent.
+
 ## 15. GPT-OSS-120B on AppWorld dev with the OFFICIAL AppWorld ReAct agent (requested 2026-12-07; prepared, not yet run)
 
 **Question.** Our ReAct baseline (GPT-OSS, test: 29.2 / 10.7 and 16.3 / 5.8; average 15.5) is far below the paper's (54.8 / 33.9 and 34.5 / 15.1; average 34.6), while our ACE row (41.0) matches the paper's (40.5). Does the baseline implementation explain this? Test: run the benchmark authors' official ReAct agent on the 57 dev tasks and compare TGC/SGC with our existing dev baseline (31.6 / 21.1). If it improves substantially, consider both test splits. No ACE retraining, nothing else rerun, existing results untouched.

@@ -1,0 +1,12 @@
+playbook: /scratch-shared/scur0941/ace/appworld_full_s0/experiments/outputs/aw_gt_s0/run/playbook.txt (55614 bytes, sha256 7934a6c126e139e5)
+[start] p90_test_normal 2026-12-05_04:08:17
+[FAILED] p90_test_normal (exit 1) 05:03:18
+playbook: /scratch-shared/scur0941/ace/appworld_full_s0/experiments/outputs/aw_gt_s0/run/playbook.txt (55614 bytes, sha256 7934a6c126e139e5)
+[start] p90_test_normal 2026-12-08_17:44:26
+[done]  p90_test_normal 2026-12-08_18:50:18
+[start] p90_test_normal_official 2026-12-08_18:50:18
+[done]  p90_test_normal_official 2026-12-08_18:52:29
+[start] p90_test_challenge 2026-12-08_18:52:29
+[done]  p90_test_challenge 2026-12-08_21:35:54
+[start] p90_test_challenge_official 2026-12-08_21:35:54
+[done]  p90_test_challenge_official 2026-12-08_21:43:23

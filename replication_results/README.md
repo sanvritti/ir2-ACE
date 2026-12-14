@@ -38,6 +38,8 @@ Paper references (other base models, different serving; our numbers are not expe
 | qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_test_challenge on test_challenge | seed playbook (8 bullets), the dev-selected one | TGC 11.3 / SGC 3.6 | 417 tasks |
 | qwen3-8b | ace_with_gt_seed0 | aw_gt_s0_test_normal on test_normal | seed playbook (8 bullets), the dev-selected one | TGC 26.8 / SGC 10.7 | 168 tasks |
 | qwen3-8b | smoke_test_a100 | pipeline check | - | see its report.md / api_stats.txt | 3 + 3 tasks |
+| qwen3-8b | ace_p90_adapted_eval | aw_gt_s0_p90_test_challenge on test_challenge | adapted, after 90 tasks (p90) | TGC 10.1 / SGC 4.3 | 417 tasks |
+| qwen3-8b | ace_p90_adapted_eval | aw_gt_s0_p90_test_normal on test_normal | adapted, after 90 tasks (p90) | TGC 28.0 / SGC 8.9 | 168 tasks |
 | gpt-oss-120b | smoke_test_cpu | pipeline check | - | see its report.md / api_stats.txt | 3 + 3 tasks |
 | gpt-oss-120b | baseline_react | aw_uva_base_dev on dev | none (ReAct baseline) | TGC 31.6 / SGC 21.1 | 57 tasks |
 | gpt-oss-120b | baseline_react | aw_uva_base_test_challenge on test_challenge | none (ReAct baseline) | TGC 16.3 / SGC 5.8 | 417 tasks |
@@ -56,9 +58,33 @@ Notes: (1) Qwen3-8B ACE: dev selection picked the **initial seed playbook** (dev
 
 Recomputed from the per-task results by `replication/appworld/compare_runs.py`. Three separate runs per split: ReAct baseline (no playbook), the seed playbook with the ACE prompt (what dev selection picked), and the playbook adapted on 90 training tasks (p90). One seed each.
 
-**test_normal: the adapted-playbook (p90) evaluation has not finished; no comparison yet.**
+### test_normal: 168 tasks
 
-**test_challenge: the adapted-playbook (p90) evaluation has not finished; no comparison yet.**
+| Run | TGC | SGC | tasks passed |
+|---|---|---|---|
+| baseline | 19.6 | 5.4 | 33 / 168 |
+| seed | 26.8 | 10.7 | 45 / 168 |
+| p90 | 28.0 | 8.9 | 47 / 168 |
+
+| Comparison | TGC diff (95% scenario bootstrap) | SGC diff (95%) | tasks gained / lost | McNemar p |
+|---|---|---|---|---|
+| seed vs baseline | +7.1 (-1.2 to +14.9) | +5.4 (-3.6 to +14.3) | +23 / -11 | 0.058 |
+| p90 vs baseline | +8.3 (+0.6 to +16.7) | +3.6 (-5.4 to +14.3) | +27 / -13 | 0.038 |
+| p90 vs seed | +1.2 (-5.4 to +7.7) | -1.8 (-10.7 to +7.1) | +16 / -14 | 0.856 |
+
+### test_challenge: 417 tasks
+
+| Run | TGC | SGC | tasks passed |
+|---|---|---|---|
+| baseline | 10.1 | 3.6 | 42 / 417 |
+| seed | 11.3 | 3.6 | 47 / 417 |
+| p90 | 10.1 | 4.3 | 42 / 417 |
+
+| Comparison | TGC diff (95% scenario bootstrap) | SGC diff (95%) | tasks gained / lost | McNemar p |
+|---|---|---|---|---|
+| seed vs baseline | +1.2 (-2.9 to +5.3) | +0.0 (-3.6 to +4.3) | +27 / -22 | 0.568 |
+| p90 vs baseline | +0.0 (-4.1 to +4.3) | +0.7 (-3.6 to +5.0) | +26 / -26 | 1.000 |
+| p90 vs seed | -1.2 (-5.5 to +3.4) | +0.7 (-3.6 to +5.0) | +28 / -33 | 0.609 |
 
 
 ## Folder layout
