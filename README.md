@@ -1,4 +1,4 @@
-# Comment on reproducability:
+# Comment on Reproducibility:
 
 Some of our commits have not been synced as Snellius is currently inaccessible due to the christmas shutdown. These will be done as soon as we are able to login and push the timestamped commits!!! Thank you for your patience and understanding.
 
